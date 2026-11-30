@@ -11,6 +11,7 @@ import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
 
@@ -59,4 +60,20 @@ public class PostsController {
             postRepository.save(post);
             return new RedirectView("/posts");
     }
+
+    @GetMapping("/posts/add") // Add a new post on its own page
+    public ModelAndView createPost () {
+        ModelAndView newPost = new ModelAndView("/posts/new");
+        Iterable<Post> posts = postRepository.findAll();
+        newPost.addObject("posts", posts);
+        newPost.addObject("post", new Post());
+        return newPost;
+    }
+
+    @GetMapping("/posts/show") // Shows post details Likes and Comments
+    public ModelAndView showPostDetails () {
+        return new ModelAndView("/posts/show");
+    }
+
+
 }

@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
 @RestController
@@ -29,4 +30,25 @@ public class UsersController {
 
         return new RedirectView("/posts");
     }
+
+    @GetMapping("/users/profile") // Show the User their profile
+    public ModelAndView showUserProfile() {
+        return new ModelAndView("/users/profile");
+    }
+
+    @GetMapping("/users/show") // Show friends profile
+    public ModelAndView showFriendProfile() {
+        return new ModelAndView("/users/show");
+    }
+
+    @GetMapping("/users/posts") // Show users posts
+    public ModelAndView showUserPosts() {
+        return new ModelAndView("/users/posts");
+    }
+
+    @GetMapping("/users/posts/photos") // Show users posts
+    public ModelAndView showUserPostPhotos() {
+        return new ModelAndView("/users/photos");
+    }
+
 }

@@ -17,6 +17,7 @@ public class User {
     private Long id;
     private String username;
     private boolean enabled;
+    private String name;
 
     @OneToMany(mappedBy = "user")
     private List<Post> posts = new ArrayList<>();

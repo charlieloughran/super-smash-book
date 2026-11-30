@@ -1,12 +1,19 @@
-<header th:fragment="site-header">
+<header th:fragment="site-header" class="site-header">
     <nav class="navbar">
-        <li><a href="/posts" class="active">Feed</a></li>
-        <li><a href="/friends">Friends</a></li>
-        <li><a href="/notifications">Notifications</a></li>
-        <div sec:authorize="isAuthenticated()" style="float:right">
-            <span sec:authentication="principal.attributes['email']"></span><li><a href="/logout">Logout</a></li>
+        <ul class="nav-links">
+            <li><a href="/posts" class="active">Feed</a></li>
+            <li><a href="/friends">Friends</a></li>
+            <li><a href="/notifications">Notifications</a></li>
+        </ul>
+
+        <div class="nav-auth">
+            <div sec:authorize="isAuthenticated()" class="auth-user">
+                <span sec:authentication="principal.attributes['email']"></span>
+                <a href="/logout" class="btn-logout">Logout</a>
+            </div>
+            <div sec:authorize="isAnonymous()" class="auth-guest">
+                <a href="/login" class="btn-login">Login</a>
+            </div>
         </div>
-        <div sec:authorize="isAnonymous()" style="float:right">
-            <a href="/login">Logout</a></li>
-        </div>
+    </nav>
 </header>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="navbar(activePage)" class="nes-navbar">
+    <div class="nav-brand">
+        <span class="stadium-pill">SUPER SMASH BOOK</span>
+    </div>
+
+    <nav class="nav-links">
+        <a th:href="@{/posts}"
+           th:classappend="${activePage == 'feed'} ? 'active' : ''">Feed</a>
+        <a th:href="@{/friends}"
+           th:classappend="${activePage == 'friends'} ? 'active' : ''">Friends</a>
+        <a th:href="@{/profile}"
+           th:classappend="${activePage == 'profile'} ? 'active' : ''">Profile</a>
+        <a th:href="@{/notifications}"
+           th:classappend="${activePage == 'notifications'} ? 'active' : ''">Notifications</a>
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+
+</body>
+</html>

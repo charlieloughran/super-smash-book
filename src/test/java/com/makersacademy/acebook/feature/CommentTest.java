@@ -1,0 +1,78 @@
+package com.makersacademy.acebook.feature;
+
+import com.makersacademy.acebook.config.TestSecurityConfiguration;
+import com.makersacademy.acebook.model.Post;
+import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.PostRepository;
+import com.makersacademy.acebook.repository.UserRepository;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import net.datafaker.Faker;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.test.context.ActiveProfiles;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
+@ActiveProfiles("test")
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+public class CommentTest {
+//    Below all copied from existing tests
+    @LocalServerPort
+    int port;
+
+    @Autowired
+    public UserRepository userRepository;
+
+    @Autowired
+    public PostRepository postRepository;
+
+    BrowserHelper browserHelper;
+    Page page;
+    Faker faker;
+    Post testPost;
+    User testUser;
+
+    @BeforeEach
+    public void setup(){
+        browserHelper = new BrowserHelper(port);
+        page = browserHelper.page();
+        faker = new Faker();
+        testUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
+        userRepository.save(testUser);
+        testPost = new Post();
+        testPost.setUser(testUser);
+        testPost.setContent("Big ol test post");
+        postRepository.save(testPost);
+    }
+    @AfterEach
+    public void tearDown(){
+        postRepository.deleteAll();
+        userRepository.deleteAll();
+        browserHelper.close();
+    }
+//Actual tests
+    @Test
+    public void testUserCanCommentOnPost(){
+        String commentContent = faker.lorem().sentence();
+        browserHelper.visit("/posts");
+        page.locator("#comment-content-" + testPost.getId()).fill(commentContent);
+        page.locator("#submit-comment-" + testPost.getId()).click();
+        Locator comments = page.locator("#comments-" + testPost.getId());
+        assertThat(comments).containsText(commentContent);
+        assertThat(comments).containsText(TestSecurityConfiguration.TEST_USER_EMAIL);
+    }
+
+    @Test
+    public void testBlankCommentIsRejected(){
+        browserHelper.visit("/posts");
+        page.locator("#comment-content-" + testPost.getId()).fill(" ");
+        page.locator("#submit-comment-" + testPost.getId()).click();
+        assertThat(page.locator("#comment-error")).hasText("Comment can't be empty");
+        assertThat(page.locator("#comments-" + testPost.getId() + " li")).hasCount(0);
+    }
+}

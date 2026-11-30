@@ -34,7 +34,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Install Playwright Chromium
-        # Version must match com.microsoft.playwright in build.gradle
+
+
         run: npx --yes playwright@1.64.0 install --with-deps chromium
 
       - name: Run tests

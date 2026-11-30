@@ -8,7 +8,7 @@
 
         <div class="nav-auth">
             <div sec:authorize="isAuthenticated()" class="auth-user">
-                <span sec:authentication="principal.attributes['email']"></span>
+                <a href="/users/profile" sec:authentication="principal.attributes['email']"></a>
                 <a href="/logout" class="btn-logout">Logout</a>
             </div>
             <div sec:authorize="isAnonymous()" class="auth-guest">

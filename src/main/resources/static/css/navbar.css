@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.nes-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #202020;
+    border-bottom: 4px solid #ffffff;
+    padding: 14px 24px;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.stadium-pill {
+    background-color: #e60012;
+    color: #ffffff;
+    padding: 8px 14px;
+    border: 3px solid #ffffff;
+    border-radius: 999px;
+    font-size: 11px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-links a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 10px;
+    padding: 8px 10px;
+    border: 2px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ffffff;
+    background-color: #333333;
+    border: 2px solid #ffffff;
+}

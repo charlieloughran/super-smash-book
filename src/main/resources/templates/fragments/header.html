@@ -1,0 +1,19 @@
+<header th:fragment="site-header" class="site-header">
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="/posts" class="active">Feed</a></li>
+            <li><a href="/friends">Friends</a></li>
+            <li><a href="/notifications">Notifications</a></li>
+        </ul>
+
+        <div class="nav-auth">
+            <div sec:authorize="isAuthenticated()" class="auth-user">
+                <a href="/users/profile" sec:authentication="principal.attributes['email']"></a>
+                <a href="/logout" class="btn-logout">Logout</a>
+            </div>
+            <div sec:authorize="isAnonymous()" class="auth-guest">
+                <a href="/login" class="btn-login">Login</a>
+            </div>
+        </div>
+    </nav>
+</header>

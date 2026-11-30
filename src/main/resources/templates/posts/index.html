@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 <head lang="en">
     <meta charset="UTF-8"/>
     <title>Super Smash Book - Feed</title>
@@ -8,13 +8,11 @@
     <link rel="stylesheet" th:href="@{/css/navbar.css}" />
     <link rel="stylesheet" th:href="@{/css/posts.css}" />
 </head>
-<body class="smash-body">
-<div th:replace="~{fragments/navbar :: navbar('feed')}"></div>
+<body>
 
-<main class="feed-container">
-    <header class="feed-header">
-        <h1>FEED</h1>
-    </header>
+<div th:insert="fragments/header :: header">  </div>
+
+<main class="container">
 
     <section class="composer-card">
         <form action="#" th:action="@{/posts}" th:object="${post}" method="post" class="composer-form">

@@ -47,11 +47,11 @@ public class AfterLoginTest {
     }
 
     @Test
-    public void afterLoginTakesUserToPostsAndGreetsThem() {
+    public void afterLoginTakesUserToPostsAndShowsUserInNav() {
         browserHelper.visit("/users/after-login");
 
-        assertThat(page).hasURL(browserHelper.url("/posts"));
-        assertThat(page.locator("#greeting")).hasText("Signed in as " + TestSecurityConfiguration.TEST_USER_EMAIL);
+        assertThat(page).hasURL(browserHelper.url("/users/profile"));
+        assertThat(page.locator("#user-details")).hasText(TestSecurityConfiguration.TEST_USER_EMAIL);
     }
 
     @Test

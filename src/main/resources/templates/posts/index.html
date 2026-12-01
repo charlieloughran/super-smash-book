@@ -1,23 +1,30 @@
 <!DOCTYPE html>
-    <html xmlns:th="http://www.thymeleaf.org"
-          xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5" >
-    <head lang="en">
-        <meta charset="UTF-8"/>
-        <title>Acebook</title>
-        <link rel="stylesheet" href="/main.css" />
-    </head>
-    <body>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head lang="en">
+    <meta charset="UTF-8"/>
+    <title>Super Smash Book - Feed</title>
+    <link rel="stylesheet" href="/main.css" />
+</head>
+<body>
 
-    <h1>Posts</h1>
+<div th:insert="fragments/header :: header">  </div>
 
-    <div sec:authorize="isAuthenticated()" id="greeting">
-        Signed in as <span sec:authentication="principal.attributes['email']"></span>
-    </div>
+<main class="container">
 
-    <form action="#" th:action="@{/posts}" th:object="${post}" method="post">
-        <p>Content: <input type="text" th:field="*{content}" th:id="new-post-content" /></p>
-        <p><input id="submit-new-post" type="submit" value="Submit" /> <input type="reset" value="Reset" /></p>
-    </form>
+    <section class="composer-card">
+        <form action="#" th:action="@{/posts}" th:object="${post}" method="post" class="composer-form">
+            <label for="new-post-content" class="composer-label">NEW POST</label>
+            <textarea th:field="*{content}"
+                      th:id="new-post-content"
+                      rows="3"
+                      placeholder="Drop a status update..."></textarea>
+            <div class="composer-actions">
+                <input id="submit-new-post" type="submit" value="POST" class="btn-smash btn-primary" />
+                <input type="reset" value="CLEAR" class="btn-smash btn-secondary" />
+            </div>
+        </form>
+    </section>
 
 <!--    Comment can't be empty error -->
     <p id = "comment-error" th:if = "${commentError}" th:text = "${commentError}"></p>
@@ -46,6 +53,24 @@
         </form>
         </li>
     </ul>
+    <section class="feed-stream">
+        <div th:if="${#lists.isEmpty(posts)}" class="empty-feed">
+            NO POSTS TO VIEW.
+        </div>
 
-    </body>
+        <ul class="posts-list">
+            <li th:each="post: ${posts}"
+                th:id="'post-' + ${post.id}"
+                class="post-card">
+                <div class="post-meta">
+                    <span class="post-tag">CHALLENGER</span>
+                    <span class="post-id" th:text="'#' + ${post.id}"></span>
+                </div>
+                <p class="post-content" th:text="${post.content}"></p>
+            </li>
+        </ul>
+    </section>
+</main>
+
+</body>
 </html>

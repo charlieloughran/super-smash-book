@@ -2,7 +2,6 @@ package com.makersacademy.acebook.controller;
 
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
-import com.makersacademy.acebook.repository.LikeRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
 import net.minidev.json.JSONUtil;
@@ -14,11 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-
-import com.makersacademy.acebook.repository.LikeRepository;
 
 
 @Controller
@@ -30,22 +25,14 @@ public class PostsController {
     @Autowired
     CurrentUserService currentUserService;
 
-    @Autowired
-    LikeRepository likeRepository;
-
 
 
     @GetMapping("/posts")
     public String index(Model model) {
         List<Post> posts = postRepository.findAllByOrderByCreatedAtDesc();
-        Map<Long, Long> likeCount = new HashMap<>();
-        for (Post post : posts) {
-            likeCount.put(post.getId(), likeRepository.countByPost(post));
-        }
 
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
-        model.addAttribute("likeCount", likeCount);
         return "posts/index";
     }
 

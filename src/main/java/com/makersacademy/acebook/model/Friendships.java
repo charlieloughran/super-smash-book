@@ -35,7 +35,7 @@ public class Friendships {
     @Column(nullable = false)
     private boolean accepted = false;
 
-    //CreationTimestamp populates the createdAt with the time it was created
+    //CreationTimestamp populates the createdAt with the time it was created!
     @CreationTimestamp
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;

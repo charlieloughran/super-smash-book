@@ -25,7 +25,7 @@ public class LikeController {
     private final UserRepository userRepository;
 
 
-    public LikeController(LikeRepository likeRepository,PostRepository postRepository, UserRepository userRepository) {
+    public LikeController(LikeRepository likeRepository, PostRepository postRepository, UserRepository userRepository) {
         this.likeRepository = likeRepository;
         this.postRepository = postRepository;
         this.userRepository = userRepository;
@@ -33,24 +33,19 @@ public class LikeController {
 
     @PostMapping("/{postsId}/like")
     @Transactional
-    public Map< String, Object> likePost(@PathVariable Long postId, Principal principal) {
+    public String likePost(@PathVariable Long postId, Principal principal) {
         User user = userRepository.findUserByUsername(principal.getName()).orElseThrow(() -> new RuntimeException("No User"));
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("No posts"));
 
         Optional<Like> currentlikes = likeRepository.findByPostAndUser(post, user);
-        boolean mylikes;
 
         if (currentlikes.isPresent()) {
             likeRepository.delete(currentlikes.get());
-            mylikes = false;
-        }else {
+        } else {
             likeRepository.save(new Like(user, post));
-            mylikes = true;
-        }
-        return Map.of(
-                "likeCount", likeRepository.countByPost(post),
-                "mylikes", mylikes);
-    }
 
+        }
+        return "redirect:/posts";
+    }
 }
 

@@ -12,8 +12,6 @@ public class Like {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long Id;
-    private String content;
-    private Timestamp created_at;
 
     @ManyToOne
     @JoinColumn(name = "user_id")

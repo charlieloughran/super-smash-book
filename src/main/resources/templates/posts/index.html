@@ -40,6 +40,13 @@
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
                 </div>
                 <p class="post-content" th:text="${post.content}"></p>
+                <div class = "post-actions">
+                    <form th:action="@{/posts/{id}/like(id=${post.id})}" method ="post">
+                        <button type="submit" class="btn-smash btn-secondary">
+                            ❤️ <span th:text="${likeCounts[post.id]}">0</span>
+                    </button>
+                    </form>
+                </div>
             </li>
         </ul>
     </section>

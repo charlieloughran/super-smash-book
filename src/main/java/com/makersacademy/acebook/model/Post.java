@@ -3,6 +3,11 @@ package com.makersacademy.acebook.model;
 import jakarta.persistence.*;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+import java.util.ArrayList;
+import java.util.List;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
@@ -31,5 +36,15 @@ public class Post {
     public Post(String content) {
         this.content = content;
     }
+
+    // One post to many comments, mapped to post
+    @OneToMany(mappedBy = "post")
+    // Newest comes first
+    @OrderBy("createdAt DESC")
+    //Skipped so post > comment > post > comment doesn't loop forever
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    // Empty list, prevents null if there's no comments
+    private List<Comment> comments = new ArrayList<>();
 
 }

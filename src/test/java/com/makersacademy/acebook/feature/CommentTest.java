@@ -72,7 +72,7 @@ public class CommentTest {
         browserHelper.visit("/posts");
         page.locator("#comment-content-" + testPost.getId()).fill(" ");
         page.locator("#submit-comment-" + testPost.getId()).click();
-        assertThat(page.locator("#comment-error")).hasText("Comment can't be empty");
+        assertThat(page.locator("#comment-error")).hasText("Comment can't be empty.");
         assertThat(page.locator("#comments-" + testPost.getId() + " li")).hasCount(0);
     }
 }

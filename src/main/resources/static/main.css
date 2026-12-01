@@ -179,7 +179,7 @@ h1 {
     display: inline-block;
 }
 
-form {
+.form {
     background-color: var(--color-bg-surface);
     border: var(--border-solid);
     border-radius: var(--radius-md);
@@ -188,7 +188,7 @@ form {
     box-shadow: var(--shadow-chunky);
 }
 
-form p {
+.form p {
     margin-bottom: var(--space-md);
     font-weight: 600;
 }
@@ -372,4 +372,14 @@ comments-section {
   color: var(--color-text-main);
   font-size: var(--font-md);
   margin: 0;
+}
+.like-btn {
+    background: var(--color-secondary);
+    color: var(--color-text-inverse);
+
+
+
+}
+.like-counter {
+    color: var(--color-text-inverse);
 }

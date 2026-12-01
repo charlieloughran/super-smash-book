@@ -52,6 +52,7 @@ public class LikeController {
             likeRepository.save(new Like(currentUser, post));
 
         }
+
         return new RedirectView("/posts");
     }
 }

@@ -278,6 +278,41 @@ footer, .site-footer {
     text-decoration: none;
 }
 
+.site-header .nav-search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    width: auto;
+}
+
+.site-header .nav-search-form input[type="search"] {
+    width: 170px;
+    height: 32px;
+    margin-top: 0;
+    padding: 0 0.65rem;
+    font-size: 0.85rem;
+    background-color: var(--color-bg-card);
+    color: var(--color-text-main);
+    border: var(--border-solid);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.site-header .nav-search-form button[type="submit"] {
+    height: 32px;
+    padding: 0 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1;
+    background-color: var(--color-accent);
+    color: var(--color-text-main);
+    border: var(--border-solid);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
 
 .feed-stream {
     margin-top: var(--space-section);

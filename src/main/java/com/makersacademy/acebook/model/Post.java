@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.annotations.CreationTimestamp;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Data
@@ -31,6 +30,13 @@ public class Post {
     @JoinColumn(name = "user_id")
     private User user;
 
+    @OneToMany(mappedBy = "post")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+
+    private List<Like> likes = new ArrayList<>();
+
+
     public Post() {}
 
     public Post(String content) {
@@ -47,4 +53,11 @@ public class Post {
     // Empty list, prevents null if there's no comments
     private List<Comment> comments = new ArrayList<>();
 
+    public int getLikeCount() {
+        return likes != null ? likes.size() : 0;
+    }
+
+    public int getCommentCount() {
+        return comments != null ? comments.size() : 0;
+    }
 }

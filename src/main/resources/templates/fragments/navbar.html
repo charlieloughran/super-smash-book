@@ -18,6 +18,17 @@
            th:classappend="${activePage == 'notifications'} ? 'active' : ''">Notifications</a>
         <a th:href="@{/logout}">Logout</a>
     </nav>
+
+    <form th:action="@{/users/search}" method="get" class="nav-search-form" role="search">
+        <label for="nav-user-search" class="sr-only">Search users</label>
+        <input id="nav-user-search"
+               type="search"
+               name="query"
+               th:value="${query}"
+               placeholder="Search users..."
+               class="nav-search-input" />
+        <button type="submit" class="nav-search-btn">Search</button>
+    </form>
 </header>
 
 </body>

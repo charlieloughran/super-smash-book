@@ -6,6 +6,15 @@
             <li><a href="/notifications">Notifications</a></li>
         </ul>
 
+        <form th:action="@{/users/search}" method="get" class="nav-search-form" role="search">
+            <input type="search"
+                   name="query"
+                   th:value="${query}"
+                   placeholder="Search users..."
+                   aria-label="Search users" />
+            <button type="submit">Search</button>
+        </form>
+
         <div class="nav-auth">
             <div sec:authorize="isAuthenticated()" class="auth-user">
                 <a href="/users/profile" id="user-details" sec:authentication="principal.attributes['email']"></a>

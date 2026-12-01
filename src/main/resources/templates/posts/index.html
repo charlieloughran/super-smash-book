@@ -12,20 +12,6 @@
 
 <main class="container">
 
-    <section class="composer-card">
-        <form action="#" th:action="@{/posts}" th:object="${post}" method="post" class="composer-form">
-            <label for="new-post-content" class="composer-label">NEW POST</label>
-            <textarea th:field="*{content}"
-                      th:id="new-post-content"
-                      rows="3"
-                      placeholder="Drop a status update..."></textarea>
-            <div class="composer-actions">
-                <input id="submit-new-post" type="submit" value="POST" class="btn-smash btn-primary" />
-                <input type="reset" value="CLEAR" class="btn-smash btn-secondary" />
-            </div>
-        </form>
-    </section>
-
     <section class="feed-stream">
         <div th:if="${#lists.isEmpty(posts)}" class="empty-feed">
             NO POSTS TO VIEW.
@@ -40,6 +26,11 @@
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
                 </div>
                 <p class="post-content" th:text="${post.content}"></p>
+
+                <img th:if="${post.ImagePath != null}"
+                     th:src="@{${post.ImagePath}}"
+                     alt="Post image"
+                     class="post-image" />
             </li>
         </ul>
     </section>

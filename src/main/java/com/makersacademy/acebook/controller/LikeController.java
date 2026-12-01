@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.view.RedirectView;
 
 import java.security.Principal;
 import java.util.Map;
@@ -33,7 +34,7 @@ public class LikeController {
 
     @PostMapping("/{postsId}/like")
     @Transactional
-    public String likePost(@PathVariable Long postId, Principal principal) {
+    public RedirectView likePost(@PathVariable Long postId, Principal principal) {
         User user = userRepository.findUserByUsername(principal.getName()).orElseThrow(() -> new RuntimeException("No User"));
         Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("No posts"));
 
@@ -45,7 +46,7 @@ public class LikeController {
             likeRepository.save(new Like(user, post));
 
         }
-        return "redirect:/posts";
+        return new RedirectView("/posts");
     }
 }
 

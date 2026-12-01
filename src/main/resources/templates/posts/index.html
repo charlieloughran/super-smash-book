@@ -42,6 +42,13 @@
 
                 <p class="post-content" th:text="${post.content}"></p>
 
+
+                <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
+                    <button type="submit" th:id="'like-post-' + ${post.id}">
+                        Like
+                    </button>
+                </form>
+
                 <div class="comments-section">
                     <ul th:id="'comments-' + ${post.id}" class="comments-list">
                         <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">

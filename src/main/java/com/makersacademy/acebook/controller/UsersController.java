@@ -26,7 +26,7 @@ public class UsersController {
         //System.out.println("after login was called");
         currentUserService.getOrCreateCurrentUser();
         System.out.println(currentUserService.getCurrentUser());
-        return new RedirectView("/posts");
+        return new RedirectView("/users/profile");
     }
 
     @GetMapping("/users/profile") // Show the User their profile

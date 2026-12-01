@@ -1,5 +1,6 @@
 package com.makersacademy.acebook.controller;
 
+import com.makersacademy.acebook.model.Like;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.LikeRepository;
@@ -34,11 +35,14 @@ public class PostsController {
     public String index(Model model) {
         List<Post> posts = postRepository.findAllByOrderByCreatedAtDesc();
 
+        for (Post post : posts){
+            List<Like> likesPerPost = likeRepository.findAllByPostId(post.getId());
+            post.setLikes(likesPerPost);
+
+        }
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
 
-        Long likes = likeRepository.count();
-        model.addAttribute("likes", likes);
         return "posts/index";
     }
 

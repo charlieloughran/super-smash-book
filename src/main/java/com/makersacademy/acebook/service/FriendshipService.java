@@ -86,18 +86,32 @@ public class FriendshipService {
     @Transactional
     public List<Friendship> getIncomingPendingRequests(Long userId) {
     // create a new copy list of friendships called pendingRequests
-        List<Friendship> pendingRequests = friendshipRepository
-                .findByAcceptedFalseAndFriendIdOrderByCreatedAtDesc(userId);
+        List<Friendship> pendingRequests = friendshipRepository.findByAcceptedFalseAndFriendIdOrderByCreatedAtDesc(userId);
         // return the copy of incoming pending requests
         return new ArrayList<>(pendingRequests);
     }
 
     @Transactional
     public List<Friendship> getOutgoingPendingRequests(Long userId) {
-        List<Friendship> sentRequests = friendshipRepository
-                .findByAcceptedFalseAndUserIdOrderByCreatedAtDesc(userId);
+        List<Friendship> sentRequests = friendshipRepository.findByAcceptedFalseAndUserIdOrderByCreatedAtDesc(userId);
         //retrun the copy of sent requests
         return new ArrayList<>(sentRequests);
 
+    }
+    @Transactional
+    public void cancelFriendRequest(Long friendshipId, Long currentUserId) {
+        Friendship friendship = friendshipRepository.findById(friendshipId)
+                .orElseThrow(() -> new IllegalArgumentException("Friend request not found"));
+
+        boolean isRequester = friendship.getUser().getId().equals(currentUserId);
+        if (!isRequester) {
+            throw new SecurityException("Only the sender can cancel this friend request");
+        }
+
+        if (friendship.isAccepted()) {
+            throw new IllegalStateException("Cannot cancel an already accepted friend request");
+        }
+
+        friendshipRepository.delete(friendship);
     }
 }

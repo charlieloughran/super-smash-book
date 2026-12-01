@@ -311,7 +311,7 @@ footer, .site-footer {
 }
 
 .post-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
     background-color: var(--color-bg-card);
 }
 
@@ -337,6 +337,7 @@ footer, .site-footer {
 }
 
 comments-section {
+  background: rgba(0,0,0,0.05);
   border-radius: var(--radius-sm);
   padding: var(--pad-lg);
   margin-top: var(--space-sm);

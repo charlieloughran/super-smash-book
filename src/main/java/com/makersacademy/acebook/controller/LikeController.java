@@ -45,7 +45,7 @@ public class LikeController {
             likeRepository.save(new Like(user, post));
 
         }
-        return "redirect:/post";
+        return "redirect:/posts";
     }
 }
 

@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 public class PostTest {
 
-	private Post post = new Post("hello");
+	private final Post post = new Post("hello");
 
 	@Test
 	public void postHasContent() {

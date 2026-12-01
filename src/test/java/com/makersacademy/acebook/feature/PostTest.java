@@ -99,6 +99,7 @@ public class PostTest {
         page.locator("#new-post-content").fill("This is a new test post");
         page.locator("#submit-new-post").click();
 
-        assertThat(page.locator("body")).isVisible();
+        assertThat(page.locator("#error-message")).hasText("User not found");
+
     }
 }

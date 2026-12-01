@@ -76,7 +76,7 @@ public class PostTest {
     public void testIndexPageShowsAllPosts() {
         browserHelper.visit("/posts");
 
-        assertThat(page.locator("body")).containsText(testPost.getContent());
+        assertThat(page.locator(".posts-list")).containsText(testPost.getContent());
     }
 
     @Test
@@ -87,7 +87,7 @@ public class PostTest {
         page.locator("#new-post-content").fill(newPostContent);
         page.locator("#submit-new-post").click();
 
-        assertThat(page.locator("body")).containsText(newPostContent);
+        assertThat(page.locator(".posts-list")).containsText(newPostContent);
     }
 
     @Test

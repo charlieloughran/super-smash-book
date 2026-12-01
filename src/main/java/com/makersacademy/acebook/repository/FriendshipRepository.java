@@ -4,6 +4,7 @@ import com.makersacademy.acebook.model.Friendship;
 import org.springframework.data.repository.CrudRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface FriendshipRepository extends CrudRepository <Friendship, Long>{
     // All accepted friendships where the user is either requester or addressee
@@ -21,4 +22,5 @@ public interface FriendshipRepository extends CrudRepository <Friendship, Long>{
     List<Friendship> findByAcceptedFalseAndUserIdOrderByCreatedAtDesc(Long userId);
 
 
+    Optional<Object> findByUserIdAndFriendIdOrUserIdAndFriendId(Long requesterId, Long addresseeId, Long addresseeId1, Long requesterId1);
 }

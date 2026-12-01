@@ -2,6 +2,7 @@ package com.makersacademy.acebook.controller;
 
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.LikeRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
 import net.minidev.json.JSONUtil;
@@ -25,6 +26,8 @@ public class PostsController {
     @Autowired
     CurrentUserService currentUserService;
 
+    @Autowired
+    LikeRepository likeRepository;
 
 
     @GetMapping("/posts")
@@ -33,6 +36,9 @@ public class PostsController {
 
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
+
+        Long likes = likeRepository.count();
+        model.addAttribute("likes", likes);
         return "posts/index";
     }
 

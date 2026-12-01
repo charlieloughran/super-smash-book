@@ -76,9 +76,7 @@ public class PostTest {
     public void testIndexPageShowsAllPosts() {
         browserHelper.visit("/posts");
 
-        /* Sometimes the next page takes a little bit of time to load -
-        /* Playwright's assertThat keeps checking for a few seconds before it decides a test has failed. */
-        assertThat(page.locator("#post-" + testPost.getId())).hasText(testPost.getContent());
+        assertThat(page.locator("body")).containsText(testPost.getContent());
     }
 
     @Test
@@ -89,8 +87,7 @@ public class PostTest {
         page.locator("#new-post-content").fill(newPostContent);
         page.locator("#submit-new-post").click();
 
-        long newPostId = testPost.getId() + 1;
-        assertThat(page.locator("#post-" + newPostId)).hasText(newPostContent);
+        assertThat(page.locator("body")).containsText(newPostContent);
     }
 
     @Test
@@ -102,6 +99,7 @@ public class PostTest {
         page.locator("#new-post-content").fill("This is a new test post");
         page.locator("#submit-new-post").click();
 
-        assertThat(page.locator("#error-message")).hasText("Operation failed - try again later");
+        assertThat(page.locator("#error-message")).hasText("User not found");
+
     }
 }

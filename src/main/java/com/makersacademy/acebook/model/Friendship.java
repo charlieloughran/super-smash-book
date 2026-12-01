@@ -16,18 +16,18 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Getter
 @Setter
-public class Friendships {
+public class Friendship {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // fetch type lazy means that it won't load the related user from the database until code accesses that field
-    @ManyToOne(fetch = FetchType.LAZY)
+
+    @ManyToOne
     //Join the user database on id, for the requester
     @JoinColumn(name = "requester_id",referencedColumnName = "id", nullable = false)
     private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     //Join the user database on id for the addressee
     @JoinColumn(name = "addressee_id",referencedColumnName = "id",nullable = false)
     private User friend;

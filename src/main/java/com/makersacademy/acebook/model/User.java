@@ -23,10 +23,10 @@ public class User {
     private List<Post> posts = new ArrayList<>();
 
     @OneToMany(mappedBy ="user")
-    private List<Friendships> sentRequests = new ArrayList<>();
+    private List<Friendship> sentRequests = new ArrayList<>();
 
     @OneToMany(mappedBy ="friend")
-    private List<Friendships> receivedRequests = new ArrayList<>();
+    private List<Friendship> receivedRequests = new ArrayList<>();
 
 
 

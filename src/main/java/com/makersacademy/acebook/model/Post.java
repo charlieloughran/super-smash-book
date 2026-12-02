@@ -2,9 +2,7 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.ToString;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,6 +13,9 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name = "POSTS")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Post {
 
     @Id
@@ -40,10 +41,11 @@ public class Post {
     private List<Like> likes = new ArrayList<>();
 
 
-    public Post() {}
 
-    public Post(String content) {
+
+    public Post(String content,User user) {
         this.content = content;
+        this.user = user;
 
     }
     // Builds the photo URL using the user's ID and image filename.

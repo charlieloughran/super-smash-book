@@ -45,6 +45,7 @@ public class PostsController {
 
         }
         model.addAttribute("posts", posts);
+        model.addAttribute("post",new Post());
         return "posts/index";
     }
 

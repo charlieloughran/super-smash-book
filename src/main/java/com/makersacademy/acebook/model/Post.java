@@ -44,14 +44,13 @@ public class Post {
 
 
 
-    public Post(String content,User user) {
+    public Post(String content) {
         this.content = content;
-        this.user = user;
+
 
     }
 
-    public Post(String string) {
-    }
+
 
     // Builds the photo URL using the user's ID and image filename.
     // Returns null if either is missing. @Transient keeps the URL out of the database.

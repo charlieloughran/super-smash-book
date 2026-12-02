@@ -5,13 +5,15 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDateTime;
+
 public class PostTest {
 
-	private Post post = new Post("hello");
+    final private User user = new User("testuser123");
+	final private Post post = new Post("hello", user, LocalDateTime.of(2025,11,14, 14, 14));
 
 	@Test
 	public void postHasContent() {
 		assertThat(post.getContent(), containsString("hello"));
 	}
-
 }

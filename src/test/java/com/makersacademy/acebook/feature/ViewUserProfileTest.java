@@ -63,7 +63,7 @@ public class ViewUserProfileTest {
         author.setName("Jon");
         userRepository.save(author);
 
-        Post post = new Post("Hello from Jon");
+        Post post = new Post("Hello from Jon", author, LocalDateTime.of(2026, 12, 2, 14, 14));
         post.setUser(author);
         postRepository.save(post);
 
@@ -81,11 +81,11 @@ public class ViewUserProfileTest {
         author.setName("Charlie");
         userRepository.save(author);
 
-        Post olderPost = new Post("Older Charlie post");
+        Post olderPost = new Post("Older Charlie post", author, LocalDateTime.of(2026, 12, 2, 14, 14));
         olderPost.setUser(author);
         olderPost.setCreatedAt(LocalDateTime.now().minusHours(2));
 
-        Post newerPost = new Post("Newer Charlie post");
+        Post newerPost = new Post("Newer Charlie post", author, LocalDateTime.of(2026, 12, 2, 14, 14));
         newerPost.setUser(author);
         newerPost.setCreatedAt(LocalDateTime.now().minusMinutes(5));
 

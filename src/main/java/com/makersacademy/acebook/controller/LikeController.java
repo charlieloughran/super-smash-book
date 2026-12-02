@@ -7,6 +7,7 @@ import com.makersacademy.acebook.repository.LikeRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
+import com.makersacademy.acebook.service.LikeService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,35 +25,16 @@ import java.util.Optional;
 public class LikeController {
 
     @Autowired
-    LikeRepository likeRepository;
-
-    @Autowired
-    PostRepository postRepository;
-
-    @Autowired
-    UserRepository userRepository;
-
-
-    @Autowired
     CurrentUserService currentUserService;
+
+    @Autowired
+    LikeService likeService;
 
     @PostMapping("/{postId}/like")
     @Transactional
-    public RedirectView likePost(@PathVariable Long postId, Principal principal) {
-//        User user = userRepository.findUserByUsername(principal.getName()).orElseThrow(() -> new RuntimeException("No User"));
+    public RedirectView likePost(@PathVariable Long postId) {
         User currentUser = currentUserService.getCurrentUser();
-        Post post = postRepository.findById(postId).orElseThrow(() -> new RuntimeException("No posts"));
-
-        Optional<Like> currentlikes = likeRepository.findByPostAndUser(post, currentUser);
-        System.out.println("Havent reached it yet");
-        System.out.println(currentlikes);
-        if (currentlikes.isPresent()) {
-            likeRepository.delete(currentlikes.get());
-        } else {
-            likeRepository.save(new Like(currentUser, post));
-
-        }
-
+        likeService.toggleLike(postId, currentUser);
         return new RedirectView("/posts");
     }
 }

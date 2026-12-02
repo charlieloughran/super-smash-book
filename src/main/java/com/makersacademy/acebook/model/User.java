@@ -20,9 +20,12 @@ public class User {
     private String username;
     private boolean enabled;
     private String name;
+    private String bio;
 
     @OneToMany(mappedBy = "user")
+    // Added this to avoid infinite loop when printing a user as text
     @ToString.Exclude
+    // Same as above
     @EqualsAndHashCode.Exclude
     private List<Post> posts = new ArrayList<>();
 

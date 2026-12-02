@@ -22,7 +22,16 @@
             <li class="pending-item retro-box"
                 th:each="request : ${outgoingRequests}"
                 th:id="'request-' + ${request.id}"
-                th:text="${request.friend.name}">
+                style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+
+                <a th:href="@{/users/{id}(id=${request.friend.id})}"
+                   th:text="${!#strings.isEmpty(request.friend.name) ? request.friend.name : request.friend.username}">
+                    Recipient Name
+                </a>
+
+                <form th:action="@{/friends/{friendshipId}/cancel(friendshipId=${request.id})}" method="post">
+                    <button type="submit" class="friends-banner-btn">CANCEL REQUEST</button>
+                </form>
             </li>
         </ul>
         <p class="none-pending retro-box"
@@ -36,8 +45,11 @@
         <ul class="friends-list" th:if="${friends != null and !friends.isEmpty()}">
             <li class="pending-item retro-box"
                 th:each="friend : ${friends}"
-                th:id="'friend-' + ${friend.id}"
-                th:text="${friend.name}">
+                th:id="'friend-' + ${friend.id}">
+                <a th:href="@{/users/{id}(id=${friend.id})}"
+                   th:text="${!#strings.isEmpty(friend.name) ? friend.name : friend.username}">
+                    Friend Name
+                </a>
             </li>
         </ul>
         <p th:if="${friends == null or friends.isEmpty()}">

@@ -52,6 +52,14 @@ public class FriendsController {
 
         return modelAndView;
     }
+
+    @PostMapping("/friends/{friendshipId}/cancel")
+    public RedirectView cancelOutgoingRequest(@PathVariable long friendshipId) {
+        friendshipService.cancelFriendRequest(friendshipId, currentUserService.getCurrentUser().getId());
+        return new RedirectView("/friends");
+    }
+
+
     @PostMapping("/friends/{friendshipId}/confirm")
     public RedirectView confirmRequest(@PathVariable long friendshipId) {
         friendshipService.acceptFriendRequest(friendshipId, currentUserService.getCurrentUser().getId());

@@ -115,6 +115,7 @@ public class FriendshipService {
 
         friendshipRepository.delete(friendship);
     }
+
     @Transactional
     public void declineFriendRequest(Long friendshipId, Long currentUserId) {
         Friendship friendship = friendshipRepository.findById(friendshipId)

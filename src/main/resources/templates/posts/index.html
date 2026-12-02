@@ -4,13 +4,28 @@
 <head lang="en">
     <meta charset="UTF-8"/>
     <title>Super Smash Book - Feed</title>
-    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" th:href="@{/main.css}" />
 </head>
 <body>
 
-<div th:insert="fragments/header :: header">  </div>
+<div th:insert="fragments/header :: header"></div>
 
 <main class="container">
+
+    <section class="composer-card">
+        <form action="#" th:action="@{/posts}" th:object="${post}" method="post">
+            <textarea th:field="*{content}"
+                      th:id="new-post-content"
+                      rows="3"
+                      placeholder="Drop a status update..."></textarea>
+            <div>
+                <input id="submit-new-post" type="submit" value="POST" />
+                <input type="reset" value="CLEAR" />
+            </div>
+        </form>
+    </section>
+
+    <p id="comment-error" th:if="${commentError}" th:text="${commentError}"></p>
 
     <section class="feed-stream">
         <div th:if="${#lists.isEmpty(posts)}" class="empty-feed">
@@ -18,14 +33,41 @@
         </div>
 
         <ul class="posts-list">
-            <li th:each="post: ${posts}"
-                th:id="'post-' + ${post.id}"
-                class="post-card">
+            <li th:each="post: ${posts}" th:id="'post-' + ${post.id}" class="post-card">
+
                 <div class="post-meta">
-                    <span class="post-tag">CHALLENGER</span>
+                    <span>CHALLENGER</span>
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
                 </div>
+
                 <p class="post-content" th:text="${post.content}"></p>
+
+
+                <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
+                    <button class="like-btn" type="submit" th:id="'like-post-' + ${post.id}">
+                        <strong>Likes   </strong><span class="like-counter" th:text="${post.likeCount}">0</span>
+                    </button>
+                </form>
+
+                <div class="comments-section">
+                    <ul th:id="'comments-' + ${post.id}" class="comments-list">
+                        <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
+                            <div class="comment-header">
+                                <strong th:text="${comment.user != null ? comment.user.username : 'Deleted user'}"></strong>
+                                <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                            </div>
+                            <p class="comment-content" th:text="${comment.content}"></p>
+                        </li>
+                    </ul>
+
+                    <form  class="form" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
+                        <input type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required />
+                        <input type="submit" value="Comment" th:id="'submit-comment-' + ${post.id}" />
+                        <strong>Comments  </strong><span class="like-counter" th:text="${post.commentCount}">0</span>
+
+                    </form>
+                </div>
+
 
                 <img th:if="${post.ImagePath != null}"
                      th:src="@{${post.ImagePath}}"

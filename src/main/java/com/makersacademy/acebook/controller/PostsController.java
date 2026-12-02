@@ -1,7 +1,9 @@
 package com.makersacademy.acebook.controller;
 
+import com.makersacademy.acebook.model.Like;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.LikeRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
 import com.makersacademy.acebook.util.FileUploadUtil;
@@ -29,12 +31,19 @@ public class PostsController {
     @Autowired
     CurrentUserService currentUserService;
 
+    @Autowired
+    LikeRepository likeRepository;
 
 
     @GetMapping("/posts")
     public String index(Model model) {
         List<Post> posts = postRepository.findAllByOrderByCreatedAtDesc(); // list posts order by newest
 
+        for (Post post : posts){
+            List<Like> likesPerPost = likeRepository.findAllByPostId(post.getId());
+            post.setLikes(likesPerPost);
+
+        }
         model.addAttribute("posts", posts);
         return "posts/index";
     }
@@ -47,6 +56,7 @@ public class PostsController {
 
         // Find the signed-in user and set them as the author of the post.
         User loggedInUser = currentUserService.getCurrentUser();
+
         post.setUser(loggedInUser);
 
         // Only save a photo if the user adds a photo.
@@ -64,20 +74,22 @@ public class PostsController {
 
         // Save the post to the database, with or without a photo.
         postRepository.save(post);
-
         // Take the user back to the feed to see their new post.
-        return new RedirectView("/post");
+        return new RedirectView("/posts");
     }
+
     @GetMapping("/posts/upload") // Add a new post on its own page
     public ModelAndView createPost () {
-        ModelAndView newPost = new ModelAndView("posts/new");
+        ModelAndView newPost = new ModelAndView("/posts/new");
+        Iterable<Post> posts = postRepository.findAll();
+        newPost.addObject("posts", posts);
         newPost.addObject("post", new Post());
         return newPost;
     }
 
     @GetMapping("/posts/show") // Shows post details Likes and Comments
     public ModelAndView showPostDetails () {
-        return new ModelAndView("posts/show");
+        return new ModelAndView("/posts/show");
     }
 
 

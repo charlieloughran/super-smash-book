@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
@@ -48,7 +49,10 @@
                 </div>
 
                 <p class="post-content" th:text="${post.content}"></p>
-
+                <img th:if="${post.imagePath != null}"
+                th:src="@{${post.imagePath}}"
+                alt="Post image"
+                class="post-image" />
 
                 <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
                     <button class="like-btn" type="submit" th:id="'like-post-' + ${post.id}">
@@ -74,7 +78,6 @@
 
                     </form>
                 </div>
-
             </li>
         </ul>
     </section>

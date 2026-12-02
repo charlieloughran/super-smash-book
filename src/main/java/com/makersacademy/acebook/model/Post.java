@@ -13,14 +13,10 @@ import java.util.Optional;
 
 @Data
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
 @Table(name = "POSTS")
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Post {
 
     @Id

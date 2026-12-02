@@ -2,6 +2,9 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
 import java.util.List;
 
 import java.util.ArrayList;
@@ -10,6 +13,7 @@ import static java.lang.Boolean.TRUE;
 
 @Data
 @Entity
+
 @Table(name = "USERS")
 public class User {
     @Id
@@ -19,6 +23,7 @@ public class User {
     private boolean enabled;
     private String name;
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "user")
     private List<Post> posts = new ArrayList<>();
 

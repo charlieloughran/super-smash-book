@@ -36,7 +36,7 @@ public class MyProfileTest {
         browserHelper = new BrowserHelper(port);
         page = browserHelper.page();
 
-        //signed in user with display name
+        //signed-in user with display name
         testUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
         testUser.setName("Test User");
         userRepository.save(testUser);

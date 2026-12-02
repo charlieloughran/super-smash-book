@@ -32,7 +32,6 @@ public class Post {
     private String image;
 
     @ManyToOne
-    @ToString.Exclude
     @JoinColumn(name = "user_id")
     // Added this to avoid infinite loop when printing a user as text
     @ToString.Exclude

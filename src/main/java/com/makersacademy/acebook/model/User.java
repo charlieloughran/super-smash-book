@@ -2,6 +2,9 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
 import java.util.List;
 
 import java.util.ArrayList;
@@ -18,8 +21,13 @@ public class User {
     private String username;
     private boolean enabled;
     private String name;
+    private String bio;
 
     @OneToMany(mappedBy = "user")
+    // Added this to avoid infinite loop when printing a user as text
+    @ToString.Exclude
+    // Same as above
+    @EqualsAndHashCode.Exclude
     private List<Post> posts = new ArrayList<>();
 
     public User() {

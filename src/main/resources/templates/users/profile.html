@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Super Smash Book - My Page</title>
     <link rel="stylesheet" href="/main.css" />
 </head>
 <body>
@@ -10,6 +10,53 @@
 
 <main class="container">
 
+    <!--    Profile: photo, name and bio -->
+    <section id="my-profile" class="composer-card">
+        <!--        Placeholder photo (first letter of name) until SSB-10 adds photos -->
+        <div id="my-page-photo" class="profile-photo"
+             th:text="${#strings.isEmpty(user.name) ? '?' : #strings.substring(user.name, 0, 1)}"></div>
+        <!--        Display name, falls back to email if no name is set -->
+        <h1 id="my-page-name" th:text="${user.name != null ? user.name : user.username}"></h1>
+        <!--        Bio, or a message if there isn't one yet -->
+        <p id="my-page-bio" th:text="${user.bio != null ? user.bio : 'No bio yet.'}"></p>
+        <!--        Error message if the bio is too long -->
+        <p id="bio-error" th:if="${bioError}" th:text="${bioError}"></p>
+
+        <!--        Form to write or change your bio -->
+        <form th:action="@{/users/profile/bio}" method="post">
+            <textarea name="bio" id="bio-input" rows="3" maxlength="300"
+                      placeholder="Write something about yourself..."
+                      th:text="${user.bio}"></textarea>
+            <input type="submit" value="Save bio" id="save-bio" />
+        </form>
+    </section>
+
+    <!--    The user's own posts, newest first -->
+    <section class="feed-stream">
+        <h2>MY POSTS</h2>
+
+        <div th:if="${#lists.isEmpty(posts)}" class="empty-feed">
+            You haven't posted anything yet.
+        </div>
+
+        <ul id="my-posts" class="posts-list">
+            <li th:each="post : ${posts}" th:id="'my-post-' + ${post.id}" class="post-card">
+                <p class="post-content" th:text="${post.content}"></p>
+                <span th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                <!--                Like count for this post -->
+                <span th:id="'like-count-' + ${post.id}" th:text="${post.likeCount} + ' likes'"></span>
+
+                <!--                This post's comments, newest first -->
+                <ul th:id="'comments-' + ${post.id}">
+                    <li th:each="comment : ${post.comments}">
+                        <strong th:text="${comment.user != null ? comment.user.username : 'Deleted user'}"></strong>
+                        <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                        <p th:text="${comment.content}"></p>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </section>
 </main>
 
 <div th:insert="fragments/footer :: footer">  </div>

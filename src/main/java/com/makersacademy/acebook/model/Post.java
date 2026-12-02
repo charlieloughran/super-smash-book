@@ -28,6 +28,10 @@ public class Post {
 
     @ManyToOne
     @JoinColumn(name = "user_id")
+    // Added this to avoid infinite loop when printing a user as text
+    @ToString.Exclude
+    // Same as above
+    @EqualsAndHashCode.Exclude
     private User user;
 
     @OneToMany(mappedBy = "post")

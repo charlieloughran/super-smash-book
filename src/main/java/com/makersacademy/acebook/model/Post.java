@@ -51,7 +51,7 @@ public class Post {
         this.content = content;
         this.user = user;
         this.createdAt = createdAt;
-
+    }
     // Builds the photo URL using the user's ID and image filename.
     // Returns null if either is missing. @Transient keeps the URL out of the database.
     @Transient

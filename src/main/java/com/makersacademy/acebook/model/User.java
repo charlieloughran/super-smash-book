@@ -2,6 +2,8 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.util.List;
 
 import java.util.ArrayList;
@@ -10,6 +12,7 @@ import static java.lang.Boolean.TRUE;
 
 @Data
 @Entity
+@NoArgsConstructor
 @Table(name = "USERS")
 public class User {
     @Id
@@ -22,17 +25,11 @@ public class User {
     @OneToMany(mappedBy = "user")
     private List<Post> posts = new ArrayList<>();
 
-    public User() {
-        this.enabled = TRUE;
-    }
 
-    public User(String username) {
+    public User(String username, boolean enabled, String name) {
         this.username = username;
         this.enabled = TRUE;
+        this.name = name;
     }
 
-    public User(String username, boolean enabled) {
-        this.username = username;
-        this.enabled = enabled;
-    }
 }

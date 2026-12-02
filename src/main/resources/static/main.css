@@ -313,6 +313,7 @@ footer, .site-footer {
     border: var(--border-solid);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-sm);
+}
 
 .feed-stream {
     margin-top: var(--space-section);
@@ -399,15 +400,16 @@ comments-section {
   color: var(--color-text-main);
   justify-content: space-between;
   align-items: center;
-  font-size: var(--font-sm);
+  font-size: var(--font-size-sm);
   margin-bottom: 0.25rem;
 }
 
 .comment-content {
   color: var(--color-text-main);
-  font-size: var(--font-md);
+  font-size: var(--font-size-md;
   margin: 0;
 }
+
 .like-btn {
     background: var(--color-secondary);
     color: var(--color-text-inverse);

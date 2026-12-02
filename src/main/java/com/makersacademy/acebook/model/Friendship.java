@@ -1,10 +1,7 @@
 package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
@@ -21,12 +18,13 @@ public class Friendship {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
+    @ToString.Exclude
     @ManyToOne
     //Join the user database on id, for the requester
     @JoinColumn(name = "requester_id",referencedColumnName = "id", nullable = false)
     private User user;
 
+    @ToString.Exclude
     @ManyToOne
     //Join the user database on id for the addressee
     @JoinColumn(name = "addressee_id",referencedColumnName = "id",nullable = false)

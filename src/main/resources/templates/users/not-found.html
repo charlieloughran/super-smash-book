@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Not Found</title>
+    <link rel="stylesheet" href="/main.css" />
+</head>
+<body>
+<div th:insert="fragments/header :: header"></div>
+
+<main class="container">
+    <h1>User not found</h1>
+    <p>That profile does not exist or may have been removed.</p>
+    <a href="/posts">Back to feed</a>
+</main>
+
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>

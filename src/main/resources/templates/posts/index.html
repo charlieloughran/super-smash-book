@@ -39,6 +39,13 @@
                 <div class="post-meta">
                     <span>CHALLENGER</span>
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
+                    <!--    added a link to my profile if it's your post, plain text if not -->
+                    <a th:if="${post.user != null and post.user.username == currentUsername}"
+                       th:href="@{/users/profile}"
+                       th:id="'post-author-' + ${post.id}"
+                       th:text="${post.user.name != null ? post.user.name : post.user.username}"></a>
+                    <span th:if="${post.user != null and post.user.username != currentUsername}"
+                          th:text="${post.user.name != null ? post.user.name : post.user.username}"></span>
                 </div>
 
                 <p class="post-content" th:text="${post.content}"></p>

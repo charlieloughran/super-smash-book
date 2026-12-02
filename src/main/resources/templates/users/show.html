@@ -1,17 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-    <link rel="stylesheet" href="/main.css" />
+    <title>User Profile</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
 </head>
 <body>
-<div th:insert="fragments/header :: header">  </div>
+<div th:insert="fragments/header :: header"></div>
 
 <main class="container">
+    <h1 th:text="${!#strings.isEmpty(profileUser.name) ? profileUser.name : profileUser.username}">User</h1>
+    <p th:text="'@' + ${profileUser.username}"></p>
 
+    <div th:if="${!isOwnProfile}">
+        <span th:if="${areFriends}">Friends</span>
+        <button th:unless="${areFriends}" type="button">Add friend</button>
+    </div>
+
+    <h2>Posts</h2>
+    <div th:if="${#lists.isEmpty(posts)}">
+        No posts yet.
+    </div>
+    <ul>
+        <li th:each="post : ${posts}">
+            <p th:text="${post.content}"></p>
+        </li>
+    </ul>
 </main>
 
-<div th:insert="fragments/footer :: footer">  </div>
+<div th:insert="fragments/footer :: footer"></div>
 </body>
 </html>

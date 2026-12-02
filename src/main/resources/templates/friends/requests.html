@@ -34,10 +34,10 @@
                 </a>
 
                 <div style="display: flex; gap: 8px;">
-                    <form th:action="@{/friend-requests/{id}/accept(id=${request.id})}" method="post">
+                    <form th:action="@{/friends/{friendshipId}/confirm(friendshipId=${request.id})}" method="post">
                         <button type="submit" class="friends-banner-btn">ACCEPT</button>
                     </form>
-                    <form th:action="@{/friend-requests/{id}/decline(id=${request.id})}" method="post">
+                    <form th:action="@{/friends/{friendshipId}/deny(friendshipId=${request.id})}" method="post">
                         <button type="submit" class="friends-banner-btn">DECLINE</button>
                     </form>
                 </div>

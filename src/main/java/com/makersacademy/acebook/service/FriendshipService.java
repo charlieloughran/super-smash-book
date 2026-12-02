@@ -68,7 +68,7 @@ public class FriendshipService {
                 // call all friendships where the user is the requester or the receiver and the bool is true
                 .findByAcceptedTrueAndUserIdOrAcceptedTrueAndFriendIdOrderByCreatedAtDesc(userId, userId);
         List<User> friends = new ArrayList<>();
-        for (Friendship friendship : friendships){
+        for (Friendship friendship : friendships) {
             friends.add(getOtherUser(friendship, userId));
         }
         return friends;
@@ -85,7 +85,7 @@ public class FriendshipService {
 
     @Transactional
     public List<Friendship> getIncomingPendingRequests(Long userId) {
-    // create a new copy list of friendships called pendingRequests
+        // create a new copy list of friendships called pendingRequests
         List<Friendship> pendingRequests = friendshipRepository.findByAcceptedFalseAndFriendIdOrderByCreatedAtDesc(userId);
         // return the copy of incoming pending requests
         return new ArrayList<>(pendingRequests);
@@ -98,6 +98,7 @@ public class FriendshipService {
         return new ArrayList<>(sentRequests);
 
     }
+
     @Transactional
     public void cancelFriendRequest(Long friendshipId, Long currentUserId) {
         Friendship friendship = friendshipRepository.findById(friendshipId)
@@ -110,6 +111,22 @@ public class FriendshipService {
 
         if (friendship.isAccepted()) {
             throw new IllegalStateException("Cannot cancel an already accepted friend request");
+        }
+
+        friendshipRepository.delete(friendship);
+    }
+    @Transactional
+    public void declineFriendRequest(Long friendshipId, Long currentUserId) {
+        Friendship friendship = friendshipRepository.findById(friendshipId)
+                .orElseThrow(() -> new IllegalArgumentException("Friend request not found"));
+
+        boolean isRecipient = friendship.getFriend().getId().equals(currentUserId);
+        if (!isRecipient) {
+            throw new SecurityException("Only the recipient can decline this friend request");
+        }
+
+        if (friendship.isAccepted()) {
+            throw new IllegalStateException("Cannot decline an already accepted friend request");
         }
 
         friendshipRepository.delete(friendship);

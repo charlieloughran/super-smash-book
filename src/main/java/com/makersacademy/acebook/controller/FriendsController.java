@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
@@ -52,13 +53,14 @@ public class FriendsController {
         return modelAndView;
     }
     @PostMapping("/friends/{friendshipId}/confirm")
-    public RedirectView confirmRequest(long friendshipId){
+    public RedirectView confirmRequest(@PathVariable long friendshipId) {
         friendshipService.acceptFriendRequest(friendshipId, currentUserService.getCurrentUser().getId());
         return new RedirectView("/friends");
     }
+
     @PostMapping("/friends/{friendshipId}/deny")
-    public RedirectView cancelRequest(long friendshipId){
-        friendshipService.cancelFriendRequest(friendshipId,currentUserService.getCurrentUser().getId());
+    public RedirectView denyRequest(@PathVariable long friendshipId) {
+        friendshipService.declineFriendRequest(friendshipId, currentUserService.getCurrentUser().getId());
         return new RedirectView("/friends");
     }
 

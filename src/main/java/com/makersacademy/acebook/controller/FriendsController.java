@@ -28,9 +28,11 @@ public class FriendsController {
     public ModelAndView showFriendsList () {
             Long userId = currentUserService.getOrCreateCurrentUser().getId();
             List<User> friends = friendshipService.getFriends(userId);
+            List<Friendship> outgoingRequests = friendshipService.getOutgoingPendingRequests(userId);
 
             ModelAndView modelAndView = new ModelAndView("friends/index");
             modelAndView.addObject("friends", friends);
+            modelAndView.addObject("outgoingRequests", outgoingRequests);
             return modelAndView;
         }
 
@@ -41,11 +43,11 @@ public class FriendsController {
     public ModelAndView showFriendRequests () {
         Long userId = currentUserService.getOrCreateCurrentUser().getId();
         List<Friendship> incomingRequests = friendshipService.getIncomingPendingRequests(userId);
-        List<Friendship> outgoingRequests = friendshipService.getOutgoingPendingRequests(userId);
+
 
         ModelAndView modelAndView = new ModelAndView("friends/requests");
         modelAndView.addObject("incomingRequests", incomingRequests);
-        modelAndView.addObject("outgoingRequests", outgoingRequests);
+
 
         return modelAndView;
     }

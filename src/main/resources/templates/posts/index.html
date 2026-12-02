@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
@@ -67,7 +68,10 @@
 
                     </form>
                 </div>
-
+                <img th:if="${post.imagePath != null}"
+                     th:src="@{${post.imagePath}}"
+                     alt="Post image"
+                     class="post-image" />
             </li>
         </ul>
     </section>

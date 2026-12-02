@@ -6,15 +6,19 @@ import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.LikeRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
+import com.makersacademy.acebook.util.FileUploadUtil;
 import net.minidev.json.JSONUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.io.IOException;
 import java.util.List;
 
 
@@ -33,7 +37,7 @@ public class PostsController {
 
     @GetMapping("/posts")
     public String index(Model model) {
-        List<Post> posts = postRepository.findAllByOrderByCreatedAtDesc();
+        List<Post> posts = postRepository.findAllByOrderByCreatedAtDesc(); // list posts order by newest
 
         for (Post post : posts){
             List<Like> likesPerPost = likeRepository.findAllByPostId(post.getId());
@@ -41,9 +45,38 @@ public class PostsController {
 
         }
         model.addAttribute("posts", posts);
-        model.addAttribute("post", new Post());
-
+        model.addAttribute("post",new Post());
         return "posts/index";
+    }
+
+    @PostMapping("/posts/upload")
+    public RedirectView create(@ModelAttribute Post post,
+                               @RequestParam("imageFile") MultipartFile multipartFile)
+            throws IOException {
+        // Spring puts the form text into post and the selected photo into multipartFile.
+
+        // Find the signed-in user and set them as the author of the post.
+        User loggedInUser = currentUserService.getCurrentUser();
+
+        post.setUser(loggedInUser);
+
+        // Only save a photo if the user adds a photo.
+        if (!multipartFile.isEmpty()) {
+            // Normalise the uploaded filename and build a folder path using the user's ID.
+            String fileName = StringUtils.cleanPath(multipartFile.getOriginalFilename());
+            String uploadDir = "user-photos/" + loggedInUser.getId();
+
+            // Save the photo locally. If saving fails, the IOException stops this method.
+            FileUploadUtil.saveFile(uploadDir, fileName, multipartFile);
+
+            // Store the filename on the post so the feed can find the photo later.
+            post.setImage(fileName);
+        }
+
+        // Save the post to the database, with or without a photo.
+        postRepository.save(post);
+        // Take the user back to the feed to see their new post.
+        return new RedirectView("/posts");
     }
 
     @PostMapping("/posts")
@@ -55,7 +88,7 @@ public class PostsController {
         return new RedirectView("/posts");
     }
 
-    @GetMapping("/posts/add") // Add a new post on its own page
+    @GetMapping("/posts/upload") // Add a new post on its own page
     public ModelAndView createPost () {
         ModelAndView newPost = new ModelAndView("/posts/new");
         Iterable<Post> posts = postRepository.findAll();
@@ -63,6 +96,8 @@ public class PostsController {
         newPost.addObject("post", new Post());
         return newPost;
     }
+
+
 
     @GetMapping("/posts/show") // Shows post details Likes and Comments
     public ModelAndView showPostDetails () {

@@ -2,9 +2,7 @@ package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
 
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.ToString;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +12,9 @@ import java.time.LocalDateTime;
 
 @Data
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
 @Table(name = "POSTS")
 public class Post {
 
@@ -37,10 +38,11 @@ public class Post {
     private List<Like> likes = new ArrayList<>();
 
 
-    public Post() {}
-
-    public Post(String content) {
+    public Post(String content, User user, LocalDateTime createdAt) {
         this.content = content;
+        this.user = user;
+        this.createdAt = createdAt;
+
     }
 
     // One post to many comments, mapped to post

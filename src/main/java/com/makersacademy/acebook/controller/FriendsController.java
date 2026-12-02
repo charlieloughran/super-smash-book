@@ -1,12 +1,19 @@
 package com.makersacademy.acebook.controller;
 
+import com.makersacademy.acebook.model.Friendship;
 import com.makersacademy.acebook.model.Post;
+import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.service.CurrentUserService;
 import com.makersacademy.acebook.service.FriendshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.view.RedirectView;
+
+import java.util.List;
 
 @Controller
 public class FriendsController {
@@ -14,16 +21,45 @@ public class FriendsController {
     @Autowired
     FriendshipService friendshipService;
     @Autowired
+    CurrentUserService currentUserService;
+
 
     @GetMapping("/friends") // Shows post details Likes and Comments
     public ModelAndView showFriendsList () {
-        return new ModelAndView("/friends/index");
-    }
+            Long userId = currentUserService.getOrCreateCurrentUser().getId();
+            List<User> friends = friendshipService.getFriends(userId);
+
+            ModelAndView modelAndView = new ModelAndView("friends/index");
+            modelAndView.addObject("friends", friends);
+            return modelAndView;
+        }
+
+
+
 
     @GetMapping("/friends/requests") // Shows post details Likes and Comments
     public ModelAndView showFriendRequests () {
-        return new ModelAndView("/friends/requests");
+        Long userId = currentUserService.getOrCreateCurrentUser().getId();
+        List<Friendship> incomingRequests = friendshipService.getIncomingPendingRequests(userId);
+        List<Friendship> outgoingRequests = friendshipService.getOutgoingPendingRequests(userId);
+
+        ModelAndView modelAndView = new ModelAndView("friends/requests");
+        modelAndView.addObject("incomingRequests", incomingRequests);
+        modelAndView.addObject("outgoingRequests", outgoingRequests);
+
+        return modelAndView;
     }
+    @PostMapping("/friends/{friendshipId}/confirm")
+    public RedirectView confirmRequest(long friendshipId){
+        friendshipService.acceptFriendRequest(friendshipId, currentUserService.getCurrentUser().getId());
+        return new RedirectView("/friends");
+    }
+    @PostMapping("/friends/{friendshipId}/deny")
+    public RedirectView cancelRequest(long friendshipId){
+        friendshipService.cancelFriendRequest(friendshipId,currentUserService.getCurrentUser().getId());
+        return new RedirectView("/friends");
+    }
+
 }
 
 

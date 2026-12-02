@@ -59,6 +59,10 @@ public class Post {
         return likes != null ? likes.size() : 0;
     }
 
+    public void addLike(Like like){
+        this.likes.add(like);
+    }
+
     public int getCommentCount() {
         return comments != null ? comments.size() : 0;
     }

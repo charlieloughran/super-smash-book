@@ -17,6 +17,10 @@ import java.util.Optional;
 @Setter
 @NoArgsConstructor
 @Table(name = "POSTS")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Post {
 
     @Id
@@ -25,8 +29,11 @@ public class Post {
     private String content;
 
     @CreationTimestamp
-    @Column(name = "created_at")
+    @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
+
+    @Column(name = "image", nullable = true)
+    private String image;
 
     @ManyToOne
     @ToString.Exclude
@@ -45,6 +52,13 @@ public class Post {
         this.user = user;
         this.createdAt = createdAt;
 
+    // Builds the photo URL using the user's ID and image filename.
+    // Returns null if either is missing. @Transient keeps the URL out of the database.
+    @Transient
+    public String getImagePath() {
+        if (image == null || user == null) return null;
+
+        return "/user-photos/" + user.getId() + "/" + image;
     }
 
     // One post to many comments, mapped to post

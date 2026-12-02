@@ -3,6 +3,7 @@ package com.makersacademy.acebook.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import java.util.List;
 
@@ -22,14 +23,13 @@ public class User {
     private boolean enabled;
     private String name;
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "user")
     private List<Post> posts = new ArrayList<>();
 
 
-    public User(String username, boolean enabled, String name) {
+    public User(String username) {
         this.username = username;
-        this.enabled = TRUE;
-        this.name = name;
     }
 
 }

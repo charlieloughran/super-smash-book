@@ -9,6 +9,7 @@ import java.util.List;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 @Data
 @Entity
@@ -28,6 +29,7 @@ public class Post {
     private LocalDateTime createdAt;
 
     @ManyToOne
+    @ToString.Exclude
     @JoinColumn(name = "user_id")
     private User user;
 
@@ -55,15 +57,32 @@ public class Post {
     // Empty list, prevents null if there's no comments
     private List<Comment> comments = new ArrayList<>();
 
+//    public void addLike(Like like){
+//        this.likes.add(like);
+//    }
+//
+//    public void removeLike(Like like) {
+//        this.likes.remove(like);
+//    }
+
+    public void toggleLike(User user) {
+        Optional<Like> existingLike = likes.stream()
+                .filter(like -> like.getUser().equals(user))
+                .findFirst();
+
+        if (existingLike.isPresent()) {
+            likes.remove(existingLike.get());
+        } else {
+            likes.add(new Like(user, this));
+        }
+    }
     public int getLikeCount() {
         return likes != null ? likes.size() : 0;
-    }
-
-    public void addLike(Like like){
-        this.likes.add(like);
     }
 
     public int getCommentCount() {
         return comments != null ? comments.size() : 0;
     }
+
+
 }

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
@@ -37,12 +36,26 @@
             <li th:each="post: ${posts}" th:id="'post-' + ${post.id}" class="post-card">
 
                 <div class="post-meta">
-                    <span>CHALLENGER</span>
+                    <span th:if="${post.user != null}">
+                        <a th:href="@{/users/{id}(id=${post.user.id})}"
+                           th:text="${!#strings.isEmpty(post.user.name) ? post.user.name : post.user.username}"></a>
+                        </span>
+                    <span th:if="${post.user == null}">CHALLENGER</span>
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
+                    <!--    added a link to my profile if it's your post, plain text if not -->
+                    <a th:if="${post.user != null and post.user.username == currentUsername}"
+                       th:href="@{/users/profile}"
+                       th:id="'post-author-' + ${post.id}"
+                       th:text="${post.user.name != null ? post.user.name : post.user.username}"></a>
+                    <span th:if="${post.user != null and post.user.username != currentUsername}"
+                          th:text="${post.user.name != null ? post.user.name : post.user.username}"></span>
                 </div>
 
                 <p class="post-content" th:text="${post.content}"></p>
-
+                <img th:if="${post.imagePath != null}"
+                th:src="@{${post.imagePath}}"
+                alt="Post image"
+                class="post-image" />
 
                 <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
                     <button class="like-btn" type="submit" th:id="'like-post-' + ${post.id}">
@@ -54,7 +67,11 @@
                     <ul th:id="'comments-' + ${post.id}" class="comments-list">
                         <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
                             <div class="comment-header">
-                                <strong th:text="${comment.user != null ? comment.user.username : 'Deleted user'}"></strong>
+                                <a th:if="${comment.user != null}"
+                                   th:href="@{/users/{id}(id=${comment.user.id})}">
+                                    <strong th:text="${!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username}"></strong>
+                                </a>
+                                <strong th:if="${comment.user == null}">Deleted user</strong>
                                 <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
                             </div>
                             <p class="comment-content" th:text="${comment.content}"></p>
@@ -68,10 +85,6 @@
 
                     </form>
                 </div>
-                <img th:if="${post.imagePath != null}"
-                     th:src="@{${post.imagePath}}"
-                     alt="Post image"
-                     class="post-image" />
             </li>
         </ul>
     </section>

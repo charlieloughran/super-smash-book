@@ -1,0 +1,110 @@
+package com.makersacademy.acebook.feature;
+
+
+import com.makersacademy.acebook.config.TestSecurityConfiguration;
+import com.makersacademy.acebook.model.Post;
+import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.PostRepository;
+import com.makersacademy.acebook.repository.UserRepository;
+import com.microsoft.playwright.Page;
+import net.datafaker.Faker;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.test.context.ActiveProfiles;
+
+import java.nio.file.Path;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
+// RANDOM_PORT starts the app on a free port for these tests, so you don't need to run it yourself
+@ActiveProfiles("test")
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+public class ImageTest {
+    @LocalServerPort
+    int port;
+
+    @Autowired
+    public UserRepository userRepository;
+
+    @Autowired
+    public PostRepository postRepository;
+
+    BrowserHelper browserHelper;
+    Page page;
+    Faker faker;
+    Post testPost;
+    User testUser;
+
+    @BeforeEach
+    public void setup() {
+        browserHelper = new BrowserHelper(port);
+        page = browserHelper.page();
+        faker = new Faker();
+
+        //Saving a test user that we will use throughout the tests
+        //The test user is always signed in (see TestSecurityConfiguration), so their email must match
+        testUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
+        userRepository.save(testUser);
+
+        //Creating a post linked to this test user
+        testPost = new Post();
+        testPost.setUser(testUser);
+        testPost.setContent("This is a test post");
+        postRepository.save(testPost);
+    }
+    //This block will run after each test
+    @AfterEach
+    public void tearDown() {
+        //Clean up the test data after each test
+        postRepository.deleteAll();
+        userRepository.deleteAll();
+
+        /*This will close the browser used for the test.
+         * CHALLENGE: What do you think would happen if you omit this line?
+         * By default Playwright runs the browser without showing a window - can you find a way to watch it while a test runs?
+         * Can you think of a scenario where that might work in your favour/show you something useful?*/
+        browserHelper.close();
+    }
+
+    @Test
+    public void testUserCanCreateNewPostWithImage() {
+        String newPostContent = faker.lorem().sentence();
+        browserHelper.visit("/posts/upload");
+
+        page.locator("#new-post-content").fill(newPostContent);
+        page.locator("#imageFile").setInputFiles(
+                Path.of("src/test/resources/fixtures/test-photo.jpeg"));
+        page.locator("#submit-new-post").click();
+
+        assertThat(page.locator(".posts-list")).containsText(newPostContent);
+        assertThat(page.locator(".posts-list img[src$='/test-photo.jpeg']")).isVisible();
+    }
+
+    @Test
+    public void testUserCanCreateNewPostWithoutImage() {
+        String newPostContent = faker.lorem().sentence();
+        browserHelper.visit("/posts/upload");
+
+        page.locator("#new-post-content").fill(newPostContent);
+        page.locator("#submit-new-post").click();
+
+        assertThat(page.locator(".posts-list")).containsText(newPostContent);
+        assertThat(page.locator(".posts-list .post-image")).hasCount(0);
+    }
+
+    @Test
+    public void testUserCanCreateNewPostFromFeed() {
+        String newPostContent = faker.lorem().sentence();
+        browserHelper.visit("/posts");
+
+        page.locator("#new-post-content").fill(newPostContent);
+        page.locator("#submit-new-post").click();
+
+        assertThat(page.locator(".posts-list")).containsText(newPostContent);
+        assertThat(page.locator(".posts-list .post-image")).hasCount(0);
+    }
+}

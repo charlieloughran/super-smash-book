@@ -79,6 +79,15 @@ public class PostsController {
         return new RedirectView("/posts");
     }
 
+    @PostMapping("/posts")
+    public RedirectView create(@ModelAttribute Post post) {
+        User loggedInUser = currentUserService.getCurrentUser();
+
+        post.setUser(loggedInUser);
+        postRepository.save(post);
+        return new RedirectView("/posts");
+    }
+
     @GetMapping("/posts/upload") // Add a new post on its own page
     public ModelAndView createPost () {
         ModelAndView newPost = new ModelAndView("/posts/new");
@@ -87,6 +96,8 @@ public class PostsController {
         newPost.addObject("post", new Post());
         return newPost;
     }
+
+
 
     @GetMapping("/posts/show") // Shows post details Likes and Comments
     public ModelAndView showPostDetails () {

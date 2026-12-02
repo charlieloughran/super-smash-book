@@ -15,7 +15,7 @@
     <section class="composer-card">
         <form action="#" th:action="@{/posts}" th:object="${post}" method="post" class="composer-form">
 
-            <textarea th:field="${post.content}"
+            <textarea th:field="*{content}"
                       th:id="new-post-content"
                       rows="3"
                       placeholder="Drop a status update..."></textarea>

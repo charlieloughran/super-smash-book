@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
 public class Post {
 
     @Id
@@ -48,6 +49,10 @@ public class Post {
         this.user = user;
 
     }
+
+    public Post(String string) {
+    }
+
     // Builds the photo URL using the user's ID and image filename.
     // Returns null if either is missing. @Transient keeps the URL out of the database.
     @Transient

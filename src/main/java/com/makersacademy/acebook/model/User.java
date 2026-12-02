@@ -3,6 +3,7 @@ package com.makersacademy.acebook.model;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.util.List;
@@ -13,6 +14,7 @@ import static java.lang.Boolean.TRUE;
 
 @Data
 @Entity
+@NoArgsConstructor
 @Table(name = "USERS")
 public class User {
     @Id
@@ -23,6 +25,7 @@ public class User {
     private String name;
     private String bio;
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "user")
     // Added this to avoid infinite loop when printing a user as text
     @ToString.Exclude
@@ -30,17 +33,9 @@ public class User {
     @EqualsAndHashCode.Exclude
     private List<Post> posts = new ArrayList<>();
 
-    public User() {
-        this.enabled = TRUE;
-    }
 
     public User(String username) {
         this.username = username;
-        this.enabled = TRUE;
     }
 
-    public User(String username, boolean enabled) {
-        this.username = username;
-        this.enabled = enabled;
-    }
 }

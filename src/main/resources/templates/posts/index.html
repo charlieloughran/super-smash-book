@@ -22,12 +22,7 @@
                       placeholder="Drop a status update...">
             </textarea>
 
-            <div class="composer-actions">
-            <form th:action="@{/posts/upload}" th:object="${post}" method="post" enctype="multipart/form-data">
-                <label for="imageFile">Upload Image</label>
-                <input type="file" id="imageFile" name="imageFile" accept="image/png, image/jpeg" />
-            </form>
-            </div>
+
 
             <div>
                 <input id="submit-new-post" type="submit" value="Post" class="btn btn-primary" />
@@ -48,22 +43,35 @@
             <li th:each="post: ${posts}" th:id="'post-' + ${post.id}" class="retro-box">
 
                 <div class="post-meta">
+                    <!-- If the user exists, show their name/username as a clickable link -->
                     <span th:if="${post.user != null}">
-                        <a th:href="@{/users/{id}(id=${post.user.id})}"
-                           th:text="${!#strings.isEmpty(post.user.name) ? post.user.name : post.user.username}"></a>
-                        </span>
-                    <span th:if="${post.user == null}">CHALLENGER</span>
-                    <span class="post-id" th:text="'#' + ${post.id}"></span>
+                    <a th:href="@{/users/{id}(id=${post.user.id})}"
+                       th:id="'post-author-' + ${post.id}"
+                       th:class="author"
+                       th:text="${!#strings.isEmpty(post.user.name) ? post.user.name : post.user.username}"></a>
+                    </span>
 
-                    <span th:if="${post.user != null and post.user.username != currentUsername}"
-                          th:text="${post.user.name != null ? post.user.name : post.user.username}"></span>
+                    <!-- If the user is null (e.g. deleted account), fall back to CHALLENGER -->
+                    <span th:if="${post.user == null}">CHALLENGER</span>
+
+                    <!-- Post ID number -->
+                    <span class="post-id" th:text="'#' + ${post.id}"></span>
                 </div>
 
-                <p class="post-content" th:text="${post.content}"></p>
-                <img th:if="${post.imagePath != null}"
-                th:src="@{${post.imagePath}}"
-                alt="Post image"
-                class="post-image" />
+                <div class="post-details">
+
+                    <p class="post-content" th:text="${post.content}"></p>
+                    <img th:if="${post.imagePath != null}"
+                    th:src="@{${post.imagePath}}"
+                    alt="Post image"
+                    class="post-image" />
+
+                    <div class="post-counters">
+                        <span class="counter" th:text="'Likes ' + ${post.likeCount}"><strong>Likes </strong>0</span>
+                        <span class="counter" th:text="'Comments ' + ${post.commentCount}"><strong>Comments  </strong>0</span>
+                    </div>
+
+                </div>
 
                 <div class="interactions-wrapper">
                 <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
@@ -85,7 +93,8 @@
                         <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
                             <div class="comment-header">
                                 <a th:if="${comment.user != null}"
-                                   th:href="@{/users/{id}(id=${comment.user.id})}">
+                                   th:href="@{/users/{id}(id=${comment.user.id})}"
+                                   th:class="author">
                                     <strong th:text="${!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username}"></strong>
                                 </a>
                                 <strong th:if="${comment.user == null}">Deleted user</strong>
@@ -96,10 +105,7 @@
                     </ul>
                 </div>
 
-                    <div class="post-counters">
-                        <strong>Likes </strong><span class="counter" th:text="${post.likeCount}">0</span>
-                        <strong>Comments  </strong><span class="counter" th:text="${post.commentCount}">0</span>
-                    </div>
+
                 </div>
             </li>
         </ul>

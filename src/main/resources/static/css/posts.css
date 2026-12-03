@@ -23,25 +23,6 @@
     flex-direction: column;
 }
 
-.new-post textarea {
-  width: 100%;
-  margin: 8px 0;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 1rem;
-  resize: vertical;
-  box-sizing: border-box; /* Ensures padding doesn't push it past 100% width */
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-
-.new-post textarea:focus {
-  outline: none;
-  border-color: #0066cc;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
-}
 
 
 .composer-actions {
@@ -83,10 +64,25 @@
     margin-bottom: var(--space-sm);
     border-bottom: var(--border-thin);
     padding-bottom: 6px;
+    text-decoration: none;
 }
 
 .post-id {
     color: var(--color-text-muted);
+}
+
+.author {
+    text-decoration: none;
+    color: var(--color-text-main);
+}
+
+.post-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    flex-wrap: nowrap;
+    width: 100%;
+    margin: 0 0 var(--space-xl) 0;
 }
 
 .post-content {
@@ -94,14 +90,22 @@
     font-family: 'Courier New';
     padding: var(--pad-xl);
     color: var(--color-text-inverse);
+    border: var(--border-solid);
+    border-color: var(--color-disabled);
     font-size: var(--font-size-lg);
     line-height: 1.5;
-    min-height: 40px;
-    margin: 0 0 var(--space-xl) 0;
     word-break: break-word;
     white-space: pre-wrap;
 }
 
+.post-counters {
+    display: flex;
+    flex-direction: row;
+    font-weight: 900;
+    flex-wrap: nowrap;
+    gap: var(--space-lg);
+
+}
 
 .interactions-wrapper {
     display: flex;
@@ -117,6 +121,7 @@
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: flex-start;
+    gap: 0px;
 }
 
 .new-comment button {
@@ -149,9 +154,11 @@ comments-section {
 
 .comment-item {
     background-color: var(--color-bg-surface);
-    border: var(--border-thin);
+    padding: var(--pad-xl);
+    border: var(--border-solid);
     border-radius: var(--radius-sm);
-    padding: var(--pad-md);
+    box-shadow: var(--shadow-sm);
+
 }
 
 .comment-header {
@@ -161,10 +168,14 @@ comments-section {
     align-items: center;
     font-size: var(--font-size-sm);
     margin-bottom: 0.25rem;
+    text-decoration: none;
 }
 
 .comment-content {
     color: var(--color-text-main);
     font-size: var(--font-size-md);
     margin: 0;
+    font-family: 'Courier New';
+    font-weight: 500;
+
 }

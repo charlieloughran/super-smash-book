@@ -66,8 +66,8 @@
                 class="post-image" />
 
                 <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
-                    <button class="like-btn" type="submit" th:id="'like-post-' + ${post.id}">
-                        <strong>Likes   </strong><span class="like-counter" th:text="${post.likeCount}">0</span>
+                    <button class="btn btn-outline" type="submit" th:id="'like-post-' + ${post.id}">
+                        Like
                     </button>
                 </form>
 
@@ -89,9 +89,12 @@
                     <form  class="comments-form" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
                         <input type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required />
                         <input type="submit" value="Comment" th:id="'submit-comment-' + ${post.id}" />
-                        <strong>Comments  </strong><span class="like-counter" th:text="${post.commentCount}">0</span>
-
                     </form>
+
+                    <div class="post-counters">
+                        <strong>Likes </strong><span class="counter" th:text="${post.likeCount}">0</span>
+                        <strong>Comments  </strong><span class="counter" th:text="${post.commentCount}">0</span>
+                    </div>
                 </div>
             </li>
         </ul>

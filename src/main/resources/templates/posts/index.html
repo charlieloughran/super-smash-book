@@ -72,6 +72,12 @@
                 </form>
 
                 <div class="comments-section">
+
+                    <form  class="comments-form" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
+                        <input type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required />
+                        <input type="submit" value="Comment" th:id="'submit-comment-' + ${post.id}" />
+                    </form>
+
                     <ul th:id="'comments-' + ${post.id}" class="comments-list">
                         <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
                             <div class="comment-header">
@@ -86,10 +92,6 @@
                         </li>
                     </ul>
 
-                    <form  class="comments-form" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
-                        <input type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required />
-                        <input type="submit" value="Comment" th:id="'submit-comment-' + ${post.id}" />
-                    </form>
 
                     <div class="post-counters">
                         <strong>Likes </strong><span class="counter" th:text="${post.likeCount}">0</span>

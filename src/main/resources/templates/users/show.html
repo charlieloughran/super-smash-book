@@ -4,38 +4,42 @@
     <meta charset="UTF-8">
     <title>User Profile</title>
     <link rel="stylesheet" th:href="@{/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/friends.css}" />
+    <link rel="stylesheet" th:href="@{/css/profile.css}" />
+    <link rel="stylesheet" th:href="@{/css/users.css}" />
 </head>
 <body>
 <div th:insert="fragments/header :: header"></div>
 
 <main class="container">
+    <section id="user-profile" class="composer-card retro-box">
+        <div id="user-page-photo"
+             class="profile-photo"
+             th:text="${#strings.isEmpty(profileUser.name) ? '?' : #strings.substring(profileUser.name, 0, 1)}">
+        </div>
     <h1 th:text="${!#strings.isEmpty(profileUser.name) ? profileUser.name : profileUser.username}">User</h1>
     <p th:text="'@' + ${profileUser.username}"></p>
 
-    <div th:if="${!isOwnProfile}">
+    <div th:if="${!isOwnProfile}" class="profile-friend-controls">
         <span th:if="${areFriends}">Friends</span>
-        <span th:if="${!areFriends and hasPendingRequest}">friend request pending</span>
+        <span th:if="${!areFriends and hasPendingRequest}" class="friend-pending-status">⏳ friend request pending</span>
         <form th:if="${!areFriends and !hasPendingRequest}"
               th:action="@{/users/{id}/friend-requests(id=${profileUser.id})}"
               method="post">
-            <button type="submit">Add friend</button>
+            <button type="submit" class="friends-banner-btn">Add friend</button>
         </form>
     </div>
     <p id="my-page-bio" th:text="${profileUser.bio != null ? profileUser.bio : 'No bio yet.'}"></p>
-    <h2>Posts</h2>
-    <div th:if="${#lists.isEmpty(posts)}">
-        No posts yet.
-    </div>
+    </section>
+    <section class="feed-stream retro-box">
+        <h2 class="friend-title">POSTS</h2>
 
-    <section class="feed-stream">
-        <h2>MY POSTS</h2>
-
-        <div th:if="${#lists.isEmpty(posts)}" class="empty-feed">
+        <div th:if="${#lists.isEmpty(posts)}" class="empty-feed retro-box">
             They haven't posted anything yet.
         </div>
 
         <ul id="my-posts" class="posts-list">
-            <li th:each="post : ${posts}" th:id="'my-post-' + ${post.id}" class="post-card">
+            <li th:each="post : ${posts}" th:id="'my-post-' + ${post.id}" class="post-card retro-box">
                 <p class="post-content" th:text="${post.content}"></p>
                 <span th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
                 <!--                Like count for this post -->

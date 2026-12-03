@@ -5,6 +5,8 @@
     <meta charset="UTF-8"/>
     <title>Super Smash Book - Feed</title>
     <link rel="stylesheet" th:href="@{/main.css}" />
+    <link rel="stylesheet" th:href="@{/posts.css}" />
+
 </head>
 <body>
 
@@ -42,11 +44,7 @@
                         </span>
                     <span th:if="${post.user == null}">CHALLENGER</span>
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
-                    <!--    added a link to my profile if it's your post, plain text if not -->
-                    <a th:if="${post.user != null and post.user.username == currentUsername}"
-                       th:href="@{/users/profile}"
-                       th:id="'post-author-' + ${post.id}"
-                       th:text="${post.user.name != null ? post.user.name : post.user.username}"></a>
+
                     <span th:if="${post.user != null and post.user.username != currentUsername}"
                           th:text="${post.user.name != null ? post.user.name : post.user.username}"></span>
                 </div>

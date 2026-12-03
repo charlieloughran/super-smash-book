@@ -9,7 +9,7 @@
     <link rel="stylesheet" th:href="@{/css/users.css}" />
 </head>
 <body>
-<div th:insert="fragments/header :: header"></div>
+<div th:insert="fragments/header :: site-header(${isOwnProfile} ? 'profile' : '')"></div>
 
 <main class="container">
     <section id="user-profile" class="composer-card retro-box">

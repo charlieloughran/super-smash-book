@@ -82,9 +82,9 @@ public class UsersController {
     }
 
     @PostMapping("/users/{id}/friend-requests")
-    public ModelAndView sendFriendRequest(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+    public RedirectView sendFriendRequest(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         if (userRepository.findById(id).isEmpty()) {
-            return new ModelAndView("users/not-found");
+            return new RedirectView("users/not-found");
         }
 
         User currentUser = currentUserService.getOrCreateCurrentUser();
@@ -96,7 +96,7 @@ public class UsersController {
             redirectAttributes.addFlashAttribute("friendError", ex.getMessage());
         }
 
-        return new ModelAndView("redirect:/users/" + id);
+        return new RedirectView("/users/{id}");
     }
 
 

@@ -17,7 +17,7 @@
     </header>
 
     <section class="pending-container retro-box">
-        <h2 class="pending-banner-title friend-title">OUTGOING REQUESTS</h2>
+        <h2 class="pending-banner-title friend-title">PENDING REQUESTS</h2>
         <ul class="pending-list" th:if="${outgoingRequests != null and !outgoingRequests.isEmpty()}">
             <li class="pending-item retro-box"
                 th:each="request : ${outgoingRequests}"

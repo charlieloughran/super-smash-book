@@ -1,17 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-    <link rel="stylesheet" href="/main.css" />
+    <title>User Profile</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
 </head>
 <body>
-<div th:insert="fragments/header :: header">  </div>
+<div th:insert="fragments/header :: header"></div>
 
 <main class="container">
+    <h1 th:text="${!#strings.isEmpty(profileUser.name) ? profileUser.name : profileUser.username}">User</h1>
+    <p th:text="'@' + ${profileUser.username}"></p>
 
+    <div th:if="${!isOwnProfile}">
+        <span th:if="${areFriends}">Friends</span>
+        <span th:if="${!areFriends and hasPendingRequest}">friend request pending</span>
+        <form th:if="${!areFriends and !hasPendingRequest}"
+              th:action="@{/users/{id}/friend-requests(id=${profileUser.id})}"
+              method="post">
+            <button type="submit">Add friend</button>
+        </form>
+    </div>
+    <p id="my-page-bio" th:text="${profileUser.bio != null ? profileUser.bio : 'No bio yet.'}"></p>
+    <h2>Posts</h2>
+    <div th:if="${#lists.isEmpty(posts)}">
+        No posts yet.
+    </div>
+
+    <section class="feed-stream">
+        <h2>MY POSTS</h2>
+
+        <div th:if="${#lists.isEmpty(posts)}" class="empty-feed">
+            They haven't posted anything yet.
+        </div>
+
+        <ul id="my-posts" class="posts-list">
+            <li th:each="post : ${posts}" th:id="'my-post-' + ${post.id}" class="post-card">
+                <p class="post-content" th:text="${post.content}"></p>
+                <span th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                <!--                Like count for this post -->
+                <span th:id="'like-count-' + ${post.id}" th:text="${post.likeCount} + ' likes'"></span>
+
+                <!--                This post's comments, newest first -->
+                <ul th:id="'comments-' + ${post.id}">
+                    <li th:each="comment : ${post.comments}">
+                        <strong th:text="${comment.user != null ? comment.user.username : 'Deleted user'}"></strong>
+                        <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                        <p th:text="${comment.content}"></p>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </section>
 </main>
 
-<div th:insert="fragments/footer :: footer">  </div>
+<div th:insert="fragments/footer :: footer"></div>
 </body>
 </html>

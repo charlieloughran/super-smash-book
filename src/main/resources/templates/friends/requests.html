@@ -5,19 +5,48 @@
     <meta charset="UTF-8">
     <title>Friend Requests</title>
     <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="/css/friends.css" />
 </head>
 <body>
 
-<div th:insert="fragments/header :: header">  </div>
+<div th:insert="~{fragments/header :: header}"></div>
+
 <main class="container">
+    <header class="friends-banner retro-box">
+        <h1 class="friend-title">INCOMING FRIEND REQUESTS</h1>
+        <a th:href="@{/friends}" class="friends-banner-btn">BACK TO FRIENDS</a>
+    </header>
 
-    <ul class="friend-requests">
-        <li th:each="request : ${requests}" th:id="'user-' + ${user.id}" th:text="${user.name}"></li>
-    </ul>
+    <section class="pending-container retro-box">
+        <h2 class="pending-banner-title friend-title" style="margin-bottom: 16px;">WANTS TO BE YOUR FRIEND</h2>
 
+        <p th:if="${#lists.isEmpty(incomingRequests)}">No incoming friend requests.</p>
+
+        <ul th:if="${!#lists.isEmpty(incomingRequests)}" class="pending-list">
+            <li th:each="request : ${incomingRequests}"
+                th:id="'request-' + ${request.id}"
+                class="pending-item retro-box"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+
+                <a th:href="@{/users/{id}(id=${request.user.id})}"
+                   th:text="${!#strings.isEmpty(request.user.name) ? request.user.name : request.user.username}">
+                    Requester Name
+                </a>
+
+                <div style="display: flex; gap: 8px;">
+                    <form th:action="@{/friends/{friendshipId}/confirm(friendshipId=${request.id})}" method="post">
+                        <button type="submit" class="friends-banner-btn">ACCEPT</button>
+                    </form>
+                    <form th:action="@{/friends/{friendshipId}/deny(friendshipId=${request.id})}" method="post">
+                        <button type="submit" class="friends-banner-btn">DECLINE</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+    </section>
 </main>
 
-<div th:insert="fragments/footer :: footer">  </div>
+<div th:insert="~{fragments/footer :: footer}"></div>
 
 </body>
 </html>

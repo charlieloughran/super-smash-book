@@ -1,16 +1,30 @@
 package com.makersacademy.acebook.controller;
 
+import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.LikeRepository;
+import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
+<<<<<<< HEAD
 import com.makersacademy.acebook.util.FileUploadUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.multipart.MultipartFile;
+=======
+import com.makersacademy.acebook.service.FriendshipService;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import java.util.HashMap;
+>>>>>>> aa0bc7ae6fff218512b235b7978d955ddba9eadb
 import java.util.List;
+import java.util.Optional;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.view.RedirectView;
 
+<<<<<<< HEAD
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
@@ -22,6 +36,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Iterator;
 import java.util.Locale;
+=======
+import java.sql.SQLOutput;
+import java.util.Map;
+>>>>>>> aa0bc7ae6fff218512b235b7978d955ddba9eadb
 
 @RestController
 public class UsersController {
@@ -33,6 +51,10 @@ public class UsersController {
 
     @Autowired
     CurrentUserService currentUserService;
+    @Autowired
+    private PostRepository postRepository;
+    @Autowired
+    FriendshipService friendshipService;
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
@@ -42,8 +64,67 @@ public class UsersController {
         return new RedirectView("/users/profile");
     }
 
+    @GetMapping("/users/{id}")
+    public ModelAndView showUserById(@PathVariable Long id) {
+        Optional<User> userOptional = userRepository.findById(id);
+
+        if (userOptional.isEmpty()) {
+            ModelAndView notFoundView = new ModelAndView("users/not-found");
+            notFoundView.setStatus(HttpStatus.NOT_FOUND);
+            return notFoundView;
+        }
+
+        User profileUser = userOptional.get();
+        User currentUser = currentUserService.getOrCreateCurrentUser();
+        boolean isOwnProfile = currentUser.getId().equals(profileUser.getId());
+        List<Post> posts = postRepository.findByUserOrderByCreatedAtDesc(profileUser);
+
+        boolean areFriends = false;
+        boolean hasPendingRequest = false;
+
+        if (!isOwnProfile) {
+            //sets areFriends bool to true if you are friends already
+            areFriends = friendshipService.getFriends(currentUser.getId()).stream()
+                    .anyMatch(friend -> friend.getId().equals(profileUser.getId()));
+            //if areFriendsBool remains false, check to see if there is an ongoing request
+            //and changes hasPendingRequest bool to treu
+            if (!areFriends) {
+                hasPendingRequest = friendshipService.getOutgoingPendingRequests(currentUser.getId()).stream()
+                        .anyMatch(request -> request.getFriend().getId().equals(profileUser.getId()));
+            }
+        }
+        ModelAndView modelAndView = new ModelAndView("users/show");
+        modelAndView.addObject("profileUser", profileUser);
+        modelAndView.addObject("isOwnProfile", isOwnProfile);
+        modelAndView.addObject("areFriends", areFriends);
+        modelAndView.addObject("hasPendingRequest",hasPendingRequest);
+        modelAndView.addObject("posts", posts);
+        return modelAndView;
+    }
+
+    @PostMapping("/users/{id}/friend-requests")
+    public RedirectView sendFriendRequest(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        if (userRepository.findById(id).isEmpty()) {
+            return new RedirectView("users/not-found");
+        }
+
+        User currentUser = currentUserService.getOrCreateCurrentUser();
+
+        try {
+            friendshipService.sendFriendRequest(currentUser.getId(), id);
+            redirectAttributes.addFlashAttribute("friendNotice", "Friend request sent.");
+        } catch (IllegalStateException | IllegalArgumentException ex) {
+            redirectAttributes.addFlashAttribute("friendError", ex.getMessage());
+        }
+
+        return new RedirectView("/users/{id}");
+    }
+
+
+
     @GetMapping("/users/profile") // Show the User their profile
     public ModelAndView showUserProfile() {
+<<<<<<< HEAD
         ModelAndView modelAndView = new ModelAndView("users/profile");
         modelAndView.addObject("user", currentUserService.getCurrentUser());
         return modelAndView;
@@ -146,6 +227,32 @@ public class UsersController {
             }
             return output.toByteArray();
         }
+=======
+        User currentUser = currentUserService.getCurrentUser();
+        List<Post> posts = postRepository.findByUserOrderByCreatedAtDesc(currentUser);
+
+        ModelAndView myPage = new ModelAndView("/users/profile");
+        myPage.addObject("user", currentUser);
+        myPage.addObject("posts", posts);
+        return myPage;
+    }
+
+    // Runs when bio form on profile is submitted
+    @PostMapping("/users/profile/bio")
+    public RedirectView updateBio(@RequestParam String bio, RedirectAttributes redirectAttributes){
+        String trimmedBio = bio.trim();
+        //rejects if bio is too long
+        if (trimmedBio.length() > 300){
+            redirectAttributes.addFlashAttribute("bioError", "Bio can't be longer than 300 characters.");
+            return new RedirectView("/users/profile");
+        }
+
+        //Saves bio, empty box deletes
+        User currentUser = currentUserService.getCurrentUser();
+        currentUser.setBio(trimmedBio.isEmpty() ? null : trimmedBio);
+        userRepository.save(currentUser);
+        return new RedirectView(("/users/profile"));
+>>>>>>> aa0bc7ae6fff218512b235b7978d955ddba9eadb
     }
 
     @GetMapping("/users/show") // Show friends profile

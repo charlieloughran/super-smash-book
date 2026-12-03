@@ -23,7 +23,9 @@
                 th:each="request : ${outgoingRequests}"
                 th:id="'request-' + ${request.id}"
                 style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-
+                <img class="profile-avatar"
+                     th:src="${(friend != null && friend.image != null && !#strings.isEmpty(#strings.trim(friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(friend.image), 'null')) ? friend.imagePath : '/images/default-pic.jpg'}"
+                     alt="Placeholder" />
                 <a th:href="@{/users/{id}(id=${request.friend.id})}"
                    th:text="${!#strings.isEmpty(request.friend.name) ? request.friend.name : request.friend.username}">
                     Recipient Name
@@ -45,7 +47,11 @@
         <ul class="friends-list" th:if="${friends != null and !friends.isEmpty()}">
             <li class="pending-item retro-box"
                 th:each="friend : ${friends}"
-                th:id="'friend-' + ${friend.id}">
+                th:id="'friend-' + ${friend.id}"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                <img class="profile-avatar"
+                     th:src="${(friend != null && friend.image != null && !#strings.isEmpty(#strings.trim(friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(friend.image), 'null')) ? friend.imagePath : '/images/default-pic.jpg'}"
+                     alt="Placeholder" />
                 <a th:href="@{/users/{id}(id=${friend.id})}"
                    th:text="${!#strings.isEmpty(friend.name) ? friend.name : friend.username}">
                     Friend Name

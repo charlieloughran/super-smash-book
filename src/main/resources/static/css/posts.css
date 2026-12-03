@@ -46,8 +46,11 @@
 
 .composer-actions {
     display: flex;
-    gap: 12px;
+    flex-direction: row;
+    flex-wrap: nowrap;
     margin-top: var(--space-sm);
+    gap: 16px;
+    align-items: center;
 }
 
 
@@ -63,6 +66,11 @@
 
 .post-card {
     width: 100%;
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+    flew-wrap: nowrap;
+
     }
 
 .post-meta {

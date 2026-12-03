@@ -19,11 +19,21 @@
             <textarea th:field="*{content}"
                       th:id="new-post-content"
                       rows="3"
-                      placeholder="Drop a status update..."></textarea>
+                      placeholder="Drop a status update...">
+            </textarea>
+
+            <div class="composer-actions">
+            <form th:action="@{/posts/upload}" th:object="${post}" method="post" enctype="multipart/form-data">
+                <label for="imageFile">Upload Image</label>
+                <input type="file" id="imageFile" name="imageFile" accept="image/png, image/jpeg" />
+            </form>
+            </div>
+
             <div>
                 <input id="submit-new-post" type="submit" value="POST" class="btn btn-primary" />
                 <input type="reset" value="CLEAR" class="btn btn-accent"/>
             </div>
+
         </form>
     </section>
 

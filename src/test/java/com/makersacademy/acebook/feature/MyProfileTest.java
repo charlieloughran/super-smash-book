@@ -29,6 +29,7 @@ public class MyProfileTest {
     Page page;
     User testUser;
     Post myPost;
+    Post post;
     Post otherPost;
 
     @BeforeEach
@@ -44,6 +45,11 @@ public class MyProfileTest {
         //other user, checking if their posts don't show on my profile
         User otherUser = new User("BigFakeEmail@gmail.com");
         userRepository.save(otherUser);
+
+        post = new Post();
+        post.setUser(testUser);
+        post.setContent("My big post");
+        postRepository.save(post);
 
         myPost = new Post();
         myPost.setUser(testUser);
@@ -80,12 +86,12 @@ public class MyProfileTest {
     }
 
 //  Checking if we can click a profile author to go to their profile
-    @Test
-    public void clickMyNameOnPostsGoToMyPage(){
-        browserHelper.visit("/posts");
-        page.locator("#post-author-" + myPost.getId()).click();
-        assertThat(page).hasURL(browserHelper.url("/users/profile"));
-    }
+        @Test
+        public void clickNameOnPostsGoToProfilePage() {
+            browserHelper.visit("/posts");
+            page.locator("#post-author-" + post.getId()).click();
+            assertThat(page).hasURL(browserHelper.url("/users/" + post.getUser().getId()));
+        }
 
 //    writing a bio shows it on profile
     @Test

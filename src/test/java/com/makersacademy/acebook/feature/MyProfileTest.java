@@ -86,12 +86,12 @@ public class MyProfileTest {
     }
 
 //  Checking if we can click a profile author to go to their profile
-        @Test
-        public void clickNameOnPostsGoToProfilePage() {
-            browserHelper.visit("/posts");
-            page.locator("#post-author-" + post.getId()).click();
-            assertThat(page).hasURL(browserHelper.url("/users/" + post.getUser().getId()));
-        }
+    @Test
+    public void clickNameOnPostsGoToProfilePage() {
+        browserHelper.visit("/posts");
+        page.locator("#post-author-" + post.getId()).click();
+        assertThat(page).hasURL(browserHelper.url("/users/" + post.getUser().getId()));
+    }
 
 //    writing a bio shows it on profile
     @Test

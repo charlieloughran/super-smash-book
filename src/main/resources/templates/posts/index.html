@@ -37,7 +37,13 @@
             <li th:each="post: ${posts}" th:id="'post-' + ${post.id}" class="post-card">
 
                 <div class="post-meta">
-                    <span>CHALLENGER</span>
+                    <div class="post-author">
+                        <img class="post-author-avatar"
+                             th:src="${post.user != null && !#strings.isEmpty(post.user.image_url) ? '/' + post.user.image_url : '/images/default-pic.jpg'}"
+                             alt="Post author's profile photo" />
+                        <span class="post-author-name"
+                              th:text="${post.user != null ? (post.user.name != null && !#strings.isEmpty(#strings.trim(post.user.name)) ? post.user.name : post.user.username) : 'Deleted user'}">Post author</span>
+                    </div>
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
                 </div>
 

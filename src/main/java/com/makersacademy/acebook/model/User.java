@@ -17,6 +17,7 @@ public class User {
     private Long id;
     private String username;
     private boolean enabled;
+    @Column(name = "image_url", nullable = true, length = 255)
     private String image_url;
     private String name;
 

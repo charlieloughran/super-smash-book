@@ -6,9 +6,12 @@ import com.makersacademy.acebook.repository.LikeRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
+import com.makersacademy.acebook.util.FileUploadUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.StringUtils;
+import org.springframework.web.multipart.MultipartFile;
 import com.makersacademy.acebook.service.FriendshipService;
 import org.springframework.beans.factory.annotation.Autowired;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
@@ -18,11 +21,24 @@ import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.view.RedirectView;
 
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Iterator;
+import java.util.Locale;
 import java.sql.SQLOutput;
 import java.util.Map;
 
+
 @RestController
 public class UsersController {
+    private static final int MAX_AVATAR_DIMENSION = 512;
 
 
     @Autowired
@@ -151,6 +167,36 @@ public class UsersController {
         ModelAndView modelAndView = new ModelAndView("users/search");
         modelAndView.addObject("query", query);
         modelAndView.addObject("users", users);
+        return modelAndView;
+    }
+
+
+    @PostMapping("/users/profile/avatar")
+    public RedirectView uploadAvatar(@ModelAttribute User user,
+                                     @RequestParam("avatar") MultipartFile multipartFile)
+            //user stays in user, and image saved in multipart file, similar to post photos
+        throws IOException {
+
+        User currentUser = currentUserService.getOrCreateCurrentUser();
+        // only upload a profile picture if present
+        if (!multipartFile.isEmpty()) {
+            String fileName = StringUtils.cleanPath(multipartFile.getOriginalFilename());
+            String uploadDir = "src/main/resources/static/profile-photos/" + currentUser.getId();
+            FileUploadUtil.saveFile(uploadDir, fileName, multipartFile);
+            currentUser.setImage(fileName);
+        }
+
+        userRepository.save(currentUser);
+        return new RedirectView("/users/profile");
+    }
+
+
+
+
+
+    @GetMapping("/users/upload-profile-picture")
+    public ModelAndView uploadProfilePicture(){
+        ModelAndView modelAndView = new ModelAndView("users/upload-profile-picture");
         return modelAndView;
     }
 }

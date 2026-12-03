@@ -9,7 +9,7 @@
 
 </head>
 <body>
-
+<!--<div th:insert="~{fragments/header :: header}"></div>-->
 <div th:insert="fragments/header :: site-header('feed')"></div>
 
 <main class="container">
@@ -41,6 +41,9 @@
                 <div class="post-meta">
                     <!-- If the user exists, show their name/username as a clickable link -->
                     <span th:if="${post.user != null}">
+                    <img class="post-author-avatar"
+                         th:src="${(post != null && post.user != null && post.user.image != null && !#strings.isEmpty(#strings.trim(post.user.image)) && !#strings.equalsIgnoreCase(#strings.trim(post.user.image), 'null')) ? post.user.imagePath : '/images/default-pic.jpg'}"
+                         alt="Post author's profile photo" />
                     <a th:href="@{/users/{id}(id=${post.user.id})}"
                        th:id="'post-author-' + ${post.id}"
                        th:class="author"

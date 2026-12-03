@@ -13,10 +13,9 @@
 
 <main class="container">
     <section id="user-profile" class="composer-card retro-box">
-        <div id="user-page-photo"
-             class="profile-photo"
-             th:text="${#strings.isEmpty(profileUser.name) ? '?' : #strings.substring(profileUser.name, 0, 1)}">
-        </div>
+        <img class="profile-avatar"
+             th:src="${(profileUser != null && profileUser.image != null && !#strings.isEmpty(#strings.trim(profileUser.image)) && !#strings.equalsIgnoreCase(#strings.trim(profileUser.image), 'null')) ? profileUser.imagePath : '/images/default-pic.jpg'}"
+             alt="Placeholder" />
     <h1 th:text="${!#strings.isEmpty(profileUser.name) ? profileUser.name : profileUser.username}">User</h1>
     <p th:text="'@' + ${profileUser.username}"></p>
 

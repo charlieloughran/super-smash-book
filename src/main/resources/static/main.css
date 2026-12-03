@@ -290,6 +290,40 @@ footer, .site-footer {
 
 }
 
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 0;
+}
+
+.post-author-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: var(--border-width-thin) solid var(--color-border);
+    border-radius: 50%;
+}
+
+.post-author-name {
+    overflow-wrap: anywhere;
+}
+
+.profile-avatar {
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: var(--space-md);
+    object-fit: cover;
+    border: var(--border-solid);
+    border-radius: 50%;
+}
+
+.post-id {
+    color: var(--color-text-muted);
+}
+
 .btn-outline {
     background-color: transparent;
     border: 2px solid var(--color-primary);

@@ -1,0 +1,53 @@
+#my-profile h1,
+#user-profile h1 {
+    display: block;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: var(--space-xs);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    text-transform: uppercase;
+    color: var(--color-text-main);
+}
+
+#user-profile,
+#user-profile p,
+#user-profile span,
+#user-profile button,
+.feed-stream .post-card {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+#user-profile {
+    position: relative;
+}
+
+.profile-actions {
+    margin-top: var(--space-md);
+    margin-bottom: var(--space-sm);
+}
+
+.profile-btn-row {
+    margin-top: var(--space-sm);
+}
+
+.profile-friend-controls {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+}
+
+.comments-list {
+    list-style: none;
+}
+
+.friend-pending-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-text-main);
+}

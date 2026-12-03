@@ -1,9 +1,7 @@
 package com.makersacademy.acebook.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.ToString;
+import lombok.*;
 
 import java.util.List;
 
@@ -13,7 +11,8 @@ import static java.lang.Boolean.TRUE;
 
 @Data
 @Entity
-
+@Setter
+@Getter
 @Table(name = "USERS")
 public class User {
     @Id
@@ -21,10 +20,12 @@ public class User {
     private Long id;
     private String username;
     private boolean enabled;
-    @Column(name = "image_url", nullable = true, length = 255)
-    private String image_url;
+
     private String name;
     private String bio;
+
+    @Column(name = "image", nullable = true)
+    private String image;
 
     @OneToMany(mappedBy = "user")
     // Added this to avoid infinite loop when printing a user as text
@@ -48,6 +49,14 @@ public class User {
     public User(String username) {
         this.username = username;
         this.enabled = TRUE;
+    }
+
+    // saves the path to an object in memory but doesnt stroe it in the database
+    @Transient
+    public String getImagePath() {
+        if (image == null ) return null;
+
+        return "/profile-photos/" + id + "/" + image;
     }
 
 

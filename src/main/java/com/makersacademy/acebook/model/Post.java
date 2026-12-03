@@ -70,10 +70,6 @@ public class Post {
     // Empty list, prevents null if there's no comments
     private List<Comment> comments = new ArrayList<>();
 
-//    public void addLike(Like like){
-//        this.likes.add(like);
-//    }
-//
 //    public void removeLike(Like like) {
 //        this.likes.remove(like);
 //    }

@@ -49,10 +49,12 @@ import org.springframework.stereotype.Service;
         public User getOrCreateCurrentUser() {
             String username = getCurrentUsername();
             String name = getCurrentFullName();
+           // String image_url = "https://media.istockphoto.com/id/2151669184/vector/vector-flat-illustration-in-grayscale-avatar-user-profile-person-icon-gender-neutral.jpg?s=1024x1024&w=is&k=20&c=KUoqqjDVM0CK523SpBQJCY3gRI4tuRSuejDphVaDUIQ=";
             return userRepository.findUserByUsername(username)
                     .orElseGet(() -> {
                         User user = new User(username);
                         user.setName(name);
+                      //  user.setImage_url(image_url);
                         return userRepository.save(user);
                     });
     }

@@ -2,41 +2,25 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-<<<<<<< HEAD
+
     <title>Your Profile</title>
     <link rel="stylesheet" th:href="@{/main.css}" />
-=======
-    <title>Super Smash Book - My Profile</title>
-    <link rel="stylesheet" href="/main.css" />
->>>>>>> aa0bc7ae6fff218512b235b7978d955ddba9eadb
+
 </head>
 <body>
 <div th:insert="fragments/header :: header">  </div>
 
 <main class="container">
-    <h1>Your profile</h1>
-    <p th:text="${user.name != null && !#strings.isEmpty(#strings.trim(user.name)) ? user.name : user.username}">Your name</p>
-    <img class="profile-avatar"
-         th:src="${user.image_url != null && !#strings.isEmpty(user.image_url) ? '/' + user.image_url : '/images/default-pic.jpg'}"
-         alt="Your profile photo" />
 
-<<<<<<< HEAD
-    <p id="avatar-error" th:if="${param.avatarError}" role="alert">Choose a supported PNG, JPEG, or GIF image.</p>
-    <p th:if="${param.avatarUpdated}">Your profile photo has been updated.</p>
 
-    <form th:action="@{/users/profile/avatar}" method="post" enctype="multipart/form-data">
-        <label for="avatar">Profile photo</label>
-        <p>Large photos are automatically resized to fit within 512 × 512 pixels.</p>
-        <input type="file" id="avatar" name="avatar" accept="image/png,image/jpeg,image/gif" />
-        <button id="upload-avatar" type="submit">Upload photo</button>
-    </form>
-=======
+
+
     <!--    Profile: photo, name and bio -->
     <section id="my-profile" class="composer-card">
         <!--        Placeholder photo (first letter of name) until SSB-10 adds photos -->
-        <div id="my-page-photo" class="profile-photo"
-             th:text="${#strings.isEmpty(user.name) ? '?' : #strings.substring(user.name, 0, 1)}"></div>
-        <!--        Display name, falls back to email if no name is set -->
+        <img class="profile-avatar"
+             th:src="${(user != null && user.image != null && !#strings.isEmpty(#strings.trim(user.image)) && !#strings.equalsIgnoreCase(#strings.trim(user.image), 'null')) ? user.imagePath : '/images/default-pic.jpg'}"
+             alt="Your profile photo" />
         <h1 id="my-page-name" th:text="${user.name != null ? user.name : user.username}"></h1>
         <!--        Bio, or a message if there isn't one yet -->
         <p id="my-page-bio" th:text="${user.bio != null ? user.bio : 'No bio yet.'}"></p>
@@ -78,7 +62,7 @@
             </li>
         </ul>
     </section>
->>>>>>> aa0bc7ae6fff218512b235b7978d955ddba9eadb
+
 </main>
 
 <div th:insert="fragments/footer :: footer">  </div>

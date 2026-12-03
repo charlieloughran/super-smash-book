@@ -8,7 +8,7 @@
 </head>
 <body>
 
-<div th:insert="fragments/header :: header"></div>
+<div th:insert="~{fragments/header :: header}"></div>
 
 <main class="container">
 
@@ -36,21 +36,15 @@
             <li th:each="post: ${posts}" th:id="'post-' + ${post.id}" class="post-card">
 
                 <div class="post-meta">
-<<<<<<< HEAD
+
                     <div class="post-author">
                         <img class="post-author-avatar"
-                             th:src="${post.user != null && !#strings.isEmpty(post.user.image_url) ? '/' + post.user.image_url : '/images/default-pic.jpg'}"
+                             th:src="${(post != null && post.user != null && post.user.image != null && !#strings.isEmpty(#strings.trim(post.user.image)) && !#strings.equalsIgnoreCase(#strings.trim(post.user.image), 'null')) ? post.user.imagePath : '/images/default-pic.jpg'}"
                              alt="Post author's profile photo" />
                         <span class="post-author-name"
                               th:text="${post.user != null ? (post.user.name != null && !#strings.isEmpty(#strings.trim(post.user.name)) ? post.user.name : post.user.username) : 'Deleted user'}">Post author</span>
                     </div>
-=======
-                    <span th:if="${post.user != null}">
-                        <a th:href="@{/users/{id}(id=${post.user.id})}"
-                           th:text="${!#strings.isEmpty(post.user.name) ? post.user.name : post.user.username}"></a>
-                        </span>
-                    <span th:if="${post.user == null}">CHALLENGER</span>
->>>>>>> aa0bc7ae6fff218512b235b7978d955ddba9eadb
+
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
                     <!--    added a link to my profile if it's your post, plain text if not -->
                     <a th:if="${post.user != null and post.user.username == currentUsername}"

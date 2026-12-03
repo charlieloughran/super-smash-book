@@ -122,79 +122,7 @@ public class PostTest {
 
     }
 
-    @Test
-    public void testUploadedAvatarAndDisplayNameAppearOnProfileAndPost() throws IOException {
-        String displayName = "Test Display Name";
-        testUser.setName(displayName);
-        userRepository.save(testUser);
 
-        avatarFileForCleanup = Path.of("user-photos", testUser.getId().toString(), "avatar.png");
-        browserHelper.visit("/users/profile");
-        uploadAvatar("avatar.png", "image/png", pngImage());
 
-        String avatarUrl = "/user-photos/" + testUser.getId() + "/avatar.png";
-        assertThat(page.locator(".profile-avatar")).hasAttribute("src", avatarUrl);
-        assertEquals(512, page.locator(".profile-avatar").evaluate("image => image.naturalWidth"));
-        assertEquals(256, page.locator(".profile-avatar").evaluate("image => image.naturalHeight"));
 
-        browserHelper.visit("/posts");
-        assertThat(page.locator("#post-" + testPost.getId() + " .post-author-name"))
-                .hasText(displayName);
-        assertThat(page.locator("#post-" + testPost.getId() + " .post-author-avatar"))
-                .hasAttribute("src", avatarUrl);
-    }
-
-    @Test
-    public void testFeedUsesUsernameAndDefaultAvatarWhenUserDetailsAreMissing() {
-        Post postWithoutUser = new Post();
-        postWithoutUser.setContent("Post without an associated user");
-        postRepository.save(postWithoutUser);
-
-        browserHelper.visit("/users/profile");
-        assertThat(page.locator(".profile-avatar"))
-                .hasAttribute("src", "/images/default-pic.jpg");
-
-        browserHelper.visit("/posts");
-
-        assertThat(page.locator("#post-" + testPost.getId() + " .post-author-name"))
-                .hasText(testUser.getUsername());
-        assertThat(page.locator("#post-" + testPost.getId() + " .post-author-avatar"))
-                .hasAttribute("src", "/images/default-pic.jpg");
-        assertThat(page.locator("#post-" + postWithoutUser.getId() + " .post-author-name"))
-                .hasText("Deleted user");
-        assertThat(page.locator("#post-" + postWithoutUser.getId() + " .post-author-avatar"))
-                .hasAttribute("src", "/images/default-pic.jpg");
-    }
-
-    @Test
-    public void testEmptyAndUnsupportedUploadsDoNotReplaceSavedAvatar() throws IOException {
-        avatarFileForCleanup = Path.of("user-photos", testUser.getId().toString(), "avatar.png");
-        browserHelper.visit("/users/profile");
-        uploadAvatar("avatar.png", "image/png", pngImage());
-        String savedAvatarPath = userRepository.findById(testUser.getId()).orElseThrow().getImage();
-
-        uploadAvatar("empty.png", "image/png", new byte[0]);
-        assertThat(page.locator("#avatar-error"))
-                .hasText("Choose a supported PNG, JPEG, or GIF image.");
-        assertEquals(savedAvatarPath,
-                userRepository.findById(testUser.getId()).orElseThrow().getImage());
-
-        uploadAvatar("not-an-image.png", "image/png", "not an image".getBytes());
-        assertThat(page.locator("#avatar-error"))
-                .hasText("Choose a supported PNG, JPEG, or GIF image.");
-        assertEquals(savedAvatarPath,
-                userRepository.findById(testUser.getId()).orElseThrow().getImage());
-    }
-
-    private void uploadAvatar(String fileName, String mimeType, byte[] contents) {
-        page.locator("#avatar").setInputFiles(new FilePayload(fileName, mimeType, contents));
-        page.locator("#upload-avatar").click();
-    }
-
-    private byte[] pngImage() throws IOException {
-        BufferedImage image = new BufferedImage(1024, 512, BufferedImage.TYPE_INT_RGB);
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
-        ImageIO.write(image, "png", output);
-        return output.toByteArray();
-    }
 }

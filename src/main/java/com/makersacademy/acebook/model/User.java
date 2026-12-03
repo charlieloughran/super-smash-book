@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+
 import java.util.List;
 
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ import static java.lang.Boolean.TRUE;
 
 @Data
 @Entity
+
 @Table(name = "USERS")
 public class User {
     @Id
@@ -29,6 +31,14 @@ public class User {
     @EqualsAndHashCode.Exclude
     private List<Post> posts = new ArrayList<>();
 
+    @OneToMany(mappedBy ="user")
+    private List<Friendship> sentRequests = new ArrayList<>();
+
+    @OneToMany(mappedBy ="friend")
+    private List<Friendship> receivedRequests = new ArrayList<>();
+
+
+
     public User() {
         this.enabled = TRUE;
     }
@@ -38,8 +48,5 @@ public class User {
         this.enabled = TRUE;
     }
 
-    public User(String username, boolean enabled) {
-        this.username = username;
-        this.enabled = enabled;
-    }
+
 }

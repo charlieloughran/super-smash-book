@@ -6,6 +6,7 @@ import com.makersacademy.acebook.repository.LikeRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
+import com.makersacademy.acebook.service.FriendshipService;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.HashMap;
@@ -31,6 +32,8 @@ public class UsersController {
     CurrentUserService currentUserService;
     @Autowired
     private PostRepository postRepository;
+    @Autowired
+    FriendshipService friendshipService;
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
@@ -55,13 +58,48 @@ public class UsersController {
         boolean isOwnProfile = currentUser.getId().equals(profileUser.getId());
         List<Post> posts = postRepository.findByUserOrderByCreatedAtDesc(profileUser);
 
+        boolean areFriends = false;
+        boolean hasPendingRequest = false;
+
+        if (!isOwnProfile) {
+            //sets areFriends bool to true if you are friends already
+            areFriends = friendshipService.getFriends(currentUser.getId()).stream()
+                    .anyMatch(friend -> friend.getId().equals(profileUser.getId()));
+            //if areFriendsBool remains false, check to see if there is an ongoing request
+            //and changes hasPendingRequest bool to treu
+            if (!areFriends) {
+                hasPendingRequest = friendshipService.getOutgoingPendingRequests(currentUser.getId()).stream()
+                        .anyMatch(request -> request.getFriend().getId().equals(profileUser.getId()));
+            }
+        }
         ModelAndView modelAndView = new ModelAndView("users/show");
         modelAndView.addObject("profileUser", profileUser);
         modelAndView.addObject("isOwnProfile", isOwnProfile);
-        modelAndView.addObject("areFriends", false);
+        modelAndView.addObject("areFriends", areFriends);
+        modelAndView.addObject("hasPendingRequest",hasPendingRequest);
         modelAndView.addObject("posts", posts);
         return modelAndView;
     }
+
+    @PostMapping("/users/{id}/friend-requests")
+    public RedirectView sendFriendRequest(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        if (userRepository.findById(id).isEmpty()) {
+            return new RedirectView("users/not-found");
+        }
+
+        User currentUser = currentUserService.getOrCreateCurrentUser();
+
+        try {
+            friendshipService.sendFriendRequest(currentUser.getId(), id);
+            redirectAttributes.addFlashAttribute("friendNotice", "Friend request sent.");
+        } catch (IllegalStateException | IllegalArgumentException ex) {
+            redirectAttributes.addFlashAttribute("friendError", ex.getMessage());
+        }
+
+        return new RedirectView("/users/{id}");
+    }
+
+
 
     @GetMapping("/users/profile") // Show the User their profile
     public ModelAndView showUserProfile() {

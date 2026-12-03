@@ -46,7 +46,7 @@ public class PostsController {
         }
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
-//        added the logged in users username, needed to make it clickable
+//        added the logged-in users username, needed to make it clickable
         model.addAttribute("currentUsername", currentUserService.getCurrentUsername());
 
         return "posts/index";

@@ -14,7 +14,12 @@
 
     <div th:if="${!isOwnProfile}">
         <span th:if="${areFriends}">Friends</span>
-        <button th:unless="${areFriends}" type="button">Add friend</button>
+        <span th:if="${!areFriends and hasPendingRequest}">friend request pending</span>
+        <form th:if="${!areFriends and !hasPendingRequest}"
+              th:action="@{/users/{id}/friend-requests(id=${profileUser.id})}"
+              method="post">
+            <button type="submit">Add friend</button>
+        </form>
     </div>
     <p id="my-page-bio" th:text="${profileUser.bio != null ? profileUser.bio : 'No bio yet.'}"></p>
     <h2>Posts</h2>
@@ -26,7 +31,7 @@
         <h2>MY POSTS</h2>
 
         <div th:if="${#lists.isEmpty(posts)}" class="empty-feed">
-            You haven't posted anything yet.
+            They haven't posted anything yet.
         </div>
 
         <ul id="my-posts" class="posts-list">

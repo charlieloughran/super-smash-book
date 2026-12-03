@@ -76,7 +76,7 @@ body {
 
 main, .container {
     width: 100%;
-    max-width: 820px;
+    max-width: 900px;
     margin: 0 auto;
     padding: var(--pad-section) var(--pad-xl);
     flex: 1;

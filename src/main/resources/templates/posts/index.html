@@ -30,8 +30,8 @@
             </div>
 
             <div>
-                <input id="submit-new-post" type="submit" value="POST" class="btn btn-primary" />
-                <input type="reset" value="CLEAR" class="btn btn-accent"/>
+                <input id="submit-new-post" type="submit" value="Post" class="btn btn-primary" />
+                <input type="reset" value="Clear" class="btn btn-accent"/>
             </div>
 
         </form>
@@ -65,18 +65,21 @@
                 alt="Post image"
                 class="post-image" />
 
+                <div class="interactions-wrapper">
                 <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
-                    <button class="btn btn-outline" type="submit" th:id="'like-post-' + ${post.id}">
+                    <button class="btn btn-secondary" type="submit" th:id="'like-post-' + ${post.id}">
                         Like
                     </button>
                 </form>
 
+
+                <form  class="new-comment" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
+                    <textarea type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required></textarea>
+                    <button type="submit" value="Submit" th:id="'submit-comment-' + ${post.id}" class="btn btn-primary">Submit</button>
+                </form>
+
                 <div class="comments-section">
 
-                    <form  class="comments-form" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
-                        <input type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required />
-                        <input type="submit" value="Comment" th:id="'submit-comment-' + ${post.id}" />
-                    </form>
 
                     <ul th:id="'comments-' + ${post.id}" class="comments-list">
                         <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
@@ -91,7 +94,7 @@
                             <p class="comment-content" th:text="${comment.content}"></p>
                         </li>
                     </ul>
-
+                </div>
 
                     <div class="post-counters">
                         <strong>Likes </strong><span class="counter" th:text="${post.likeCount}">0</span>

@@ -90,25 +90,39 @@
 }
 
 .post-content {
-    color: var(--color-text-main);
-    font-size: var(--font-size-md);
+    background: var(--color-bg-dark);
+    font-family: 'Courier New';
+    padding: var(--pad-xl);
+    color: var(--color-text-inverse);
+    font-size: var(--font-size-lg);
     line-height: 1.5;
-    margin: 0 0 var(--space-md) 0;
+    min-height: 40px;
+    margin: 0 0 var(--space-xl) 0;
     word-break: break-word;
     white-space: pre-wrap;
 }
 
 
+.interactions-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 16px;
 
 
-.comments-form {
-    background-color: var(--color-bg-surface);
-    border: var(--border-solid);
-    border-radius: var(--radius-md);
-    padding: var(--pad-container);
-    margin-bottom: var(--space-section);
-    box-shadow: var(--shadow-chunky);
 }
+
+.new-comment {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+
+.new-comment button {
+    width: 25%;
+}
+
 
 .comments-form p {
     margin-bottom: var(--space-md);

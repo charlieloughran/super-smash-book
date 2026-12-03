@@ -45,10 +45,11 @@
 }
 
 .pending-item {
-    list-style-type: none;
+   list-style-type: none;
 }
 
 .friends-banner-btn {
+    all: unset;
     text-decoration: none;
     background-color: #141418;
     color: #f5b700;

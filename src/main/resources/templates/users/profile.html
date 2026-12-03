@@ -2,26 +2,25 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-
-    <title>Your Profile</title>
-    <link rel="stylesheet" th:href="@{/main.css}" />
-
+    <title>Super Smash Book - My Profile</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" th:href="@{/css/friends.css}" />
+    <link rel="stylesheet" th:href="@{/css/profile.css}" />
+    <link rel="stylesheet" th:href="@{/css/users.css}" />
 </head>
 <body>
 <div th:insert="fragments/header :: header">  </div>
 
 <main class="container">
 
-
-
-
     <!--    Profile: photo, name and bio -->
-    <section id="my-profile" class="composer-card">
+    <section id="my-profile" class="composer-card retro-box">
         <!--        Placeholder photo (first letter of name) until SSB-10 adds photos -->
         <img class="profile-avatar"
              th:src="${(user != null && user.image != null && !#strings.isEmpty(#strings.trim(user.image)) && !#strings.equalsIgnoreCase(#strings.trim(user.image), 'null')) ? user.imagePath : '/images/default-pic.jpg'}"
              alt="Your profile photo" />
         <h1 id="my-page-name" th:text="${user.name != null ? user.name : user.username}"></h1>
+        <p class="profile-username" th:text="'@' + ${user.username}"></p>
         <!--        Bio, or a message if there isn't one yet -->
         <p id="my-page-bio" th:text="${user.bio != null ? user.bio : 'No bio yet.'}"></p>
         <!--        Error message if the bio is too long -->
@@ -32,20 +31,21 @@
             <textarea name="bio" id="bio-input" rows="3" maxlength="300"
                       placeholder="Write something about yourself..."
                       th:text="${user.bio}"></textarea>
-            <input type="submit" value="Save bio" id="save-bio" />
+            <input type="submit" value="Save bio" id="save-bio" class="friends-banner-btn" />
+
         </form>
     </section>
 
     <!--    The user's own posts, newest first -->
-    <section class="feed-stream">
-        <h2>MY POSTS</h2>
+    <section class="feed-stream retro-box">
+        <h2 class="friend-title">MY POSTS</h2>
 
-        <div th:if="${#lists.isEmpty(posts)}" class="empty-feed">
+        <div th:if="${#lists.isEmpty(posts)}" class="empty-feed retro-box">
             You haven't posted anything yet.
         </div>
 
         <ul id="my-posts" class="posts-list">
-            <li th:each="post : ${posts}" th:id="'my-post-' + ${post.id}" class="post-card">
+            <li th:each="post : ${posts}" th:id="'post-' + ${post.id}" class="post-card retro-box">
                 <p class="post-content" th:text="${post.content}"></p>
                 <span th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
                 <!--                Like count for this post -->
@@ -62,7 +62,6 @@
             </li>
         </ul>
     </section>
-
 </main>
 
 <div th:insert="fragments/footer :: footer">  </div>

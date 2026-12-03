@@ -17,14 +17,14 @@
             <textarea th:field="*{content}"
                       th:id="new-post-content"
                       rows="3"
-                      placeholder="Drop a status update..."></textarea>
+                      placeholder="Drop a status update..." required ></textarea>
             <div>
                 <input id="submit-new-post" type="submit" value="POST" />
                 <input type="reset" value="CLEAR" />
             </div>
         </form>
     </section>
-
+    <p id="post-error" th:if="${postError}" th:text="${postError}"></p>
     <p id="comment-error" th:if="${commentError}" th:text="${commentError}"></p>
 
     <section class="feed-stream">

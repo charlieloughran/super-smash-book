@@ -4,6 +4,8 @@
     --color-secondary: #009ac7;
     --color-accent: #ffcc00;
     --color-success: #43b047;
+    --color-disabled: #0e0e0e;
+    --color-input: #43b047;
 
     --color-bg-dark: #121318;
     --color-bg-surface: #eef2f5;
@@ -242,6 +244,7 @@ footer, .site-footer {
     font-weight: 600;
     text-align: center;
     text-decoration: none;
+    text-transform: capitalize;
     padding: var(--pad-sm) var(--pad-lg);
     border: var(--border-solid);
     border-radius: var(--radius-sm);
@@ -262,7 +265,6 @@ footer, .site-footer {
 }
 
 .btn-primary:hover {
-    background-color: var(--color-primary-hover);
     transform: translateY(-2px);
     box-shadow: var(--shadow-chunky);
 }
@@ -273,7 +275,6 @@ footer, .site-footer {
 }
 
 .btn-secondary:hover {
-    background-color: var(--color-secondary-hover);
     transform: translateY(-2px);
     box-shadow: var(--shadow-chunky);
 }
@@ -284,10 +285,8 @@ footer, .site-footer {
 }
 
 .btn-accent:hover {
-    background-color: var(--color-secondary);
     transform: translateY(-2px);
     box-shadow: var(--shadow-chunky);
-    color: var(--color-text-inverse);
 
 }
 
@@ -302,4 +301,20 @@ footer, .site-footer {
     color: var(--color-text-inverse);
     transform: translateY(-2px);
     box-shadow: var(--shadow-chunky);
+}
+
+textarea {
+    width: 100%;
+    background: var(--color-bg-dark);
+    font-family: 'Courier New';
+    padding: var(--pad-xl);
+    border: var(--border-solid);
+    border-color: var(--color-accent);
+    color: var(--color-input);
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+    min-height: 40px;
+    margin: 0 0 var(--space-xl) 0;
+    word-break: break-word;
+    white-space: pre-wrap;
 }

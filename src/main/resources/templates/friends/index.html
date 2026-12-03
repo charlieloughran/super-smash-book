@@ -24,7 +24,7 @@
                 th:id="'request-' + ${request.id}"
                 style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                 <img class="profile-avatar"
-                     th:src="${(friend != null && friend.image != null && !#strings.isEmpty(#strings.trim(friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(friend.image), 'null')) ? friend.imagePath : '/images/default-pic.jpg'}"
+                     th:src="${(request.friend != null && request.friend.image != null && !#strings.isEmpty(#strings.trim(request.friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(request.friend.image), 'null')) ? request.friend.imagePath : '/images/default-pic.jpg'}"
                      alt="Placeholder" />
                 <a th:href="@{/users/{id}(id=${request.friend.id})}"
                    th:text="${!#strings.isEmpty(request.friend.name) ? request.friend.name : request.friend.username}">

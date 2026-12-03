@@ -171,19 +171,19 @@ public class PostTest {
         avatarFileForCleanup = Path.of("user-photos", testUser.getId().toString(), "avatar.png");
         browserHelper.visit("/users/profile");
         uploadAvatar("avatar.png", "image/png", pngImage());
-        String savedAvatarPath = userRepository.findById(testUser.getId()).orElseThrow().getImage_url();
+        String savedAvatarPath = userRepository.findById(testUser.getId()).orElseThrow().getImage();
 
         uploadAvatar("empty.png", "image/png", new byte[0]);
         assertThat(page.locator("#avatar-error"))
                 .hasText("Choose a supported PNG, JPEG, or GIF image.");
         assertEquals(savedAvatarPath,
-                userRepository.findById(testUser.getId()).orElseThrow().getImage_url());
+                userRepository.findById(testUser.getId()).orElseThrow().getImage());
 
         uploadAvatar("not-an-image.png", "image/png", "not an image".getBytes());
         assertThat(page.locator("#avatar-error"))
                 .hasText("Choose a supported PNG, JPEG, or GIF image.");
         assertEquals(savedAvatarPath,
-                userRepository.findById(testUser.getId()).orElseThrow().getImage_url());
+                userRepository.findById(testUser.getId()).orElseThrow().getImage());
     }
 
     private void uploadAvatar(String fileName, String mimeType, byte[] contents) {

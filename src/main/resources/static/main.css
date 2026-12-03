@@ -337,18 +337,23 @@ footer, .site-footer {
     gap: var(--space-section);
 }
 
-.post-card {
-    background-color: var(--color-bg-surface);
-    border: var(--border-solid);
-    border-radius: var(--radius-md);
-    padding: var(--pad-container);
-    box-shadow: var(--shadow-chunky);
-    transition: transform 0.15s ease;
-}
-
-.post-card:hover {
-    transform: translateY(-5px);
-    background-color: var(--color-bg-card);
+.retro-box {
+    color: #121216;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    background-color: #c8c8cc;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.24) 0px,
+        rgba(255, 255, 255, 0.24) 2px,
+        rgba(0, 0, 0, 0.08) 2px,
+        rgba(0, 0, 0, 0.08) 4px
+    );
+    border: 3px solid #141418;
+    box-shadow:
+        inset 2px 2px 0 #e2e2e6,
+        inset -2px -2px 0 #9ea0a6,
+        4px 4px 0 rgba(0, 0, 0, 0.65);
 }
 
 .post-meta {

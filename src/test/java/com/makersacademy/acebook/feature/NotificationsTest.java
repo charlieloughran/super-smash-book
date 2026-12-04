@@ -6,6 +6,7 @@ import com.makersacademy.acebook.model.Notification;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.*;
+import com.makersacademy.acebook.service.FriendshipService;
 import com.makersacademy.acebook.service.NotificationService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,6 +45,10 @@ public class NotificationsTest {
 
     @Autowired
     NotificationService notificationService;
+
+    @Autowired
+    FriendshipService friendshipService;
+
 
     private User recipient;
     private User interactor;
@@ -91,6 +96,14 @@ public class NotificationsTest {
         assertThat(notification).isPresent();
     }
 
+
+    @Test
+    public void friendshipNotificationisCreated() {
+        Long notification_id = 1L;
+        friendshipService.sendFriendRequest(recipient.getId(), interactor.getId());
+        Optional<Notification> notification = notificationRepository.findById(notification_id);
+        assertThat(notification).isPresent();
+    }
     // Generated notification contains type 'like', the target postId, and the actorId of the user who liked it
 
     // User receives separate 'like' notifications when different users like the same post

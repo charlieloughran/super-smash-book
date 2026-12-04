@@ -5,6 +5,7 @@ import com.makersacademy.acebook.model.Friendship;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.FriendshipRepository;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.service.NotificationService;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -15,12 +16,13 @@ import java.util.List;
 public class FriendshipService {
     private final FriendshipRepository friendshipRepository;
     private final UserRepository userRepository;
-    private final NotificationsService notificationsService;
+    private final NotificationService notificationService;
 
-    public FriendshipService(FriendshipRepository friendshipRepository, UserRepository userRepository, NotificationsService notificationsService) {
+    public FriendshipService(FriendshipRepository friendshipRepository, UserRepository userRepository, NotificationService notificationService) {
         this.friendshipRepository = friendshipRepository;
         this.userRepository = userRepository;
-        this.notificationsService = notificationsService;
+        this.notificationService = notificationService;
+
     }
 
     // transactional wraps the database transaction, if it fails for whatever reason it rolls back
@@ -47,7 +49,7 @@ public class FriendshipService {
         // this is binary at the moment and is set to false - this might change to either integer or string
         friendship.setAccepted(false);
         // save the friendship into the database
-        notificationsService.createRequestNotification(requester,addressee,friendship);
+        notificationService.createRequestNotification(requester,addressee,friendship);
         return friendshipRepository.save(friendship);
     }
 
@@ -136,4 +138,6 @@ public class FriendshipService {
 
         friendshipRepository.delete(friendship);
     }
+
+
 }

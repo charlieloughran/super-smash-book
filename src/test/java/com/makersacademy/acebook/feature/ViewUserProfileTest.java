@@ -44,6 +44,9 @@ public class ViewUserProfileTest {
 
     @BeforeEach
     public void setup() {
+        User currentUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
+        currentUser.setName("Test User");
+        userRepository.save(currentUser);
         browserHelper = new BrowserHelper(port);
         page = browserHelper.page();
     }
@@ -116,12 +119,9 @@ public class ViewUserProfileTest {
 
     @Test
     public void hidesAddFriendButtonOnOwnProfile() {
-        User currentUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
-        currentUser.setName("Test User");
-        userRepository.save(currentUser);
-
+        User currentUser = userRepository.findUserByUsername(TestSecurityConfiguration.TEST_USER_EMAIL)
+                .orElseThrow();
         browserHelper.visit("/users/" + currentUser.getId());
-
         assertThat(page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Add friend"))).isHidden();
     }
 

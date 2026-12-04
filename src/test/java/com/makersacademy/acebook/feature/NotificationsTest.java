@@ -35,16 +35,30 @@ public class NotificationsTest {
     NotificationRepository notificationRepository;
 
 
-    public void userIsNotifiedOfLike(){
+    // User is notified when another user likes their post for the first time
 
-        User userOfPost = new User("user1");
-        userRepository.save(userOfPost);
+    // Generated notification contains type 'like', the target postId, and the actorId of the user who liked it
 
-        User userOfLike = new User("user2");
-        userRepository.save(userOfLike);
+    // User receives separate 'like' notifications when different users like the same post
 
-        Optional<Like> savedLike = likeRepository.findByPostAndUser(post, userOfLike);
-        assertThat(savedLike).isPresent();
+    // User can receive 'like' notifications across multiple different posts they authored
 
-    }
+    // User does not get notified when they like their own post
+
+    // User is not notified when someone unlikes their post
+
+    // User receives at most one active 'like' notification from the same user on a post while the like remains active
+
+    // User is notified again when someone re-likes their post after unliking it (provided the cooldown has passed and the previous notification wasn't read)
+
+    // User is not notified if someone toggles their like on a post within 10 minutes of the previous toggle
+
+    // User is notified again if someone re-likes their post after the 10-minute cooldown window has elapsed
+
+    // User is not notified again for a re-like if they have already read the previous 'like' notification for that post
+
+    // User cannot see duplicate identical notification records in their notification feed list
+
+    // Unauthenticated requests cannot trigger a like action or generate a notification
+
 }

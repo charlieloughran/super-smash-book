@@ -2,9 +2,13 @@ package com.makersacademy.acebook.feature;
 
 
 import com.makersacademy.acebook.model.Like;
+import com.makersacademy.acebook.model.Notification;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.*;
+import com.makersacademy.acebook.service.NotificationService;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -34,8 +38,57 @@ public class NotificationsTest {
     @Autowired
     NotificationRepository notificationRepository;
 
+    @Autowired
+    PostRepository postRepository;
+
+    @Autowired
+    NotificationService notificationService;
+
+    private User recipient;
+    private User interactor;
+
+    private Post post;
+
+
+    @BeforeEach
+    public void setUp() {
+
+        recipient = new User();
+        recipient.setUsername("charlie");
+        userRepository.save(recipient);
+
+        interactor = new User();
+        interactor.setUsername("danesh");
+        userRepository.save(interactor);
+
+        post = new Post("Post Content", recipient, LocalDateTime.of(2026, 12, 2, 14, 30));
+        postRepository.save(post);
+
+    }
+
+    @AfterEach
+    public void tearDown() {
+
+        notificationRepository.deleteAll();
+        userRepository.deleteAll();
+    }
+
+
 
     // User is notified when another user likes their post for the first time
+
+    @Test
+    public void UserIsNotifiedOfLikeForFirstTime() {
+        Like like = new Like(interactor, post);
+        likeRepository.save(like);
+
+        Notification newLike = notificationService.createLikeNotification(recipient, interactor,  post, like);
+        notificationRepository.save(newLike);
+
+        Optional<Notification> notification = notificationRepository.findById(newLike.getId());
+
+        assertThat(notification).isPresent();
+    }
 
     // Generated notification contains type 'like', the target postId, and the actorId of the user who liked it
 

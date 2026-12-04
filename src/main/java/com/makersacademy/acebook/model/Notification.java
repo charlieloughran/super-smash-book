@@ -55,8 +55,7 @@ public class Notification {
     private LocalDateTime createdAt = LocalDateTime.now();
 
 
-
-    public Notification (
+    public Notification(
             User recipient,
             User interactor,
             String notificationType,
@@ -64,6 +63,7 @@ public class Notification {
             Comment comment,
             Like like,
             Friendship friendship
+
 
     ) {
 
@@ -77,9 +77,6 @@ public class Notification {
         this.isRead = false;
         this.createdAt = LocalDateTime.now();
     }
-
-
-
 
 
 

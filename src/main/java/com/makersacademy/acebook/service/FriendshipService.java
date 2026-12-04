@@ -15,10 +15,12 @@ import java.util.List;
 public class FriendshipService {
     private final FriendshipRepository friendshipRepository;
     private final UserRepository userRepository;
+    private final NotificationsService notificationsService;
 
-    public FriendshipService(FriendshipRepository friendshipRepository, UserRepository userRepository) {
+    public FriendshipService(FriendshipRepository friendshipRepository, UserRepository userRepository, NotificationsService notificationsService) {
         this.friendshipRepository = friendshipRepository;
         this.userRepository = userRepository;
+        this.notificationsService = notificationsService;
     }
 
     // transactional wraps the database transaction, if it fails for whatever reason it rolls back
@@ -45,6 +47,7 @@ public class FriendshipService {
         // this is binary at the moment and is set to false - this might change to either integer or string
         friendship.setAccepted(false);
         // save the friendship into the database
+        notificationsService.createRequestNotification(requester,addressee,friendship);
         return friendshipRepository.save(friendship);
     }
 
@@ -58,6 +61,7 @@ public class FriendshipService {
         }
 
         friendship.setAccepted(true);
+
         return friendship;
     }
 

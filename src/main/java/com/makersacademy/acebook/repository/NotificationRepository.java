@@ -9,8 +9,5 @@ import java.util.List;
 import java.util.Optional;
 
 public interface NotificationRepository extends CrudRepository <Notification, Long> {
-//    Notification findbyRecieverandSender(
-//            User reciever,
-//            User sender
-//    );
+
 }

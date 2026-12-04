@@ -25,11 +25,10 @@ public class NotificationService {
     NotificationRepository notificationRepository;
 
 
-    public Notification createLikeNotification(User recipient, User interactor, Post post, Like like){
+    public void createLikeNotification(User recipient, User interactor, Post post, Like like){
 
-        Notification notification = new Notification(recipient, interactor, "like", post, null, null, null );
+        Notification notification = new Notification(recipient, interactor, "like", post, null, like, null );
         notificationRepository.save(notification);
-        return notification;
 
     }
 
@@ -38,6 +37,7 @@ public class NotificationService {
 
         Notification notification = new Notification(receiver,sender,"request",null,null,null,friendship);
         notificationRepository.save(notification);
+
 
     }
 

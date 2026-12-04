@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name="FRIENDSHIPS")
 @NoArgsConstructor
+@AllArgsConstructor
 @Getter
 @Setter
 public class Friendship {
@@ -38,6 +39,9 @@ public class Friendship {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
-
+    public Friendship(User user, User friend){
+        this.user = user;
+        this.friend = friend;
+    }
 
 }

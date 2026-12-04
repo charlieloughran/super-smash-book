@@ -10,4 +10,8 @@ import java.util.Optional;
 
 public interface NotificationRepository extends CrudRepository <Notification, Long> {
 
+
+    Optional<Notification> findByFriendshipId(Long id);
+
+    Optional<Notification> findByLikeId(Long id);
 }

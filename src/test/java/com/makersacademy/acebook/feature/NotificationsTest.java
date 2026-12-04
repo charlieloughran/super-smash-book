@@ -1,10 +1,7 @@
 package com.makersacademy.acebook.feature;
 
 
-import com.makersacademy.acebook.model.Like;
-import com.makersacademy.acebook.model.Notification;
-import com.makersacademy.acebook.model.Post;
-import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.model.*;
 import com.makersacademy.acebook.repository.*;
 import com.makersacademy.acebook.service.FriendshipService;
 import com.makersacademy.acebook.service.NotificationService;
@@ -20,6 +17,7 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.in;
 
 @ActiveProfiles("test")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -88,10 +86,9 @@ public class NotificationsTest {
         Like like = new Like(interactor, post);
         likeRepository.save(like);
 
-        Notification newLike = notificationService.createLikeNotification(recipient, interactor,  post, like);
-        notificationRepository.save(newLike);
+        notificationService.createLikeNotification(recipient, interactor,  post, like);
 
-        Optional<Notification> notification = notificationRepository.findById(newLike.getId());
+        Optional<Notification> notification = notificationRepository.findByLikeId(like.getId());
 
         assertThat(notification).isPresent();
     }
@@ -99,9 +96,11 @@ public class NotificationsTest {
 
     @Test
     public void friendshipNotificationisCreated() {
-        Long notification_id = 1L;
-        friendshipService.sendFriendRequest(recipient.getId(), interactor.getId());
-        Optional<Notification> notification = notificationRepository.findById(notification_id);
+        Friendship friendship = new Friendship(interactor,recipient);
+        friendshipRepository.save(friendship);
+        notificationService.createRequestNotification(recipient,interactor,friendship);
+
+        Optional<Notification> notification = notificationRepository.findByFriendshipId(friendship.getId());
         assertThat(notification).isPresent();
     }
     // Generated notification contains type 'like', the target postId, and the actorId of the user who liked it

@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/css/friends.css" />
 </head>
 <body>
-<div th:insert="fragments/header :: header"></div>
+<div th:insert="~{fragments/header :: site-header('')}"></div>
 <main class="container">
 
         <p id="avatar-error" th:if="${param.avatarError}" role="alert">Choose a supported PNG, JPEG, or GIF image.</p>

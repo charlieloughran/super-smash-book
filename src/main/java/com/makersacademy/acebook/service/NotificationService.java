@@ -36,7 +36,7 @@ public class NotificationService {
     @Transactional
     public void createRequestNotification(User receiver, User sender, Friendship friendship){
 
-        Notification exists = notificationRepository.findbyRecieverandSender(receiver, sender);
+//       Notification exists = notificationRepository.findbyRecieverandSender(receiver, sender);
 
         Notification notification = new Notification(receiver,sender,"request",null,null,null,friendship);
         notificationRepository.save(notification);

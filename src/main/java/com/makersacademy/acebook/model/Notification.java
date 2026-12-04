@@ -29,8 +29,8 @@ public class Notification {
     @JoinColumn(name = "interactor_id", nullable = false)
     private User interactor;
 
-    @Column(nullable = false, length = 30)
-    private String type;
+    @Column(name = "type", nullable = false, length = 30)
+    private String notificationType;
 
     @ManyToOne
     @JoinColumn(name = "post_id")
@@ -53,4 +53,34 @@ public class Notification {
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
+
+
+
+    public Notification (
+            User recipient,
+            User interactor,
+            String notificationType,
+            Post post,
+            Comment comment,
+            Like like,
+            Friendship friendship
+
+    ) {
+
+        this.recipient = recipient;
+        this.interactor = interactor;
+        this.notificationType = notificationType;
+        this.post = post;
+        this.comment = comment;
+        this.like = like;
+        this.friendship = friendship;
+        this.isRead = false;
+        this.createdAt = LocalDateTime.now();
+    }
+
+
+
+
+
+
 }

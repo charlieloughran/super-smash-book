@@ -117,10 +117,13 @@ public void createRequestNotification(User receiver, User sender, Friendship fri
 }
 
 @Transactional
-    public void createAcceptedNotification()
+    public void createAcceptedNotification(User Accepter, User Sender, Friendship friendship) {
+    //Notification exists = notificationRepository.findbyfriedn() - needs work
 
+    Notification notification = new Notification(Sender, Accepter,"accept",null,null,null,friendship);
+    notificationRepository.save(notification);
 
-
+}
 
 
 

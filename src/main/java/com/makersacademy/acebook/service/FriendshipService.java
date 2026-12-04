@@ -61,6 +61,7 @@ public class FriendshipService {
         }
 
         friendship.setAccepted(true);
+
         return friendship;
     }
 

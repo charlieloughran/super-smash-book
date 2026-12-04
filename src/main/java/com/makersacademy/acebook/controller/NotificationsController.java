@@ -11,4 +11,5 @@ public class NotificationsController {
     public ModelAndView showNotifications() {
         return new ModelAndView("/notifications/index");
     }
+
 }

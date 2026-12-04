@@ -44,6 +44,7 @@ public class NotificationsTest {
         User userOfLike = new User("user2");
         userRepository.save(userOfLike);
 
+        Post post = null; // was kicking off so initaliesed this so it would stop prompting me
         Optional<Like> savedLike = likeRepository.findByPostAndUser(post, userOfLike);
         assertThat(savedLike).isPresent();
 

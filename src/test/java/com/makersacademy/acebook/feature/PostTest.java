@@ -6,6 +6,7 @@ import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.FilePayload;
 import net.datafaker.Faker;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,7 +16,16 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.file.DirectoryNotEmptyException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 // RANDOM_PORT starts the app on a free port for these tests, so you don't need to run it yourself
 @ActiveProfiles("test")
@@ -35,6 +45,7 @@ public class PostTest {
     Faker faker;
     Post testPost;
     User testUser;
+    Path avatarFileForCleanup;
 
     //This block will run before each test and allows you to set-up your test data
     /* CHALLENGE: keep expanding/adapting this block to meet the needs of your tests
@@ -60,7 +71,15 @@ public class PostTest {
 
     //This block will run after each test
     @AfterEach
-    public void tearDown() {
+    public void tearDown() throws IOException {
+        if (avatarFileForCleanup != null) {
+            Files.deleteIfExists(avatarFileForCleanup);
+            try {
+                Files.deleteIfExists(avatarFileForCleanup.getParent());
+            } catch (DirectoryNotEmptyException ignored) {
+            }
+        }
+
         //Clean up the test data after each test
         postRepository.deleteAll();
         userRepository.deleteAll();
@@ -102,4 +121,8 @@ public class PostTest {
         assertThat(page.locator("#error-message")).hasText("User not found");
 
     }
+
+
+
+
 }

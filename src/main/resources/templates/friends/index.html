@@ -5,17 +5,65 @@
     <meta charset="UTF-8">
     <title>Friends List</title>
     <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="/css/friends.css" />
 </head>
 <body>
-<div th:insert="fragments/header :: header">  </div>
+<div th:insert="fragments/header :: site-header('friends')"></div>
 
 <main class="container">
-<ul class="friends-list">
-    <li th:each="friend : ${friends}" th:id="'friend-' + ${friend.id}" th:text="${friend.name}"></li>
-</ul>
+    <header class="friends-banner retro-box">
+        <h1 class="friends-banner-title friend-title">FRIENDS</h1>
+        <a th:href="@{/friends/requests}" class="friends-banner-btn">Friend Requests</a>
+    </header>
 
+    <section class="pending-container retro-box">
+        <h2 class="pending-banner-title friend-title">PENDING REQUESTS</h2>
+        <ul class="pending-list" th:if="${outgoingRequests != null and !outgoingRequests.isEmpty()}">
+            <li class="pending-item retro-box"
+                th:each="request : ${outgoingRequests}"
+                th:id="'request-' + ${request.id}"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                <img class="profile-avatar"
+                     th:src="${(request.friend != null && request.friend.image != null && !#strings.isEmpty(#strings.trim(request.friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(request.friend.image), 'null')) ? request.friend.imagePath : '/images/default-pic.jpg'}"
+                     alt="Placeholder" />
+                <a th:href="@{/users/{id}(id=${request.friend.id})}"
+                   th:text="${!#strings.isEmpty(request.friend.name) ? request.friend.name : request.friend.username}">
+                    Recipient Name
+                </a>
+
+                <form th:action="@{/friends/{friendshipId}/cancel(friendshipId=${request.id})}" method="post">
+                    <button type="submit" class="friends-banner-btn">CANCEL REQUEST</button>
+                </form>
+            </li>
+        </ul>
+        <p class="none-pending retro-box"
+           th:if="${outgoingRequests == null or outgoingRequests.isEmpty()}">
+            No outgoing pending requests.
+        </p>
+    </section>
+
+    <section class="friends-container retro-box">
+        <h3 class="friends-list-title friend-title">YOUR FRIENDS</h3>
+        <ul class="friends-list" th:if="${friends != null and !friends.isEmpty()}">
+            <li class="pending-item retro-box"
+                th:each="friend : ${friends}"
+                th:id="'friend-' + ${friend.id}"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                <img class="profile-avatar"
+                     th:src="${(friend != null && friend.image != null && !#strings.isEmpty(#strings.trim(friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(friend.image), 'null')) ? friend.imagePath : '/images/default-pic.jpg'}"
+                     alt="Placeholder" />
+                <a th:href="@{/users/{id}(id=${friend.id})}"
+                   th:text="${!#strings.isEmpty(friend.name) ? friend.name : friend.username}">
+                    Friend Name
+                </a>
+            </li>
+        </ul>
+        <p th:if="${friends == null or friends.isEmpty()}">
+            No friends yet.
+        </p>
+    </section>
 </main>
 
-<div th:insert="fragments/footer :: footer">  </div>
+<div th:insert="fragments/footer :: footer"></div>
 </body>
 </html>

@@ -1,0 +1,51 @@
+.friends-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.friend-title {
+    all: unset;
+    display: block;
+    width: fit-content;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    color: #121216;
+    text-transform: uppercase;
+}
+
+.pending-list,
+.friends-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pending-item {
+   list-style-type: none;
+}
+
+.friends-banner-btn {
+    all: unset;
+    text-decoration: none;
+    background-color: #141418;
+    color: #f5b700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 12px 16px;
+    border: 2px solid #e2e2e6;
+    box-shadow: 3px 3px 0 #141418;
+    text-transform: uppercase;
+}
+
+.friends-banner-btn:hover {
+    background-color: #22222c;
+    color: #ffd13b;
+}
+

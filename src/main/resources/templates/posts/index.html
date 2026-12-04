@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
@@ -6,72 +5,107 @@
     <meta charset="UTF-8"/>
     <title>Super Smash Book - Feed</title>
     <link rel="stylesheet" th:href="@{/main.css}" />
+    <link rel="stylesheet" th:href="@{css/posts.css}" />
+
 </head>
 <body>
-
-<div th:insert="fragments/header :: header"></div>
+<!--<div th:insert="~{fragments/header :: header}"></div>-->
+<div th:insert="fragments/header :: site-header('feed')"></div>
 
 <main class="container">
 
-    <section class="composer-card">
-        <form action="#" th:action="@{/posts}" th:object="${post}" method="post">
+    <section class="retro-box post-card">
+        <form action="#" th:action="@{/posts}" th:object="${post}" method="post" class="new-post">
             <textarea th:field="*{content}"
                       th:id="new-post-content"
                       rows="3"
-                      placeholder="Drop a status update..."></textarea>
+                      placeholder="Drop a status update..." required ></textarea>
             <div>
-                <input id="submit-new-post" type="submit" value="POST" />
-                <input type="reset" value="CLEAR" />
+                <input id="submit-new-post" type="submit" value="Post" class="btn btn-primary" />
+                <input type="reset" value="Clear" class="btn btn-accent"/>
             </div>
+
         </form>
     </section>
-
+    <p id="post-error" th:if="${postError}" th:text="${postError}"></p>
     <p id="comment-error" th:if="${commentError}" th:text="${commentError}"></p>
 
     <section class="feed-stream">
-        <div th:if="${#lists.isEmpty(posts)}" class="empty-feed">
-            NO POSTS TO VIEW.
+        <div th:if="${#lists.isEmpty(posts)}" class="retro-box empty-feed">
+            <p>NO POSTS TO VIEW.</p>
         </div>
 
         <ul class="posts-list">
-            <li th:each="post: ${posts}" th:id="'post-' + ${post.id}" class="post-card">
+            <li th:each="post: ${posts}" th:id="'post-' + ${post.id}" class="retro-box">
 
                 <div class="post-meta">
-                    <span>CHALLENGER</span>
+                    <!-- If the user exists, show their name/username as a clickable link -->
+                    <span th:if="${post.user != null}">
+                    <img class="post-author-avatar"
+                         th:src="${(post != null && post.user != null && post.user.image != null && !#strings.isEmpty(#strings.trim(post.user.image)) && !#strings.equalsIgnoreCase(#strings.trim(post.user.image), 'null')) ? post.user.imagePath : '/images/default-pic.jpg'}"
+                         alt="Post author's profile photo" />
+                    <a th:href="@{/users/{id}(id=${post.user.id})}"
+                       th:id="'post-author-' + ${post.id}"
+                       th:class="author"
+                       th:text="${!#strings.isEmpty(post.user.name) ? post.user.name : post.user.username}"></a>
+                    </span>
+
+                    <!-- If the user is null (e.g. deleted account), fall back to CHALLENGER -->
+                    <span th:if="${post.user == null}">CHALLENGER</span>
+
+                    <!-- Post ID number -->
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
                 </div>
 
-                <p class="post-content" th:text="${post.content}"></p>
+                <div class="post-details">
 
+                    <p class="post-content" th:text="${post.content}"></p>
+                    <img th:if="${post.imagePath != null}"
+                    th:src="@{${post.imagePath}}"
+                    alt="Post image"
+                    class="post-image" />
 
+                    <div class="post-counters">
+                        <span class="counter" th:text="'Likes ' + ${post.likeCount}"><strong>Likes </strong>0</span>
+                        <span class="counter" th:text="'Comments ' + ${post.commentCount}"><strong>Comments  </strong>0</span>
+                    </div>
+
+                </div>
+
+                <div class="interactions-wrapper">
                 <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
-                    <button class="like-btn" type="submit" th:id="'like-post-' + ${post.id}">
-                        <strong>Likes   </strong><span class="like-counter" th:text="${post.likeCount}">0</span>
+                    <button class="btn btn-secondary" type="submit" th:id="'like-post-' + ${post.id}">
+                        Like
                     </button>
                 </form>
 
+
+                <form  class="new-comment" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
+                    <textarea type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required></textarea>
+                    <button type="submit" value="Submit" th:id="'submit-comment-' + ${post.id}" class="btn btn-primary">Submit</button>
+                </form>
+
                 <div class="comments-section">
+
+
                     <ul th:id="'comments-' + ${post.id}" class="comments-list">
                         <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
                             <div class="comment-header">
-                                <strong th:text="${comment.user != null ? comment.user.username : 'Deleted user'}"></strong>
+                                <a th:if="${comment.user != null}"
+                                   th:href="@{/users/{id}(id=${comment.user.id})}"
+                                   th:class="author">
+                                    <strong th:text="${!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username}"></strong>
+                                </a>
+                                <strong th:if="${comment.user == null}">Deleted user</strong>
                                 <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
                             </div>
                             <p class="comment-content" th:text="${comment.content}"></p>
                         </li>
                     </ul>
-
-                    <form  class="form" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
-                        <input type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required />
-                        <input type="submit" value="Comment" th:id="'submit-comment-' + ${post.id}" />
-                        <strong>Comments  </strong><span class="like-counter" th:text="${post.commentCount}">0</span>
-
-                    </form>
                 </div>
-                <img th:if="${post.imagePath != null}"
-                     th:src="@{${post.imagePath}}"
-                     alt="Post image"
-                     class="post-image" />
+
+
+                </div>
             </li>
         </ul>
     </section>

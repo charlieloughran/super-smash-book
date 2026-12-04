@@ -1,9 +1,11 @@
-<header th:fragment="site-header" class="site-header">
+<header th:fragment="site-header(activePage)" class="site-header"
+        th:with="currentPage=${activePage ?: ''}">
     <nav class="navbar">
         <ul class="nav-links">
-            <li><a href="/posts" class="active">Feed</a></li>
-            <li><a href="/friends">Friends</a></li>
-            <li><a href="/notifications">Notifications</a></li>
+            <li><a href="/posts" th:classappend="${currentPage == 'feed'} ? 'active' : ''">Feed</a></li>
+            <li><a href="/friends" th:classappend="${currentPage == 'friends'} ? 'active' : ''">Friends</a></li>
+            <li><a href="/notifications" th:classappend="${currentPage == 'notifications'} ? 'active' : ''">Notifications</a></li>
+            <li><a href="/users/profile" id="nav-my-page" th:classappend="${currentPage == 'profile'} ? 'active' : ''">My Page</a></li>
         </ul>
 
         <form th:action="@{/users/search}" method="get" class="nav-search-form" role="search">

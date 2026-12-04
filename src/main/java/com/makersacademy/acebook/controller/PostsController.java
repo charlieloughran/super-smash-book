@@ -9,7 +9,7 @@ import com.makersacademy.acebook.service.CurrentUserService;
 import com.makersacademy.acebook.util.FileUploadUtil;
 import net.minidev.json.JSONUtil;
 import org.springframework.beans.factory.annotation.Autowired;
-
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
@@ -45,7 +45,10 @@ public class PostsController {
 
         }
         model.addAttribute("posts", posts);
-        model.addAttribute("post",new Post());
+        model.addAttribute("post", new Post());
+//        added the logged-in users username, needed to make it clickable
+        model.addAttribute("currentUsername", currentUserService.getCurrentUsername());
+
         return "posts/index";
     }
 
@@ -80,7 +83,11 @@ public class PostsController {
     }
 
     @PostMapping("/posts")
-    public RedirectView create(@ModelAttribute Post post) {
+    public RedirectView create(@ModelAttribute Post post, RedirectAttributes redirectAttributes) {
+        if (post == null || post.getContent().isBlank()){
+            redirectAttributes.addFlashAttribute("postError", "Post can't be empty.");
+            return new RedirectView("/posts");
+        }
         User loggedInUser = currentUserService.getCurrentUser();
 
         post.setUser(loggedInUser);
@@ -96,8 +103,6 @@ public class PostsController {
         newPost.addObject("post", new Post());
         return newPost;
     }
-
-
 
     @GetMapping("/posts/show") // Shows post details Likes and Comments
     public ModelAndView showPostDetails () {

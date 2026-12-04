@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
             this.userRepository = userRepository;
         }
 
+        // function to return email of current user
         public String getCurrentUsername() {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             //System.out.println("Principal type" +auth.getPrincipal().getClass());
@@ -31,7 +32,7 @@ import org.springframework.stereotype.Service;
             }
             throw new IllegalStateException("No email found for current user");
         }
-
+        // function to return FullName of current user
         public String getCurrentFullName(){
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             if (auth != null && auth.getPrincipal() instanceof OAuth2User user) {
@@ -39,19 +40,21 @@ import org.springframework.stereotype.Service;
             }
             return null;
         }
-
+        // function to return the User row of user table of the current user
         public User getCurrentUser() {
             return userRepository.findUserByUsername(getCurrentUsername())
                     .orElseThrow(() -> new IllegalStateException("User not found"));
         }
-
+        // function to save user to database after checking that user doesn't exist in database already
         public User getOrCreateCurrentUser() {
             String username = getCurrentUsername();
             String name = getCurrentFullName();
+           // String image_url = "https://media.istockphoto.com/id/2151669184/vector/vector-flat-illustration-in-grayscale-avatar-user-profile-person-icon-gender-neutral.jpg?s=1024x1024&w=is&k=20&c=KUoqqjDVM0CK523SpBQJCY3gRI4tuRSuejDphVaDUIQ=";
             return userRepository.findUserByUsername(username)
                     .orElseGet(() -> {
                         User user = new User(username);
                         user.setName(name);
+                      //  user.setImage_url(image_url);
                         return userRepository.save(user);
                     });
     }

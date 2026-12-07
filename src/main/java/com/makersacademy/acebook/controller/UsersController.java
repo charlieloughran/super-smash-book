@@ -194,9 +194,9 @@ public class UsersController {
 
 
 
-    @GetMapping("/users/upload-profile-picture")
+    @GetMapping("/users/update-profile")
     public ModelAndView uploadProfilePicture(){
-        ModelAndView modelAndView = new ModelAndView("users/upload-profile-picture");
+        ModelAndView modelAndView = new ModelAndView("users/update-profile");
         return modelAndView;
     }
 }

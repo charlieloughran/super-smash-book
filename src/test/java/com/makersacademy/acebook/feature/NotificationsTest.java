@@ -4,6 +4,7 @@ package com.makersacademy.acebook.feature;
 import com.makersacademy.acebook.model.*;
 import com.makersacademy.acebook.repository.*;
 import com.makersacademy.acebook.service.FriendshipService;
+import com.makersacademy.acebook.service.LikeService;
 import com.makersacademy.acebook.service.NotificationService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -46,6 +47,9 @@ public class NotificationsTest {
 
     @Autowired
     FriendshipService friendshipService;
+
+    @Autowired
+    LikeService likeService;
 
 
     private User recipient;
@@ -185,6 +189,18 @@ public class NotificationsTest {
 
 
     // User does not get notified when they like their own post
+
+    @Test
+    public void userDoesNotGetNotifiedWhenLikeTheirOwnPost(){
+
+        Like like = new Like(recipient, post);
+        likeRepository.save(like);
+
+        notificationService.createLikeNotification(recipient, recipient, post, like);
+
+        assertThat(notificationRepository.findByLikeId(like.getId())).isEmpty();
+
+    }
 
 
 

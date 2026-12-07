@@ -103,8 +103,22 @@ public class NotificationsTest {
         Optional<Notification> notification = notificationRepository.findByFriendshipId(friendship.getId());
         assertThat(notification).isPresent();
     }
+
     // Generated notification contains type 'like', the target postId, and the actorId of the user who liked it
 
+    @Test
+    public void generatedNotificationIsOfTypeLike() {
+        Like like = new Like(interactor, post);
+        likeRepository.save(like);
+
+        notificationService.createLikeNotification(recipient, interactor, post, like);
+
+        Notification notification = notificationRepository.findByLikeId(like.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for like id " + like.getId()));
+
+        assertThat(notification.getNotificationType()).isEqualTo("like");
+
+    }
     // User receives separate 'like' notifications when different users like the same post
 
     // User can receive 'like' notifications across multiple different posts they authored

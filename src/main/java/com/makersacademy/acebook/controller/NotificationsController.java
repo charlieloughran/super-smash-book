@@ -29,7 +29,6 @@ public class NotificationsController {
     CurrentUserService currentUserService;
 
 
-
     @GetMapping("/notifications") // Show friends profile
     public ModelAndView showNotifications() {
         ModelAndView notificationsPage = new ModelAndView("/notifications/index");
@@ -47,12 +46,18 @@ public class NotificationsController {
     @GetMapping("/notifications/{id}/go")
     public RedirectView openNotification(@PathVariable Long id) {
         Notification notification = notificationRepository.findById(id)
-                .orElseThrow();
+                .orElseThrow(() -> new IllegalStateException("Notification not found"));
 
         if ("like".equals(notification.getNotificationType()) && notification.getPost() != null) {
             return new RedirectView("/posts#post-" + notification.getPost().getId());
         }
 
+        if ("comment".equals(notification.getNotificationType()) && notification.getPost() != null) {
+            return new RedirectView("/posts#post-" + notification.getPost().getId());
+        }
+
         return new RedirectView("/notifications");
     }
+
 }
+

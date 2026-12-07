@@ -20,20 +20,28 @@ public class CommentService {
     @Autowired
     private CurrentUserService currentUserService;
 
+    @Autowired
+    private NotificationService notificationService;
+
     public void createComment(Long postId, String content) {
         if (content == null || content.isBlank()) {
             throw new IllegalArgumentException("Comment can't be empty.");
         }
 
-        User loggedInUser = currentUserService.getCurrentUser();
+
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new IllegalStateException("Operation failed - try again later"));
+
+        User recipient = post.getUser();
+        User loggedInUser = currentUserService.getCurrentUser();
 
         Comment comment = new Comment();
         comment.setContent(content.trim());
         comment.setPost(post);
         comment.setUser(loggedInUser);
         commentRepository.save(comment);
+        notificationService.createCommentNotification(recipient, loggedInUser, post, comment);
+
     }
 
     public void updateComment(Long commentId, String content) {

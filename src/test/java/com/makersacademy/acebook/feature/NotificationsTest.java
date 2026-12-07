@@ -206,6 +206,19 @@ public class NotificationsTest {
 
     // User is not notified when someone unlikes their post
 
+    @Test
+    public void userIsNotNotifiedWhenSomeoneUnlikesTheirPost() {
+        Like like = new Like(recipient, post);
+        likeRepository.save(like);
+
+        likeRepository.delete(like);
+
+        notificationService.createLikeNotification(recipient, recipient, post, like);
+
+        assertThat(notificationRepository.findByLikeId(like.getId())).isEmpty();
+
+    }
+
     // User receives at most one active 'like' notification from the same user on a post while the like remains active
 
     // User is notified again when someone re-likes their post after unliking it (provided the cooldown has passed and the previous notification wasn't read)

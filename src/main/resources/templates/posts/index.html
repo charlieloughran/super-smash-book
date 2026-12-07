@@ -27,7 +27,10 @@
 
         </form>
     </section>
-    <p id="post-error" th:if="${postError}" th:text="${postError}"></p>
+    <p id="post-error"
+       class="flash-alert flash-error"
+       th:if="${postError}"
+       th:text="${postError}"></p>
     <p id="post-success" th:if="${postSuccess}" th:text="${postSuccess}"></p>
     <p id="comment-error" th:if="${commentError}" th:text="${commentError}"></p>
 
@@ -56,6 +59,13 @@
 
                     <!-- Post ID number -->
                     <span class="post-id" th:text="'#' + ${post.id}"></span>
+
+                    <span class="post-timestamp"
+                          th:if="${post.createdAt != null}"
+                          th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                    <span class="edited-marker"
+                          th:if="${post.edited}"
+                          th:id="'edited-badge-' + ${post.id}">(edited)</span>
                 </div>
 
                 <div class="post-details">
@@ -74,6 +84,12 @@
                 </div>
 
                 <div class="interactions-wrapper">
+                    <a th:if="${post.user != null and post.user.id == currentUserId}"
+                       th:href="@{/posts/{id}/edit(id=${post.id})}"
+                       th:id="'edit-post-' + ${post.id}"
+                       class="btn btn-secondary">
+                        Edit Post
+                    </a>
                 <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
                     <button class="btn btn-secondary" type="submit" th:id="'like-post-' + ${post.id}">
                         Like

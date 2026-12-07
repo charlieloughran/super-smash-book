@@ -1,8 +1,10 @@
 package com.makersacademy.acebook.feature;
 
 import com.makersacademy.acebook.config.TestSecurityConfiguration;
+import com.makersacademy.acebook.model.Comment;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.CommentRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.microsoft.playwright.Locator;
@@ -36,6 +38,8 @@ public class CommentTest {
     Faker faker;
     Post testPost;
     User testUser;
+    @Autowired
+    private CommentRepository commentRepository;
 
     @BeforeEach
     public void setup(){
@@ -74,5 +78,43 @@ public class CommentTest {
         page.locator("#submit-comment-" + testPost.getId()).click();
         assertThat(page.locator("#comment-error")).hasText("Comment can't be empty.");
         assertThat(page.locator("#comments-" + testPost.getId() + " li")).hasCount(0);
+    }
+
+    // edit and delete tests
+
+    private Comment createComment(User author, String content){
+        Comment comment = new Comment();
+        comment.setContent(content);
+        comment.setPost(testPost);
+        comment.setUser(author);
+        return commentRepository.save(comment);
+    }
+
+    @Test
+    public void userCanEditTheirComment(){
+        Comment comment = createComment(testUser, "Here is my comment");
+        browserHelper.visit("/posts");
+        page.locator("#edit-comment-toggle-" + comment.getId()).click();
+        page.locator("#edit-comment-content-" + comment.getId()).fill("I've edited this comment");
+        page.locator("#save-comment-" + comment.getId()).click();
+    }
+
+    @Test
+    public void userCanDeleteTheirComment(){
+        Comment comment = createComment(testUser, "Delete me");
+        browserHelper.visit("/posts");
+        page.locator("#delete-comment-" + comment.getId()).click();
+        assertThat(page.locator("#comment-" + comment.getId())).hasCount(0);
+    }
+
+    @Test
+    public void userCannotEditOrDeleteOthersComments(){
+        User otherUser = new User ("supermario@gmail.com");
+        userRepository.save(otherUser);
+        Comment comment = createComment(otherUser, "Not yours");
+        browserHelper.visit("/posts");
+        assertThat(page.locator("#comment-" + comment.getId())).containsText("Not yours");
+        assertThat(page.locator("#edit-comment-toggle-" + comment.getId())).hasCount(0);
+        assertThat(page.locator("#delete-comment-" + comment.getId())).hasCount(0);
     }
 }

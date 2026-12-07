@@ -60,4 +60,39 @@ public class CommentsController {
 
         return new RedirectView("/posts");
     }
+
+    //edit comments
+    @PostMapping("/comments/{commentId}/edit")
+    public RedirectView edit(@PathVariable Long commentId,
+                             @RequestParam String content,
+                             RedirectAttributes redirectAttributes){
+        Comment comment = findOwnComment(commentId);
+
+        if (content == null || content.isBlank()){
+            redirectAttributes.addFlashAttribute("commentError", "Comment can't be empty.");
+            return new RedirectView("/posts");
+        }
+        comment.setContent(content.trim());
+        comment.setEdited(true);
+        commentRepository.save(comment);
+        return new RedirectView("/posts");
+    }
+
+    //delete comments
+    @PostMapping("/comments/{commentId}/delete")
+    public RedirectView delete(@PathVariable Long commentId){
+        Comment comment = findOwnComment(commentId);
+        commentRepository.delete(comment);
+        return new RedirectView("/posts");
+    }
+
+    // confirms comment belongs to logged in user
+    private Comment findOwnComment(Long commentId){
+        Comment comment = commentRepository.findById(commentId).orElseThrow(() -> new IllegalStateException("Operation failed - try again later"));
+        User currentUser = currentUserService.getCurrentUser();
+        if (comment.getUser() == null || !comment.getUser().getId().equals(currentUser.getId())){
+            throw new IllegalStateException("You can only change your own comments.");
+        }
+        return comment;
+    }
 }

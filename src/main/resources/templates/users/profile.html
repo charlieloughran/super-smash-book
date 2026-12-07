@@ -15,16 +15,21 @@
 
     <!--    Profile: photo, name and bio -->
     <section id="my-profile" class="composer-card retro-box">
-        <!--        Placeholder photo (first letter of name) until SSB-10 adds photos -->
+        <div class ="profile-row">
         <img class="profile-avatar"
              th:src="${(user != null && user.image != null && !#strings.isEmpty(#strings.trim(user.image)) && !#strings.equalsIgnoreCase(#strings.trim(user.image), 'null')) ? user.imagePath : '/images/default-pic.jpg'}"
              alt="Your profile photo" />
+            <div class = "name-email-bio">
         <h1 id="my-page-name" th:text="${user.name != null ? user.name : user.username}"></h1>
         <p class="profile-username" th:text="'@' + ${user.username}"></p>
         <!--        Bio, or a message if there isn't one yet -->
         <p id="my-page-bio" th:text="${user.bio != null ? user.bio : 'No bio yet.'}"></p>
         <!--        Error message if the bio is too long -->
         <p id="bio-error" th:if="${bioError}" th:text="${bioError}"></p>
+
+            </div>
+        </div>
+
 
         <!--        Form to write or change your bio -->
         <form th:action="@{/users/profile/bio}" method="post">

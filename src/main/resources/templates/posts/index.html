@@ -100,6 +100,27 @@
                                 <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
                             </div>
                             <p class="comment-content" th:text="${comment.content}"></p>
+
+                            <!-- edit/delete comments -->
+                            <!-- show if comment is editted -->
+                            <span th:if="${comment.edited}" class="comment-edited">(edited)</span>
+
+                            <!-- edit and delete -->
+                            <div th:if="${comment.user != null and comment.user.username == currentUsername}" class = "comment-actions">
+                                <details>
+                                    <summary th:id = "'edit-comment-toggle-' + ${comment.id}">Edit</summary>
+                                    <form th:action = "@{/comments/{id}/edit(id=${comment.id})}" method = "post">
+                                        <textarea name = "content" th:id = "'edit-comment-content-' + ${comment.id}"
+                                                  th:text = "${comment.content}" required> </textarea>
+                                        <button type = "submit" th:id = "'save-comment-' + ${comment.id}" class = "btn btn-primary"> Save</button>
+                                    </form>
+                                </details>
+<!--                                Delete button-->
+                                <form th:action = "@{/comments/{id}/delete(id=${comment.id})}" method = "post">
+                                    <button type ="submit" th:id = "'delete-comment-' + ${comment.id}" class = "btn">Delete</button>
+                                </form>
+
+                            </div>
                         </li>
                     </ul>
                 </div>

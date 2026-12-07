@@ -34,9 +34,11 @@ public class User {
     @EqualsAndHashCode.Exclude
     private List<Post> posts = new ArrayList<>();
 
+    @ToString.Exclude
     @OneToMany(mappedBy ="user")
     private List<Friendship> sentRequests = new ArrayList<>();
 
+    @ToString.Exclude
     @OneToMany(mappedBy ="friend")
     private List<Friendship> receivedRequests = new ArrayList<>();
 

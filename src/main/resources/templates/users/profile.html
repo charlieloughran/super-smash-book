@@ -48,8 +48,16 @@
             <li th:each="post : ${posts}" th:id="'post-' + ${post.id}" class="post-card retro-box">
                 <p class="post-content" th:text="${post.content}"></p>
                 <span th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                <span class="edited-marker"
+                      th:if="${post.edited}"
+                      th:id="'profile-edited-badge-' + ${post.id}">(edited)</span>
                 <!--                Like count for this post -->
                 <span th:id="'like-count-' + ${post.id}" th:text="${post.likeCount} + ' likes'"></span>
+                <a th:href="@{/posts/{id}/edit(id=${post.id})}"
+                   th:id="'profile-edit-post-' + ${post.id}"
+                   class="btn btn-secondary">
+                    Edit Post
+                </a>
 
                 <!--                This post's comments, newest first -->
                 <ul th:id="'comments-' + ${post.id}">

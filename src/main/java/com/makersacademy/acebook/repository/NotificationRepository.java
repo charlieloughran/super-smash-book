@@ -21,6 +21,8 @@ public interface NotificationRepository extends CrudRepository <Notification, Lo
 
     List<Notification> findAllByFriendshipId(Long id);
 
+    Iterable<Notification> findAllByRecipientId(Long id);
+
     boolean existsByFriendshipAndNotificationType(Friendship friendship, String request);
 
     Optional<Notification> findByFriendshipAndNotificationType(Friendship friendship, String type);

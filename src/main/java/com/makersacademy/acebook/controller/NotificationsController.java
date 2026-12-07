@@ -1,7 +1,9 @@
 package com.makersacademy.acebook.controller;
 
 import com.makersacademy.acebook.model.Notification;
+import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.NotificationRepository;
+import com.makersacademy.acebook.service.CurrentUserService;
 import com.makersacademy.acebook.service.NotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -24,13 +26,18 @@ public class NotificationsController {
     NotificationRepository notificationRepository;
 
     @Autowired
+    CurrentUserService currentUserService;
+
 
 
     @GetMapping("/notifications") // Show friends profile
     public ModelAndView showNotifications() {
         ModelAndView notificationsPage = new ModelAndView("/notifications/index");
 
-        Iterable<Notification> notifications = notificationRepository.findAll();
+        User loggedInUser = currentUserService.getCurrentUser();
+
+
+        Iterable<Notification> notifications = notificationRepository.findAllByRecipientId(loggedInUser.getId());
 
         notificationsPage.addObject("notifications", notifications);
 

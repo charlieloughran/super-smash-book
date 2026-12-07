@@ -143,7 +143,7 @@
                             <strong th:text="${notification.interactor.username}">User</strong> mentioned you in a post.
                         </p>
                         <div class="notif-actions" th:if="${notification.post != null}">
-                            <a th:href="@{/posts/{id}(id=${notification.post.id})}" class="btn notif-action-btn notif-btn--view">JUMP TO POST</a>
+                            <a th:href="@{/notifications/{id}(id=${notification.post.id})}" class="btn notif-action-btn notif-btn--view">JUMP TO POST</a>
                         </div>
                     </div>
                 </div>
@@ -164,7 +164,7 @@
                             <strong th:text="${notification.interactor.username}">User</strong> liked your post.
                         </p>
                         <div class="notif-actions" th:if="${notification.post != null}">
-                            <a th:href="@{/posts/{id}(id=${notification.post.id})}" class="btn notif-action-btn notif-btn--view">VIEW POST</a>
+                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW POST</a>
                         </div>
                     </div>
                 </div>

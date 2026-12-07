@@ -23,7 +23,6 @@ public class NotificationsController {
     @Autowired
     NotificationRepository notificationRepository;
 
-    @Autowired
 
 
     @GetMapping("/notifications") // Show friends profile

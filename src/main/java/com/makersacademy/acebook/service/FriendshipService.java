@@ -27,7 +27,7 @@ public class FriendshipService {
 
     // transactional wraps the database transaction, if it fails for whatever reason it rolls back
     @Transactional
-    public Friendship sendFriendRequest(Long requesterId, Long addresseeId) {
+    public void sendFriendRequest(Long requesterId, Long addresseeId) {
         // check if the person sending the request is the same as the person recieving the request
         if (requesterId.equals(addresseeId)) {
             throw new IllegalArgumentException("Users cannot send a friend request to themselves");
@@ -49,8 +49,9 @@ public class FriendshipService {
         // this is binary at the moment and is set to false - this might change to either integer or string
         friendship.setAccepted(false);
         // save the friendship into the database
+        friendshipRepository.save(friendship);
         notificationService.createRequestNotification(requester,addressee,friendship);
-        return friendshipRepository.save(friendship);
+
     }
 
     @Transactional

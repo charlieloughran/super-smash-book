@@ -44,6 +44,17 @@
                 <!--                Like count for this post -->
                 <span th:id="'like-count-' + ${post.id}" th:text="${post.likeCount} + ' likes'"></span>
 
+                <form th:if="${isOwnProfile and post.user != null}"
+                      th:action="@{/posts/{id}/delete(id=${post.id})}"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to delete this post?');">
+                    <button type="submit"
+                            class="btn btn-accent"
+                            th:id="'delete-post-' + ${post.id}">
+                        Delete
+                    </button>
+                </form>
+
                 <!--                This post's comments, newest first -->
                 <ul th:id="'comments-' + ${post.id}">
                     <li th:each="comment : ${post.comments}">

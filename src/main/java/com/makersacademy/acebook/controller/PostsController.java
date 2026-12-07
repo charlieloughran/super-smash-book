@@ -44,10 +44,12 @@ public class PostsController {
             post.setLikes(likesPerPost);
 
         }
+        User loggedInUser = currentUserService.getCurrentUser();
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
 //        added the logged-in users username, needed to make it clickable
         model.addAttribute("currentUsername", currentUserService.getCurrentUsername());
+        model.addAttribute("currentUserId", loggedInUser.getId());
 
         return "posts/index";
     }
@@ -109,5 +111,25 @@ public class PostsController {
         return new ModelAndView("/posts/show");
     }
 
+    @PostMapping("/posts/{id}/delete")
+    public RedirectView delete(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        User loggedInUser = currentUserService.getCurrentUser();
 
+        Post post = postRepository.findById(id).orElse(null);
+        if (post == null) {
+            redirectAttributes.addFlashAttribute("postError", "Post not found.");
+            return new RedirectView("/posts");
+        }
+
+        if (post.getUser() == null || !post.getUser().getId().equals(loggedInUser.getId())) {
+            redirectAttributes.addFlashAttribute("postError", "You can only delete your own posts.");
+            return new RedirectView("/posts");
+        }
+
+        post.getLikes().clear();
+        post.getComments().clear();
+        postRepository.delete(post);
+        redirectAttributes.addFlashAttribute("postSuccess", "Post deleted.");
+        return new RedirectView("/posts");
+    }
 }

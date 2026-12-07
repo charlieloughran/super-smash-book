@@ -58,7 +58,9 @@
                 <!--                This post's comments, newest first -->
                 <ul th:id="'comments-' + ${post.id}">
                     <li th:each="comment : ${post.comments}">
-                        <strong th:text="${comment.user != null ? comment.user.username : 'Deleted user'}"></strong>
+                        <!--                        update below line to show display name rather than email-->
+                        <strong th:text="${comment.user == null ? 'Deleted user' : (!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username)}"></strong>
+                        <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
                         <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
                         <p th:text="${comment.content}"></p>
                     </li>

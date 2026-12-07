@@ -1,5 +1,7 @@
 package com.makersacademy.acebook.feature;
 
+import com.makersacademy.acebook.config.TestSecurityConfiguration;
+import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.microsoft.playwright.Page;
@@ -32,6 +34,9 @@ public class NavigationBarTest {
     public void setup() {
         browserHelper = new BrowserHelper(port);
         page = browserHelper.page();
+        User testUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
+        testUser.setName("Test User");
+        userRepository.save(testUser);
     }
 
     @AfterEach

@@ -1,28 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="en">
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Upload Profile Picture</title>
+    <title>Edit Profile </title>
     <link rel="stylesheet" href="/main.css" />
     <link rel="stylesheet" href="/css/friends.css" />
 </head>
 <body>
 <div th:insert="~{fragments/header :: site-header('')}"></div>
 <main class="container">
-
+    <section id="upload-new-profile" class="composer-card retro-box">
         <p id="avatar-error" th:if="${param.avatarError}" role="alert">Choose a supported PNG, JPEG, or GIF image.</p>
         <p th:if="${param.avatarUpdated}">Your profile photo has been updated.</p>
 
         <form th:action="@{/users/profile/avatar}" method="post" enctype="multipart/form-data">
-            <label for="avatar">Profile photo</label>
+            <label class="half-size-title" for="avatar">Profile photo</label>
             <p>Large photos are automatically resized to fit within 512 × 512 pixels.</p>
-            <input type="file" id="avatar" name="avatar" accept="image/png,image/jpeg,image/gif" />
-            <button id="upload-avatar" type="submit">Upload photo</button>
+            <input type="file" id="avatar" name="avatar" class="friends-banner-btn" accept="image/png,image/jpeg,image/gif" />
+            <button id="upload-avatar" type="submit" class="friends-banner-btn" >Upload photo</button>
         </form>
+    </section>
 
-
+    <section id="change-bio" class="composer-card retro-box">
+    <!-- Form to write or change your bio -->
+    <form th:action="@{/users/profile/bio}" method="post">
+        <p class="half-size-title">EDIT BIO</p>
+        <textarea name="bio" id="bio-input" rows="3" maxlength="300"
+                  placeholder="Write something about yourself..."
+                  th:text="${user != null ? user.bio : ''}"></textarea>
+        <input type="submit" value="Save bio" id="save-bio" class="friends-banner-btn" />
+    </form>
+    </section>
 </main>
 <div th:insert="fragments/footer :: footer"></div>
 </body>

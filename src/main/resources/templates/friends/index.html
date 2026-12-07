@@ -17,7 +17,7 @@
     </header>
 
     <section class="pending-container retro-box">
-        <h2 class="pending-banner-title friend-title">PENDING REQUESTS</h2>
+        <h2 class="pending-banner-title half-size-title">PENDING REQUESTS</h2>
         <ul class="pending-list" th:if="${outgoingRequests != null and !outgoingRequests.isEmpty()}">
             <li class="pending-item retro-box"
                 th:each="request : ${outgoingRequests}"
@@ -43,7 +43,7 @@
     </section>
 
     <section class="friends-container retro-box">
-        <h3 class="friends-list-title friend-title">YOUR FRIENDS</h3>
+        <h3 class="friends-list-title half-size-title">YOUR FRIENDS</h3>
         <ul class="friends-list" th:if="${friends != null and !friends.isEmpty()}">
             <li class="pending-item retro-box"
                 th:each="friend : ${friends}"

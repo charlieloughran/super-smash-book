@@ -31,14 +31,7 @@
         </div>
 
 
-        <!--        Form to write or change your bio -->
-        <form th:action="@{/users/profile/bio}" method="post">
-            <textarea name="bio" id="bio-input" rows="3" maxlength="300"
-                      placeholder="Write something about yourself..."
-                      th:text="${user.bio}"></textarea>
-            <input type="submit" value="Save bio" id="save-bio" class="friends-banner-btn" />
 
-        </form>
     </section>
 
     <!--    The user's own posts, newest first -->

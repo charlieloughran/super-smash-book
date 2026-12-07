@@ -92,3 +92,16 @@
     margin: 0;
     word-break: break-word;
 }
+
+.half-size-title {
+    all: unset;
+    display: block;
+    width: fit-content;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    color: #121216;
+    text-transform: uppercase;
+}

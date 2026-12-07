@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Post - Super Smash Book</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/posts.css}" />
+</head>
+<body>
+<div th:insert="fragments/header :: site-header('feed')"></div>
+
+<main class="container">
+    <section class="retro-box post-card">
+        <h2>Edit Post</h2>
+
+        <p id="post-error" th:if="${postError}" th:text="${postError}"></p>
+
+        <form th:action="@{/posts/{id}/edit(id=${post.id})}" method="post" class="new-post">
+            <label for="content">Post content</label>
+            <textarea id="content"
+                      name="content"
+                      rows="4"
+                      required
+                      th:text="${post.content}"></textarea>
+
+            <div class="composer-actions">
+                <button type="submit" id="save-edit-post" class="btn btn-primary">Save changes</button>
+                <a th:href="@{/posts}" class="btn btn-accent">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

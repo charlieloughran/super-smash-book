@@ -221,6 +221,19 @@ public class NotificationsTest {
 
     // User receives at most one active 'like' notification from the same user on a post while the like remains active
 
+    @Test
+    public void userReceivesOneActiveLikeNotificationFromTheSameUserWhileLikeExists() {
+        Like like = new Like(interactor, post);
+        likeRepository.save(like);
+
+        notificationService.createLikeNotification(recipient, interactor, post, like);
+        notificationService.createLikeNotification(recipient, interactor, post, like);
+
+        assertThat(notificationRepository.findByLikeId(like.getId())).isPresent();
+        assertThat(notificationRepository.countByRecipientAndInteractorAndPostAndNotificationType(recipient, interactor, post, "like")).isEqualTo(1);
+
+    }
+
     // User is notified again when someone re-likes their post after unliking it (provided the cooldown has passed and the previous notification wasn't read)
 
     // User is not notified if someone toggles their like on a post within 10 minutes of the previous toggle

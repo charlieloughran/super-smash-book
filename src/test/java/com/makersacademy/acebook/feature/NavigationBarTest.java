@@ -32,11 +32,11 @@ public class NavigationBarTest {
 
     @BeforeEach
     public void setup() {
-        User currentUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
-        currentUser.setName("Test User");
-        userRepository.save(currentUser);
         browserHelper = new BrowserHelper(port);
         page = browserHelper.page();
+        User testUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
+        testUser.setName("Test User");
+        userRepository.save(testUser);
     }
 
     @AfterEach

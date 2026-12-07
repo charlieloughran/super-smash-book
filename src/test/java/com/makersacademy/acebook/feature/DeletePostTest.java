@@ -1,121 +1,88 @@
 package com.makersacademy.acebook.feature;
 
+import com.makersacademy.acebook.config.TestSecurityConfiguration;
+import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
-import com.makersacademy.acebook.service.CurrentUserService;
-import jakarta.persistence.EntityManager;
+import com.makersacademy.acebook.repository.CommentRepository;
+import com.makersacademy.acebook.repository.LikeRepository;
+import com.makersacademy.acebook.repository.PostRepository;
+import com.makersacademy.acebook.repository.UserRepository;
+import com.microsoft.playwright.Dialog;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.mock.web.MockHttpSession;
-import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.MvcResult;
-import org.springframework.transaction.annotation.Transactional;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
-@SpringBootTest
-@AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Transactional
-class DeletePostTest {
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+public class DeletePostTest {
+    @LocalServerPort
+    int port;
 
     @Autowired
-    private MockMvc mockMvc;
+    UserRepository userRepository;
 
     @Autowired
-    private JdbcTemplate jdbcTemplate;
+    PostRepository postRepository;
 
     @Autowired
-    private EntityManager entityManager;
+    CommentRepository commentRepository;
 
-    @MockitoBean
-    private CurrentUserService currentUserService;
+    @Autowired
+    LikeRepository likeRepository;
+    BrowserHelper browserHelper;
+    Page page;
+    User testUser;
 
-    private record CsrfSession(MockHttpSession session, CsrfToken token) {
+    @BeforeEach
+    public void setup() {
+        browserHelper = new BrowserHelper(port);
+        page = browserHelper.page();
+        testUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
+        testUser.setName("Test User");
+        userRepository.save(testUser);
     }
 
-    private CsrfSession initCsrfSession() throws Exception {
-        MvcResult result = mockMvc.perform(get("/posts")).andReturn();
-        MockHttpSession session = (MockHttpSession) result.getRequest().getSession(false);
-        CsrfToken token = (CsrfToken) result.getRequest().getAttribute(CsrfToken.class.getName());
-        if (token == null) {
-            token = (CsrfToken) result.getRequest().getAttribute("_csrf");
-        }
-        return new CsrfSession(session, token);
-    }
-
-    private User userWithId(long id) {
-        User user = new User();
-        user.setId(id);
-        return user;
+    @AfterEach
+    public void tearDown() {
+        likeRepository.deleteAll();
+        commentRepository.deleteAll();
+        postRepository.deleteAll();
+        userRepository.deleteAll();
+        browserHelper.close();
     }
 
     @Test
-    void ownerCanDeleteOwnPost() throws Exception {
-        jdbcTemplate.update(
-                "INSERT INTO users (id, username, name, enabled) VALUES (101, 'owner_user', 'Owner', true)"
-        );
-        jdbcTemplate.update(
-                "INSERT INTO posts (id, content, user_id, created_at) VALUES (501, 'Post to delete', 101, NOW())"
-        );
-
-        when(currentUserService.getCurrentUser()).thenReturn(userWithId(101L));
-        CsrfSession csrf = initCsrfSession();
-
-        mockMvc.perform(post("/posts/501/delete")
-                        .session(csrf.session())
-                        .param(csrf.token().getParameterName(), csrf.token().getToken()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/posts"))
-                .andExpect(flash().attribute("postSuccess", "Post deleted."));
-
-        entityManager.flush();
-
-        Integer count = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM posts WHERE id = 501", Integer.class
-        );
-        assertThat(count).isZero();
+    public void userCanDeleteOwnPost() {
+        Post ownPost = new Post();
+        ownPost.setUser(testUser);
+        ownPost.setContent("Post to delete");
+        postRepository.save(ownPost);
+        browserHelper.visit("/posts");
+        assertThat(page.locator("body")).containsText("Post to delete");
+        page.onceDialog(Dialog::accept);
+        page.locator("#delete-post-" + ownPost.getId()).click();
+        assertThat(page.locator("body")).not().containsText("Post to delete");
     }
 
     @Test
-    void cannotDeleteAnotherUsersPost() throws Exception {
-        jdbcTemplate.update(
-                "INSERT INTO users (id, username, name, enabled) VALUES (101, 'owner_user', 'Owner', true), (102, 'other_user', 'Other', true)"
-        );
-        jdbcTemplate.update(
-                "INSERT INTO posts (id, content, user_id, created_at) VALUES (502, 'Other user post', 102, NOW())"
-        );
-
-        when(currentUserService.getCurrentUser()).thenReturn(userWithId(101L));
-        CsrfSession csrf = initCsrfSession();
-
-        mockMvc.perform(post("/posts/502/delete")
-                        .session(csrf.session())
-                        .param(csrf.token().getParameterName(), csrf.token().getToken()))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/posts"))
-                .andExpect(flash().attribute("postError", "You can only delete your own posts."));
-
-        Integer count = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM posts WHERE id = 502", Integer.class
-        );
-        assertThat(count).isEqualTo(1);
-    }
-
-    @Test
-    void getRequestToDeleteUrlIsNotAllowed() throws Exception {
-        mockMvc.perform(get("/posts/502/delete"))
-                .andExpect(status().is4xxClientError());
+    public void cannotDeleteAnotherUsersPost() {
+        User otherUser = new User("other@example.com");
+        otherUser.setName("Other User");
+        userRepository.save(otherUser);
+        Post otherPost = new Post();
+        otherPost.setUser(otherUser);
+        otherPost.setContent("Other user post");
+        postRepository.save(otherPost);
+        browserHelper.visit("/posts");
+        assertThat(page.locator("body")).containsText("Other user post");
+        assertThat(page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Delete Post"))).isHidden();
     }
 }

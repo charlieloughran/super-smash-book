@@ -41,14 +41,15 @@ public class ViewUserProfileTest {
 
     BrowserHelper browserHelper;
     Page page;
+    User defaultUser;
 
     @BeforeEach
     public void setup() {
-        User currentUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
-        currentUser.setName("Test User");
-        userRepository.save(currentUser);
         browserHelper = new BrowserHelper(port);
         page = browserHelper.page();
+        defaultUser = new User(TestSecurityConfiguration.TEST_USER_EMAIL);
+        defaultUser.setName("Test User");
+        userRepository.save(defaultUser);
     }
 
     @AfterEach
@@ -119,9 +120,7 @@ public class ViewUserProfileTest {
 
     @Test
     public void hidesAddFriendButtonOnOwnProfile() {
-        User currentUser = userRepository.findUserByUsername(TestSecurityConfiguration.TEST_USER_EMAIL)
-                .orElseThrow();
-        browserHelper.visit("/users/" + currentUser.getId());
+        browserHelper.visit("/users/" + defaultUser.getId());
         assertThat(page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Add friend"))).isHidden();
     }
 

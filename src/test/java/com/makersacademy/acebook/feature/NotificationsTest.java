@@ -119,9 +119,41 @@ public class NotificationsTest {
         assertThat(notification.getNotificationType()).isEqualTo("like");
 
     }
+
     // User receives separate 'like' notifications when different users like the same post
 
+    @Test
+    public void userCanRecieveLikesFromMultipleUsersOnSinglePost() {
+
+        User firstInteractor = new User("liker1");
+        User secondInteractor = new User("liker2");
+        userRepository.save(firstInteractor);
+        userRepository.save(secondInteractor);
+
+        Like firstLike = new Like(firstInteractor, post);
+        Like secondLike = new Like(secondInteractor, post);
+        likeRepository.save(firstLike);
+        likeRepository.save(secondLike);
+
+        notificationService.createLikeNotification(recipient, firstInteractor, post, firstLike);
+        notificationService.createLikeNotification(recipient, secondInteractor, post, secondLike);
+
+        Notification firstNotification = notificationRepository.findByLikeId(firstLike.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for like id " + firstLike.getId()));
+        Notification secondNotification = notificationRepository.findByLikeId(secondLike.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for like id " + secondLike.getId()));
+
+        assertThat(firstNotification.getId()).isNotEqualTo(secondNotification.getId());
+        assertThat(firstNotification.getNotificationType()).isEqualTo("like");
+        assertThat(secondNotification.getNotificationType()).isEqualTo("like");
+
+    }
+
+
     // User can receive 'like' notifications across multiple different posts they authored
+
+    @Test
+
 
     // User does not get notified when they like their own post
 

@@ -35,7 +35,20 @@ public class NotificationService {
     @Transactional
     public void createRequestNotification(User receiver, User sender, Friendship friendship){
 
-        Notification notification = new Notification(receiver,sender,"request",null,null,null,friendship);
+        boolean exists = notificationRepository.existsByFriendshipAndNotificationType(friendship, "request");
+        if (exists){
+            return;
+        }
+        Notification notification = new Notification(
+                receiver,
+                sender,
+                "request",
+                null,
+                null,
+                null,
+                friendship
+        );
+
         notificationRepository.save(notification);
 
 
@@ -44,7 +57,20 @@ public class NotificationService {
     @Transactional
     public void createAcceptedNotification(User Accepter, User Sender, Friendship friendship) {
 
-        Notification notification = new Notification(Sender, Accepter,"accept",null,null,null,friendship);
+        boolean exists = notificationRepository.existsByFriendshipAndNotificationType(friendship,"accept");
+        if (exists){
+            return;
+        }
+
+        Notification notification = new Notification(
+                Sender,
+                Accepter,
+                "accept",
+                null,
+                null,
+                null,
+                friendship
+        );
         notificationRepository.save(notification);
 
     }

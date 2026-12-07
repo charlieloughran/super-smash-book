@@ -14,10 +14,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.in;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @ActiveProfiles("test")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -94,7 +97,7 @@ public class NotificationsTest {
     }
 
 
-    @Test
+    @Test //test that notification is created
     public void friendshipNotificationisCreated() {
         Friendship friendship = new Friendship(interactor,recipient);
         friendshipRepository.save(friendship);
@@ -103,6 +106,73 @@ public class NotificationsTest {
         Optional<Notification> notification = notificationRepository.findByFriendshipId(friendship.getId());
         assertThat(notification).isPresent();
     }
+    @Test // test to make sure we don't get doubles
+    public void duplicateFriendshipNotificationIsNotCreated(){
+        Friendship friendship = new Friendship(interactor,recipient);
+        friendshipRepository.save(friendship);
+        notificationService.createRequestNotification(recipient,interactor,friendship);
+        notificationService.createRequestNotification(recipient,interactor,friendship);
+
+        List<Notification> notifications = notificationRepository.findAllByFriendshipId(friendship.getId());
+        assertEquals(1,notifications.size());
+    }
+
+    @Test // test to see if the notification is populating the fields that is should and they are not left null
+    public void friendshipNotificationHasExpectedFieldsAndUnreadState(){
+        Friendship friendship = new Friendship(interactor, recipient);
+        friendshipRepository.save(friendship);
+        notificationService.createRequestNotification(recipient,interactor,friendship);
+        Optional<Notification> notification = notificationRepository.findByFriendshipId(friendship.getId());
+        assertThat(notification).isPresent();
+        //assign the .get() on notification to notif to grab it from the optional above
+        Notification notif = notification.get();
+
+        assertNotNull(notif.getRecipient());
+        assertNotNull(notif.getInteractor());
+        assertNotNull(notif.getNotificationType());
+        assertNotNull(notif.getFriendship());
+        assertNotNull(notif.getCreatedAt());
+
+    }
+
+    @Test // test to see if an Accepted notification is created
+    public void AcceptedNotificationIsCreated(){
+        Friendship friendship = new Friendship(interactor,recipient);
+        friendshipRepository.save(friendship);
+        notificationService.createAcceptedNotification(recipient,interactor,friendship);
+        Optional<Notification> notification = notificationRepository.findByFriendshipAndNotificationType(friendship,"accept");
+        assertThat(notification).isPresent();
+    }
+
+    @Test // test to make sure accepted notifications are not doubled
+    public void duplicateAcceptedNotificationsAreNotDuplicated(){
+        Friendship friendship = new Friendship(interactor,recipient);
+        friendshipRepository.save(friendship);
+        notificationService.createAcceptedNotification(recipient,interactor,friendship);
+        notificationService.createAcceptedNotification(recipient,interactor,friendship);
+
+        List<Notification> notifications = notificationRepository.findAllByFriendshipAndNotificationType(friendship,"accept");
+        assertEquals(1,notifications.size());
+    }
+
+    @Test // test to see if the notification is populating the fields that is should and they are not left null
+    public void acceptedNotificationHasExpectedFieldsAndNotNull(){
+        Friendship friendship = new Friendship(interactor, recipient);
+        friendshipRepository.save(friendship);
+        notificationService.createAcceptedNotification(recipient,interactor,friendship);
+        Optional<Notification> notification = notificationRepository.findByFriendshipAndNotificationType(friendship,"accept");
+        assertThat(notification).isPresent();
+        //assign the .get() on notification to notif to grab it from the optional above
+        Notification notif = notification.get();
+
+        assertNotNull(notif.getRecipient());
+        assertNotNull(notif.getInteractor());
+        assertNotNull(notif.getNotificationType());
+        assertNotNull(notif.getFriendship());
+        assertNotNull(notif.getCreatedAt());
+
+    }
+
     // Generated notification contains type 'like', the target postId, and the actorId of the user who liked it
 
     // User receives separate 'like' notifications when different users like the same post

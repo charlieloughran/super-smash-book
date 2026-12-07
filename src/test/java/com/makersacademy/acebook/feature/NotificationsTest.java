@@ -234,16 +234,7 @@ public class NotificationsTest {
 
     }
 
-    // User is notified again when someone re-likes their post after unliking it (provided the cooldown has passed and the previous notification wasn't read)
 
-    // User is not notified if someone toggles their like on a post within 10 minutes of the previous toggle
 
-    // User is notified again if someone re-likes their post after the 10-minute cooldown window has elapsed
-
-    // User is not notified again for a re-like if they have already read the previous 'like' notification for that post
-
-    // User cannot see duplicate identical notification records in their notification feed list
-
-    // Unauthenticated requests cannot trigger a like action or generate a notification
 
 }

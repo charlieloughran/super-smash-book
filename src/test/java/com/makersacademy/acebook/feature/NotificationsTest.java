@@ -73,6 +73,8 @@ public class NotificationsTest {
     @AfterEach
     public void tearDown() {
 
+        postRepository.deleteAll();
+        likeRepository.deleteAll();
         notificationRepository.deleteAll();
         userRepository.deleteAll();
     }
@@ -153,9 +155,38 @@ public class NotificationsTest {
     // User can receive 'like' notifications across multiple different posts they authored
 
     @Test
+    public void userCanReceiveLikeNotificationsFromSameUserAcrossMultiplePosts(){
+
+        Post new_post = new Post("Some Content", recipient, LocalDateTime.of(2026,12,12,12,12));
+        postRepository.save(new_post);
+
+        Like firstLike = new Like(interactor, post);
+        Like secondLike = new Like(interactor, new_post);
+        likeRepository.save(firstLike);
+        likeRepository.save(secondLike);
+
+        notificationService.createLikeNotification(recipient, interactor, post, firstLike);
+        notificationService.createLikeNotification(recipient, interactor, new_post, secondLike);
+
+        Notification firstNotification = notificationRepository.findByLikeId(firstLike.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for like id " + firstLike.getId()));
+        Notification secondNotification = notificationRepository.findByLikeId(secondLike.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for like id " + secondLike.getId()));
+
+
+        assertThat(firstNotification.getPost().getId()).isEqualTo(post.getId());
+        assertThat(secondNotification.getPost().getId()).isEqualTo(new_post.getId());
+
+        assertThat(firstNotification.getId()).isNotEqualTo(secondNotification.getId());
+        assertThat(firstNotification.getInteractor().getId()).isEqualTo(secondNotification.getInteractor().getId());
+
+
+    }
 
 
     // User does not get notified when they like their own post
+
+
 
     // User is not notified when someone unlikes their post
 

@@ -38,7 +38,7 @@
                 th:attr="data-notif-id=${notification.id},data-notif-type=${notification.notificationType}">
 
                 <!-- 1. FRIEND REQUEST -->
-                <div th:if="${notification.notificationType == 'FRIEND_REQUEST'}">
+                <div th:if="${notification.notificationType == 'request'}">
                     <div class="notif-window-bar notif-bar--friend-request">
                         <div class="notif-window-title-group">
                             <span class="notif-icon-box" aria-hidden="true">♥</span>
@@ -52,19 +52,12 @@
                         <p class="notif-message">
                             <strong th:text="${notification.interactor.username}">User</strong> wants to connect.
                         </p>
-                        <div class="notif-actions" th:if="${notification.friendship != null}">
-                            <form th:action="@{/friends/requests/{id}/accept(id=${notification.friendship.id})}" method="post">
-                                <button type="submit" class="btn notif-action-btn notif-btn--accept">ACCEPT</button>
-                            </form>
-                            <form th:action="@{/friends/requests/{id}/decline(id=${notification.friendship.id})}" method="post">
-                                <button type="submit" class="btn notif-action-btn notif-btn--decline">DECLINE</button>
-                            </form>
-                        </div>
+
                     </div>
                 </div>
 
                 <!-- 2. NEW COMMENT -->
-                <div th:if="${notification.notificationType == 'POST_COMMENT'}">
+                <div th:if="${notification.notificationType == 'comment'}">
                     <div class="notif-window-bar notif-bar--comment">
                         <div class="notif-window-title-group">
                             <span class="notif-icon-box" aria-hidden="true">💬</span>
@@ -86,7 +79,7 @@
                 </div>
 
                 <!-- 3. FRIEND REQUEST ACCEPTED -->
-                <div th:if="${notification.notificationType == 'FRIEND_ACCEPTED'}">
+                <div th:if="${notification.notificationType == 'accepted'}">
                     <div class="notif-window-bar notif-bar--accepted">
                         <div class="notif-window-title-group">
                             <span class="notif-icon-box" aria-hidden="true">👥</span>
@@ -106,50 +99,9 @@
                     </div>
                 </div>
 
-                <!-- 4. INSTANT CHAT MESSAGE -->
-                <div th:if="${notification.notificationType == 'CHAT_MESSAGE'}">
-                    <div class="notif-window-bar notif-bar--chat">
-                        <div class="notif-window-title-group">
-                            <span class="notif-icon-box" aria-hidden="true">✉</span>
-                            <span class="notif-window-label">NEW CHAT MESSAGE</span>
-                        </div>
-                        <time class="notif-time"
-                              th:datetime="${notification.createdAt}"
-                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">1H AGO</time>
-                    </div>
-                    <div class="notif-window-body">
-                        <p class="notif-message">
-                            <strong th:text="${notification.interactor.username}">User</strong> sent you a message.
-                        </p>
-                        <div class="notif-actions">
-                            <a th:href="@{/chat/{id}(id=${notification.interactor.id})}" class="btn notif-action-btn notif-btn--view">OPEN CHAT</a>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- 5. @MENTION -->
-                <div th:if="${notification.notificationType == 'MENTION'}">
-                    <div class="notif-window-bar notif-bar--mention">
-                        <div class="notif-window-title-group">
-                            <span class="notif-icon-box" aria-hidden="true">@</span>
-                            <span class="notif-window-label">@MENTION</span>
-                        </div>
-                        <time class="notif-time"
-                              th:datetime="${notification.createdAt}"
-                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">3H AGO</time>
-                    </div>
-                    <div class="notif-window-body">
-                        <p class="notif-message">
-                            <strong th:text="${notification.interactor.username}">User</strong> mentioned you in a post.
-                        </p>
-                        <div class="notif-actions" th:if="${notification.post != null}">
-                            <a th:href="@{/notifications/{id}(id=${notification.post.id})}" class="btn notif-action-btn notif-btn--view">JUMP TO POST</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 6. POST LIKED (and fallback) -->
-                <div th:if="${notification.notificationType == 'POST_LIKE' or (notification.notificationType != 'FRIEND_REQUEST' and notification.notificationType != 'POST_COMMENT' and notification.notificationType != 'FRIEND_ACCEPTED' and notification.notificationType != 'CHAT_MESSAGE' and notification.notificationType != 'MENTION')}">
+                <!-- 6. POST LIKED  -->
+                <div th:if="${notification.notificationType == 'like' or (notification.notificationType != 'request' and notification.notificationType != 'comment' and notification.notificationType != 'accepted')}">
                     <div class="notif-window-bar notif-bar--like">
                         <div class="notif-window-title-group">
                             <span class="notif-icon-box" aria-hidden="true">♥</span>

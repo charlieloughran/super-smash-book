@@ -96,5 +96,16 @@ public class Post {
         return comments != null ? comments.size() : 0;
     }
 
-
+    public List<User> likedByUsers() {
+        List<User> usersWhoLiked = new ArrayList<>();
+        if (likes == null) {
+            return usersWhoLiked;
+        }
+        for (Like like : likes) {
+            if (like != null && like.getUser() != null) {
+                usersWhoLiked.add(like.getUser());
+            }
+        }
+        return usersWhoLiked;
+    }
 }

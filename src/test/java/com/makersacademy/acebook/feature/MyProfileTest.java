@@ -115,7 +115,7 @@ public class MyProfileTest {
     //Change display name
     @Test
     public void userCanChangeDisplayName(){
-        browserHelper.visit("/users/profile");
+        browserHelper.visit("/users/update-profile");
         page.locator("#name-input").fill("Mario");
         page.locator("#save-name").click();
         assertThat(page.locator("#my-page-name")).hasText("Mario");
@@ -126,7 +126,7 @@ public class MyProfileTest {
     //rejects empty name
     @Test
     public void userRejectedDisplayName(){
-        browserHelper.visit("/users/profile");
+        browserHelper.visit("/users/update-profile");
         page.locator("#name-input").fill(" ");
         page.locator("#save-name").click();
         assertThat(page.locator("#name-error")).hasText("Display name can't be empty.");

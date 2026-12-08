@@ -304,6 +304,141 @@ public class NotificationsTest {
     }
 
 
+    // Generated notification contains type 'comment', the target postId, and the actorId of the user who commented
+
+    @Test
+    public void generatedNotificationIsOfTypeComment() {
+        Comment comment = new Comment();
+        comment.setContent("Great post!");
+        comment.setPost(post);
+        comment.setUser(interactor);
+        commentRepository.save(comment);
+
+        notificationService.createCommentNotification(recipient, interactor, post, comment);
+
+        Notification notification = notificationRepository.findByCommentId(comment.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for comment id " + comment.getId()));
+
+        assertThat(notification.getNotificationType()).isEqualTo("comment");
+        assertThat(notification.getPost().getId()).isEqualTo(post.getId());
+        assertThat(notification.getInteractor().getId()).isEqualTo(interactor.getId());
+    }
+
+    // User receives separate 'comment' notifications when different users comment on the same post
+
+    @Test
+    public void userCanReceiveCommentsFromMultipleUsersOnSinglePost() {
+
+        User firstInteractor = new User("commenter1@test.com");
+        User secondInteractor = new User("commenter2@test.com");
+        userRepository.save(firstInteractor);
+        userRepository.save(secondInteractor);
+
+        Comment firstComment = new Comment();
+        firstComment.setContent("Nice!");
+        firstComment.setPost(post);
+        firstComment.setUser(firstInteractor);
+
+        Comment secondComment = new Comment();
+        secondComment.setContent("Awesome!");
+        secondComment.setPost(post);
+        secondComment.setUser(secondInteractor);
+
+        commentRepository.save(firstComment);
+        commentRepository.save(secondComment);
+
+        notificationService.createCommentNotification(recipient, firstInteractor, post, firstComment);
+        notificationService.createCommentNotification(recipient, secondInteractor, post, secondComment);
+
+        Notification firstNotification = notificationRepository.findByCommentId(firstComment.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for comment id " + firstComment.getId()));
+        Notification secondNotification = notificationRepository.findByCommentId(secondComment.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for comment id " + secondComment.getId()));
+
+        assertThat(firstNotification.getId()).isNotEqualTo(secondNotification.getId());
+        assertThat(firstNotification.getNotificationType()).isEqualTo("comment");
+        assertThat(secondNotification.getNotificationType()).isEqualTo("comment");
+
+    }
+
+    // User can receive 'comment' notifications across multiple different posts they authored
+
+    @Test
+    public void userCanReceiveCommentNotificationsFromSameUserAcrossMultiplePosts(){
+
+        Post new_post = new Post();
+        new_post.setContent("Another post content");
+        new_post.setUser(recipient);
+        postRepository.save(new_post);
+
+        Comment firstComment = new Comment();
+        firstComment.setContent("Comment on first");
+        firstComment.setPost(post);
+        firstComment.setUser(interactor);
+
+        Comment secondComment = new Comment();
+        secondComment.setContent("Comment on second");
+        secondComment.setPost(new_post);
+        secondComment.setUser(interactor);
+
+        commentRepository.save(firstComment);
+        commentRepository.save(secondComment);
+
+        notificationService.createCommentNotification(recipient, interactor, post, firstComment);
+        notificationService.createCommentNotification(recipient, interactor, new_post, secondComment);
+
+        Notification firstNotification = notificationRepository.findByCommentId(firstComment.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for comment id " + firstComment.getId()));
+        Notification secondNotification = notificationRepository.findByCommentId(secondComment.getId())
+                .orElseThrow(() -> new AssertionError("Expected notification for comment id " + secondComment.getId()));
+
+        assertThat(firstNotification.getPost().getId()).isEqualTo(post.getId());
+        assertThat(secondNotification.getPost().getId()).isEqualTo(new_post.getId());
+
+        assertThat(firstNotification.getId()).isNotEqualTo(secondNotification.getId());
+        assertThat(firstNotification.getInteractor().getId()).isEqualTo(secondNotification.getInteractor().getId());
+
+    }
+
+
+    // User does not get notified when they comment on their own post
+
+    @Test
+    public void userDoesNotGetNotifiedWhenCommentTheirOwnPost(){
+
+        Comment comment = new Comment();
+        comment.setContent("My own comment");
+        comment.setPost(post);
+        comment.setUser(recipient);
+        commentRepository.save(comment);
+
+        notificationService.createCommentNotification(recipient, recipient, post, comment);
+
+        assertThat(notificationRepository.findByCommentId(comment.getId())).isEmpty();
+
+    }
+
+
+
+    // User is not notified when someone deletes their comment
+
+    @Test
+    public void userIsNotNotifiedWhenSomeoneDeletesTheirComment() {
+        Comment comment = new Comment();
+        comment.setContent("To be deleted");
+        comment.setPost(post);
+        comment.setUser(recipient);
+        commentRepository.save(comment);
+
+        commentRepository.delete(comment);
+
+        notificationService.createCommentNotification(recipient, recipient, post, comment);
+
+        assertThat(notificationRepository.findByCommentId(comment.getId())).isEmpty();
+
+    }
+
+
 
 
 }

@@ -3,36 +3,42 @@
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>New Post</title>
-    <link rel="stylesheet" href="/main.css" />
-
+    <title>New Image Post</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/posts.css}" />
+    <link rel="stylesheet" th:href="@{/css/post-item.css}" />
 </head>
 <body>
 <div th:insert="~{fragments/header :: site-header('feed')}"></div>
 
 <main class="container">
+
+
+    <section class="banner">
+        <h1>Image Post</h1>
+    </section>
+
     <form th:action="@{/posts/upload}" th:object="${post}" method="post"
           enctype="multipart/form-data" class="composer-form">
 
-        <div>
-            <label for="imageFile">Photos: </label>
-            <input type="file" id="imageFile" name="imageFile" accept="image/png, image/jpeg" />
-        </div>
-
-        <label for="new-post-content" class="composer-label">NEW POST</label>
         <textarea th:field="*{content}"
                   th:id="new-post-content"
                   rows="3"
-                  placeholder="Drop a status update..."></textarea>
+                  placeholder="Write something with your image..."
+                  required></textarea>
+
+        <div class="composer-file-row retro-box">
+            <label for="imageFile" class="composer-file-label">Image (PNG or JPG):</label>
+            <input type="file" id="imageFile" name="imageFile" accept="image/png, image/jpeg" />
+        </div>
 
         <div class="composer-actions">
-            <input id="submit-new-post" type="submit" value="POST" class="btn-smash btn-primary" />
-            <input type="reset" value="CLEAR" class="btn-smash btn-secondary" />
+            <input id="submit-new-post" type="submit" value="Post" class="btn btn-primary" />
+            <input type="reset" value="Clear" class="btn btn-accent" />
         </div>
     </form>
-
 </main>
 
-<div th:insert="fragments/footer :: footer">  </div>
+<div th:insert="fragments/footer :: footer"></div>
 </body>
 </html>

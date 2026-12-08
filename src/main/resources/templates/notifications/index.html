@@ -12,19 +12,11 @@
 <div th:insert="fragments/header :: site-header('notifications')"></div>
 
 <main class="container">
-    <section class="retro-box notif-panel" aria-label="Notifications HQ">
-        <div class="notif-panel-header">
-            <div class="notif-heading-group">
-                <h2 class="notif-panel-title">NOTIFICATIONS HQ</h2>
-                <span class="notif-new-badge"
-                      id="unreadCountBadge"
-                      th:text="${unreadCount != null ? unreadCount + ' NEW' : '0 NEW'}">6 NEW</span>
-            </div>
 
-            <form th:action="@{/notifications/read-all}" method="post" class="notif-mark-all-form">
-                <button type="submit" class="btn notif-mark-all-btn" id="markAllReadBtn">MARK ALL READ</button>
-            </form>
-        </div>
+    <section class="banner">
+        <h1>Notifications</h1>
+    </section>
+
 
         <div th:if="${#lists.isEmpty(notifications)}" class="empty-feed retro-box">
             You have no new notifications.
@@ -52,7 +44,9 @@
                         <p class="notif-message">
                             <strong th:text="${notification.interactor.username}">User</strong> wants to connect.
                         </p>
-
+                        <div class="notif-actions" th:if="${notification.interactor != null}">
+                            <a th:href="@{/users/{id}(id=${notification.interactor.id})}" class="btn notif-action-btn notif-btn--view">VIEW PROFILE</a>
+                        </div>
                     </div>
                 </div>
 
@@ -72,8 +66,8 @@
                             <strong th:text="${notification.interactor.username}">User</strong> left a comment on your post.
                         </p>
                         <div class="notif-actions" th:if="${notification.post != null}">
-                            <a th:href="@{/posts/{id}(id=${notification.post.id})}" class="btn notif-action-btn notif-btn--view">VIEW</a>
-                            <a th:href="@{/posts/{id}(id=${notification.post.id})} + '#reply-box'" class="btn notif-action-btn notif-btn--reply">REPLY</a>
+                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW COMMENT</a>
+<!--                            <a th:href="@{/posts/{id}(id=${notification.post.id})} + '#reply-box'" class="btn notif-action-btn notif-btn&#45;&#45;reply">REPLY</a>-->
                         </div>
                     </div>
                 </div>

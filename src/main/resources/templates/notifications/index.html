@@ -52,7 +52,9 @@
                         <p class="notif-message">
                             <strong th:text="${notification.interactor.username}">User</strong> wants to connect.
                         </p>
-
+                        <div class="notif-actions" th:if="${notification.interactor != null}">
+                            <a th:href="@{/users/{id}(id=${notification.interactor.id})}" class="btn notif-action-btn notif-btn--view">VIEW PROFILE</a>
+                        </div>
                     </div>
                 </div>
 
@@ -72,8 +74,8 @@
                             <strong th:text="${notification.interactor.username}">User</strong> left a comment on your post.
                         </p>
                         <div class="notif-actions" th:if="${notification.post != null}">
-                            <a th:href="@{/posts/{id}(id=${notification.post.id})}" class="btn notif-action-btn notif-btn--view">VIEW</a>
-                            <a th:href="@{/posts/{id}(id=${notification.post.id})} + '#reply-box'" class="btn notif-action-btn notif-btn--reply">REPLY</a>
+                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW COMMENT</a>
+<!--                            <a th:href="@{/posts/{id}(id=${notification.post.id})} + '#reply-box'" class="btn notif-action-btn notif-btn&#45;&#45;reply">REPLY</a>-->
                         </div>
                     </div>
                 </div>

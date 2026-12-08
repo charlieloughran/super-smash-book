@@ -41,6 +41,17 @@ public class NotificationService {
     }
 
     @Transactional
+    public void createCommentNotification(User recipient, User interactor, Post post, Comment comment) {
+
+//        only notify if interactor and recipient are different users AND post contains this comment AND notification does not exist for this interaction already
+        if (!Objects.equals(recipient.getId(), interactor.getId()) && (!notificationRepository.existsByRecipientAndInteractorAndPostAndNotificationType(recipient, interactor, post, "comment"))) {
+            Notification notification = new Notification(recipient, interactor, "comment", post, comment, null, null);
+            notificationRepository.save(notification);
+        }
+
+    }
+
+    @Transactional
     public void createRequestNotification(User receiver, User sender, Friendship friendship){
 
         boolean exists = notificationRepository.existsByFriendshipAndNotificationType(friendship, "request");

@@ -19,6 +19,9 @@ public interface NotificationRepository extends CrudRepository <Notification, Lo
 
     Optional<Notification> findByLikeId(Long id);
 
+    Optional<Notification> findByCommentId(Long id);
+
+
     List<Notification> findAllByFriendshipId(Long id);
 
     Iterable<Notification> findAllByRecipientId(Long id);

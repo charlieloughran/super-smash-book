@@ -97,6 +97,7 @@ public class MyProfileTest {
     @Test
     public void userCanAddBio(){
         browserHelper.visit("/users/profile");
+        page.locator("#edit-bio-btn").click();
         page.locator("#bio-input").fill("It's-ah-me ah-Mariooo");
         page.locator("#save-bio").click();
         assertThat(page.locator("#my-page-bio")).hasText("It's-ah-me ah-Mariooo");
@@ -107,6 +108,7 @@ public class MyProfileTest {
         testUser.setBio("Delete me");
         userRepository.save(testUser);
         browserHelper.visit("/users/profile");
+        page.locator("#edit-bio-btn").click();
         page.locator("#bio-input").fill("");
         page.locator("#save-bio").click();
         assertThat(page.locator("#my-page-bio")).hasText("No bio yet.");

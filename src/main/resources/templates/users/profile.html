@@ -20,21 +20,21 @@
     </section>
 
     <!-- Profile: photo, name and bio -->
-    <section id="my-profile" class="composer-card retro-box">
+    <section id="my-profile" class="composer-card">
         <div class="profile-row">
             <img class="profile-avatar"
                  th:src="${(user != null && user.image != null && !#strings.isEmpty(#strings.trim(user.image)) && !#strings.equalsIgnoreCase(#strings.trim(user.image), 'null')) ? user.imagePath : '/images/default-pic.jpg'}"
                  alt="Your profile photo" />
 
             <div class="name-email-bio">
-                <h1 id="my-page-name" th:text="${user.name != null ? user.name : user.username}"></h1>
+                <h2 id="my-page-name" th:text="${user.name != null ? user.name : user.username}"></h2>
                 <p class="profile-username" th:text="'@' + ${user.username}"></p>
-                <p id="my-page-bio" th:text="${user.bio != null ? user.bio : 'No bio yet.'}"></p>
-                <p id="bio-error" class="flash-alert flash-error" th:if="${bioError}" th:text="${bioError}"></p>
             </div>
 
         </div>
 
+        <p id="my-page-bio" th:text="${user.bio != null ? user.bio : 'No bio yet.'}"></p>
+        <p id="bio-error" class="flash-alert flash-error" th:if="${bioError}" th:text="${bioError}"></p>
         <!-- error message if name is too long -->
         <p id="name-error" class="flash-alert flash-error" th:if="${nameError}" th:text="${nameError}"></p>
     </section>

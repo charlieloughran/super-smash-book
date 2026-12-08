@@ -1,38 +1,11 @@
 .pending-list,
 .friends-list {
     list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.pending-item {
-    list-style-type: none;
-}
-
-
-.profile-row {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 12px;
-}
-
-.profile-row .profile-avatar {
-    flex-shrink: 0;
-}
-
-.profile-username {
-    margin: 0;
-    word-break: break-word;
-}
-
-.pending-list {
-    list-style: none;
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
-    margin: 0;
     padding: 0;
+    margin: 0;
 }
 
 .pending-item.retro-box {
@@ -102,4 +75,19 @@
     letter-spacing: 0.4px;
     padding: var(--pad-sm) var(--pad-md);
 }
+
+.profile-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 12px;
+}
+
+.profile-row .profile-avatar {
+    flex-shrink: 0;
+}
+
+.profile-username {
+    margin: 0;
+    word-break: break-word;
 }

@@ -4,8 +4,8 @@
 }
 
 .profile-photo {
-    width: 56px;
-    height: 56px;
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -20,7 +20,7 @@
 }
 
 .profile-username {
-    color: var(--color-text-muted);
+    color: var(--color-text-muted-inverse);
     font-weight: 700;
     margin: 0 0 var(--space-sm) 0;
 }

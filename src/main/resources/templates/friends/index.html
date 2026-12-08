@@ -21,19 +21,23 @@
         <ul class="pending-list" th:if="${outgoingRequests != null and !outgoingRequests.isEmpty()}">
             <li class="pending-item retro-box"
                 th:each="request : ${outgoingRequests}"
-                th:id="'request-' + ${request.id}"
-                style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <img class="profile-avatar"
-                     th:src="${(request.friend != null && request.friend.image != null && !#strings.isEmpty(#strings.trim(request.friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(request.friend.image), 'null')) ? request.friend.imagePath : '/images/default-pic.jpg'}"
-                     alt="Placeholder" />
-                <a th:href="@{/users/{id}(id=${request.friend.id})}"
-                   th:text="${!#strings.isEmpty(request.friend.name) ? request.friend.name : request.friend.username}">
-                    Recipient Name
-                </a>
+                th:id="'request-' + ${request.id}">
+                <div class="pending-user">
+                    <img class="profile-avatar"
+                         th:src="${(request.friend != null && request.friend.image != null && !#strings.isEmpty(#strings.trim(request.friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(request.friend.image), 'null')) ? request.friend.imagePath : '/images/default-pic.jpg'}"
+                         alt="Recipient profile photo" />
+                    <a class="pending-author"
+                       th:href="@{/users/{id}(id=${request.friend.id})}"
+                       th:text="${!#strings.isEmpty(request.friend.name) ? request.friend.name : request.friend.username}">
+                        Recipient Name
+                    </a>
+                </div>
 
-                <form th:action="@{/friends/{friendshipId}/cancel(friendshipId=${request.id})}" method="post">
-                    <button type="submit" class="btn btn-primary">CANCEL REQUEST</button>
-                </form>
+                <div class="pending-actions">
+                    <form th:action="@{/friends/{friendshipId}/cancel(friendshipId=${request.id})}" method="post">
+                        <button type="submit" class="btn btn-primary">CANCEL REQUEST</button>
+                    </form>
+                </div>
             </li>
         </ul>
         <p class="retro-box"
@@ -47,15 +51,17 @@
         <ul class="friends-list" th:if="${friends != null and !friends.isEmpty()}">
             <li class="pending-item retro-box"
                 th:each="friend : ${friends}"
-                th:id="'friend-' + ${friend.id}"
-                style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-                <img class="profile-avatar"
-                     th:src="${(friend != null && friend.image != null && !#strings.isEmpty(#strings.trim(friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(friend.image), 'null')) ? friend.imagePath : '/images/default-pic.jpg'}"
-                     alt="Placeholder" />
-                <a th:href="@{/users/{id}(id=${friend.id})}"
-                   th:text="${!#strings.isEmpty(friend.name) ? friend.name : friend.username}">
-                    Friend Name
-                </a>
+                th:id="'friend-' + ${friend.id}">
+                <div class="pending-user">
+                    <img class="profile-avatar"
+                         th:src="${(friend != null && friend.image != null && !#strings.isEmpty(#strings.trim(friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(friend.image), 'null')) ? friend.imagePath : '/images/default-pic.jpg'}"
+                         alt="Friend profile photo" />
+                    <a class="pending-author"
+                       th:href="@{/users/{id}(id=${friend.id})}"
+                       th:text="${!#strings.isEmpty(friend.name) ? friend.name : friend.username}">
+                        Friend Name
+                    </a>
+                </div>
             </li>
         </ul>
         <p th:if="${friends == null or friends.isEmpty()}" class="retro-box">

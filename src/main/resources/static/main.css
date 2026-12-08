@@ -14,6 +14,7 @@
 
     --font-main: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;    --color-text-main: #1a1a1a;
     --color-text-muted: #555555;
+    --color-text-muted-inverse: #c7c7c7;
     --color-text-inverse: #ffffff;
 
     --font-size-xs: 0.75rem;
@@ -83,6 +84,12 @@ main, .container {
     margin: 0 auto;
     padding: var(--pad-section) var(--pad-xl);
     flex: 1;
+}
+
+section {
+    margin-bottom: var(--space-md);
+    margin-top: var(--space-sm);
+
 }
 
 h1, h2, h3 {
@@ -354,7 +361,7 @@ footer, .site-footer {
 textarea {
     width: 100%;
     background: var(--color-bg-dark);
-    font-family: 'Courier New';
+    font-family: var(--font-main);
     padding: var(--pad-xl);
     border: var(--border-solid);
     border-color: var(--color-accent);
@@ -372,4 +379,28 @@ textarea {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    background: var(--color-bg-dark);
+    font-family: var(--font-main);
+    padding: var(--pad-md) var(--pad-lg);
+    border: var(--border-solid);
+    border-color: var(--color-accent);
+    border-radius: var(--radius-sm);
+    color: var(--color-input);
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+    margin: 0 0 var(--space-md) 0;
+}
+
+input[type="text"]::placeholder,
+input[type="search"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    color: var(--color-text-muted);
 }

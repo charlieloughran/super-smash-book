@@ -113,4 +113,25 @@ public class MyProfileTest {
         page.locator("#save-bio").click();
         assertThat(page.locator("#my-page-bio")).hasText("No bio yet.");
     }
+
+    //Change display name
+    @Test
+    public void userCanChangeDisplayName(){
+        browserHelper.visit("/users/update-profile");
+        page.locator("#name-input").fill("Mario");
+        page.locator("#save-name").click();
+        assertThat(page.locator("#my-page-name")).hasText("Mario");
+        browserHelper.visit("/posts");
+        assertThat(page.locator("#post-author-" + myPost.getId())).hasText("Mario");
+    }
+
+    //rejects empty name
+    @Test
+    public void userRejectedDisplayName(){
+        browserHelper.visit("/users/update-profile");
+        page.locator("#name-input").fill(" ");
+        page.locator("#save-name").click();
+        assertThat(page.locator("#name-error")).hasText("Display name can't be empty.");
+        assertThat(page.locator("#my-page-name")).hasText("Test User");
+    }
 }

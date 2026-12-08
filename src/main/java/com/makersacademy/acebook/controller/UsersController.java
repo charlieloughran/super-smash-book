@@ -144,6 +144,30 @@ public class UsersController {
         return new RedirectView(("/users/profile"));
     }
 
+    // change display name
+    @PostMapping("/users/profile/name")
+    public RedirectView updateName (@RequestParam String name, RedirectAttributes redirectAttributes){
+        String trimmedName = name.trim();
+
+        // reject empty name
+        if (trimmedName.isEmpty()){
+            redirectAttributes.addFlashAttribute("nameError", "Display name can't be empty.");
+            return new RedirectView("/users/profile");
+        }
+
+        // reject if name is too long
+        if (trimmedName.length() > 50){
+            redirectAttributes.addFlashAttribute("nameError", "Display name can't be longer than 50 characters.");
+            return new RedirectView("/users/profile");
+        }
+
+        // saves name to logged in user
+        User currentUser = currentUserService.getCurrentUser();
+        currentUser.setName(trimmedName);
+        userRepository.save(currentUser);
+        return new RedirectView("/users/profile");
+    }
+
     @GetMapping("/users/show") // Show friends profile
     public ModelAndView showFriendProfile() {
         return new ModelAndView("/users/show");

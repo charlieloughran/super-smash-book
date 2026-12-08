@@ -14,10 +14,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
 
+import java.util.List;
 import java.util.Optional;
 
 import static java.beans.Beans.isInstanceOf;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 
@@ -80,5 +81,45 @@ public class MessagesTest {
                 messageService.sendMessage(sender.getId(), sender.getId(), "remind myself to get milk"))
                         .isInstanceOf(IllegalArgumentException.class)
                         .hasMessage("you can't message yourself");
-}
+    }
+    @Test
+    public void emptyMessageDenied(){
+        assertThatThrownBy(() ->
+                messageService.sendMessage(sender.getId(), recipient.getId(),"     "))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+    @Test
+    public void moreThan30WordsDenied(){
+        String thirtyOneWords = "test ".repeat(31);
+        assertThatThrownBy(() ->
+                messageService.sendMessage(sender.getId(), recipient.getId(), thirtyOneWords))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Maximum of 30 words");
+    }
+    @Test
+    public void MessageWith30WordsPass(){
+        String thirtyWords = "test ".repeat(30);
+        messageService.sendMessage(sender.getId(),recipient.getId(),thirtyWords);
+        Optional<Message> message = messageRepository.findByContent(thirtyWords.trim()); // added .trim because it strips the spaces - D'oh
+        assertThat(message).isPresent();
+    }
+    @Test
+    public void morethan300CharactersDenied(){
+        String Panic = "A".repeat(301);
+        assertThatThrownBy(() ->
+                 messageService.sendMessage(sender.getId(),recipient.getId(),Panic))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("maximum of 300 characters");
+    }
+    @Test
+    public void messagesGoToRightPerson(){
+        messageService.sendMessage(sender.getId(),recipient.getId(),"message for jon");
+        messageService.sendMessage(sender.getId(), danish.getId() ,"message for danesh");
+
+        List<Message> JonsMessages = messageService.getConversation(sender.getId(), recipient.getId());
+
+        assertThat(JonsMessages).hasSize(1);
+        assertThat(JonsMessages.get(0).getContent()).isEqualTo("message for jon");
+
+    }
 }

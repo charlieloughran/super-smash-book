@@ -1,5 +1,7 @@
 package com.makersacademy.acebook.controller;
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 import com.makersacademy.acebook.model.Like;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
@@ -20,6 +22,7 @@ import org.springframework.web.servlet.view.RedirectView;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 
 @Controller
@@ -34,6 +37,8 @@ public class PostsController {
     @Autowired
     LikeRepository likeRepository;
 
+    @Autowired
+    Cloudinary cloudinary;
 
     @GetMapping("/posts")
     public String index(Model model) {
@@ -56,31 +61,32 @@ public class PostsController {
 
     @PostMapping("/posts/upload")
     public RedirectView create(@ModelAttribute Post post,
-                               @RequestParam("imageFile") MultipartFile multipartFile)
+                               @RequestParam("imageFile") MultipartFile multipartFile,
+                               RedirectAttributes redirectAttributes)
             throws IOException {
-        // Spring puts the form text into post and the selected photo into multipartFile.
 
-        // Find the signed-in user and set them as the author of the post.
         User loggedInUser = currentUserService.getCurrentUser();
-
         post.setUser(loggedInUser);
 
-        // Only save a photo if the user adds a photo.
+        // Only upload a photo if the user added one.
         if (!multipartFile.isEmpty()) {
-            // Normalise the uploaded filename and build a folder path using the user's ID.
-            String fileName = StringUtils.cleanPath(multipartFile.getOriginalFilename());
-            String uploadDir = "user-photos/" + loggedInUser.getId();
+            try {
+                Map result = cloudinary.uploader().upload(
+                        multipartFile.getBytes(),
+                        ObjectUtils.asMap(
+                                "folder", "user-photos/" + loggedInUser.getId(),
+                                "resource_type", "image",
+                                "allowed_formats", "jpg,png,webp"));
 
-            // Save the photo locally. If saving fails, the IOException stops this method.
-            FileUploadUtil.saveFile(uploadDir, fileName, multipartFile);
-
-            // Store the filename on the post so the feed can find the photo later.
-            post.setImage(fileName);
+                // Store the full Cloudinary URL instead of a filename.
+                post.setImage((String) result.get("secure_url"));
+            } catch (RuntimeException e) {
+                redirectAttributes.addFlashAttribute("postError", "Photo upload failed. Check the file type and try again.");
+                return new RedirectView("/posts/upload");
+            }
         }
 
-        // Save the post to the database, with or without a photo.
         postRepository.save(post);
-        // Take the user back to the feed to see their new post.
         return new RedirectView("/posts");
     }
 
@@ -184,4 +190,5 @@ public class PostsController {
         redirectAttributes.addFlashAttribute("postSuccess", "Post updated.");
         return new RedirectView("/posts");
     }
+
 }

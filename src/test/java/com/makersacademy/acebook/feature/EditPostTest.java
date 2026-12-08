@@ -68,6 +68,7 @@ public class EditPostTest {
         browserHelper.visit("/posts");
         assertThat(page.locator("body")).containsText("Original post");
 
+        page.locator("#post-menu-toggle-" + ownPost.getId()).click();
         page.locator("#edit-post-" + ownPost.getId()).click();
         page.locator("#content").fill("Updated post");
         page.locator("#save-edit-post").click();

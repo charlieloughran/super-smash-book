@@ -96,7 +96,8 @@ public class MyProfileTest {
 //    writing a bio shows it on profile
     @Test
     public void userCanAddBio(){
-        browserHelper.visit("/users/update-profile");
+        browserHelper.visit("/users/profile");
+        page.locator("#edit-bio-btn").click();
         page.locator("#bio-input").fill("It's-ah-me ah-Mariooo");
         page.locator("#save-bio").click();
         assertThat(page.locator("#my-page-bio")).hasText("It's-ah-me ah-Mariooo");
@@ -106,7 +107,8 @@ public class MyProfileTest {
     public void userCanClearTheirBio(){
         testUser.setBio("Delete me");
         userRepository.save(testUser);
-        browserHelper.visit("/users/update-profile");
+        browserHelper.visit("/users/profile");
+        page.locator("#edit-bio-btn").click();
         page.locator("#bio-input").fill("");
         page.locator("#save-bio").click();
         assertThat(page.locator("#my-page-bio")).hasText("No bio yet.");
@@ -115,7 +117,7 @@ public class MyProfileTest {
     //Change display name
     @Test
     public void userCanChangeDisplayName(){
-        browserHelper.visit("/users/profile");
+        browserHelper.visit("/users/update-profile");
         page.locator("#name-input").fill("Mario");
         page.locator("#save-name").click();
         assertThat(page.locator("#my-page-name")).hasText("Mario");
@@ -126,7 +128,7 @@ public class MyProfileTest {
     //rejects empty name
     @Test
     public void userRejectedDisplayName(){
-        browserHelper.visit("/users/profile");
+        browserHelper.visit("/users/update-profile");
         page.locator("#name-input").fill(" ");
         page.locator("#save-name").click();
         assertThat(page.locator("#name-error")).hasText("Display name can't be empty.");

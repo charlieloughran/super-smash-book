@@ -38,7 +38,6 @@ import java.util.Map;
 
 @RestController
 public class UsersController {
-    private static final int MAX_AVATAR_DIMENSION = 512;
 
 
     @Autowired
@@ -205,7 +204,7 @@ public class UsersController {
         // only upload a profile picture if present
         if (!multipartFile.isEmpty()) {
             String fileName = StringUtils.cleanPath(multipartFile.getOriginalFilename());
-            String uploadDir = "src/main/resources/static/profile-photos/" + currentUser.getId();
+            String uploadDir = "profile-photos/" + currentUser.getId();
             FileUploadUtil.saveFile(uploadDir, fileName, multipartFile);
             currentUser.setImage(fileName);
         }

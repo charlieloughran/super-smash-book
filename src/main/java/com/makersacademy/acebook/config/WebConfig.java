@@ -15,6 +15,8 @@ public class WebConfig implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         // Register the folder where uploaded photos are stored.
         exposeDirectory("user-photos", registry);
+        exposeDirectory("profile-photos", registry);
+
     }
 
     private void exposeDirectory(String dirName, ResourceHandlerRegistry registry) {

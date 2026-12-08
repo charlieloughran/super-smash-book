@@ -5,7 +5,6 @@ import com.makersacademy.acebook.model.Message;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.MessageRepository;
 import com.makersacademy.acebook.repository.UserRepository;
-import groovyjarjarantlr4.v4.parse.v3TreeGrammarException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,7 +30,7 @@ public class MessageService {
             throw new IllegalArgumentException("Message is Empty");
         }
         String trimmed = content.trim();
-        int countWords = trimmed.split("\\s").length;
+        int countWords = trimmed.split("\\s+").length;
         if (countWords>30){
             throw new IllegalArgumentException("Maximum of 30 words");
         }

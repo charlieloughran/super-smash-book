@@ -31,7 +31,7 @@ public class MessagesController {
     @Autowired
     CurrentUserService currentUserService;
 
-    @GetMapping("messages/{otherUserId}")
+    @GetMapping("/messages/{otherUserId}")
     public ModelAndView conversation(@PathVariable Long otherUserId){
         Optional<User> otherUser = userRepository.findById(otherUserId);
         if (otherUser.isEmpty()){

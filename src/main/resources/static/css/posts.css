@@ -106,6 +106,64 @@
     gap: var(--space-sm);
 }
 
+.comment-content {
+    color: var(--color-text-main);
+    font-size: var(--font-size-md);
+    margin: 0;
+    font-family: 'Courier New';
+    font-weight: 500;
+
+    .likes-dropdown {
+        display: inline-block;
+        position: relative;
+    }
+
+    .likes-toggle {
+        cursor: pointer;
+        list-style: none;
+        text-decoration: underline;
+        font-weight: 700;
+    }
+
+    .likes-toggle::-webkit-details-marker {
+        display: none;
+    }
+
+    .likes-list {
+        margin-top: var(--space-xs);
+        padding: var(--pad-sm) var(--pad-md);
+        background-color: var(--color-bg-card);
+        color: var(--color-text-main);
+        border: var(--border-solid);
+        border-radius: var(--radius-xs);
+        box-shadow: var(--shadow-sm);
+        font-size: var(--font-size-sm);
+    }
+
+    .likes-list ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .likes-list li + li {
+        margin-top: var(--space-xs);
+    }
+
+    .likes-list a {
+        color: var(--color-text-main);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .likes-list a:hover {
+        text-decoration: underline;
+    }
+
+    .no-likes {
+        margin: 0;
+        color: var(--color-text-muted);
+    }
 .composer-actions .btn {
     text-transform: uppercase;
     font-weight: 700;

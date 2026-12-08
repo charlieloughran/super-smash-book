@@ -116,7 +116,25 @@
                          class="post-image" />
 
                     <div class="post-counters">
-                        <span class="counter" th:text="'Likes ' + ${post.likeCount}"><strong>Likes </strong>0</span>
+                        <details class="likes-dropdown" th:id="'likes-dropdown-' + ${post.id}">
+                            <summary class="counter likes-toggle"
+                                     th:id="'likes-toggle-' + ${post.id}"
+                                     th:text="'Likes ' + ${post.likeCount}">
+                                Likes 0
+                            </summary>
+                            <div class="likes-list"
+                                 th:id="'likes-list-' + ${post.id}"
+                                 th:with="usersWholiked=${post.likedByUsers()}">
+                                <p class="no-likes" th:if="${usersWholiked == null or #lists.isEmpty(usersWholiked)}">No likes yet.</p>
+                                <ul th:unless="${usersWholiked == null or #lists.isEmpty(usersWholiked)}">
+                                    <li th:each="liker : ${usersWholiked}">
+                                        <a th:href="@{/users/{id}(id=${liker.id})}"
+                                           th:id="'liker-' + ${post.id} + '-' + ${liker.id}"
+                                           th:text="${!#strings.isEmpty(liker.name) ? liker.name : liker.username}"></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </details>
                         <span class="counter" th:text="'Comments ' + ${post.commentCount}"><strong>Comments  </strong>0</span>
                     </div>
                 </div>

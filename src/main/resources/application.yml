@@ -14,4 +14,3 @@ spring:
               - email
 cloudinary:
   url: ${CLOUDINARY_URL}
-  #CLOUDINARY_URL=cloudinary://364176647193492:awu15DvEWP7eXK8_7um8SIJ6jOA@q1pbcqgl

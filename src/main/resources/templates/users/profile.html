@@ -37,13 +37,6 @@
         </form>
 <!--        error message if name is too long -->
         <p id = "name-error" th:if = "${nameError}" th:text = "${nameError}"></p>
-<!--        Name change form-->
-        <form th:action = "@{/users/profile/name}" method = "post">
-            <input type = "text" name = "name" id = "name-input" maxlength = "50" required
-                   placeholder = "Your display name"
-                   th:value = "${user.name}" />
-            <input type = "submit" value = "Save name" id = "save-name" class = "friends-banner-btn" />
-        </form>
     </section>
 
     <!--    The user's own posts, newest first -->

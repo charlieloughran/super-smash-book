@@ -3,6 +3,7 @@ package com.makersacademy.acebook.feature;
 
 import com.makersacademy.acebook.model.Message;
 import com.makersacademy.acebook.model.User;
+import com.makersacademy.acebook.repository.MessageRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.MessageService;
 import org.junit.jupiter.api.AfterEach;
@@ -11,6 +12,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+
+import java.util.Optional;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -24,6 +27,8 @@ public class MessagesTest {
     @Autowired
     MessageService messageService;
 
+    @Autowired
+    MessageRepository messageRepository;
 
 
 
@@ -55,9 +60,8 @@ public class MessagesTest {
     @Test
     public void UserCanSendMessage(){
         messageService.sendMessage(sender.getId(),recipient.getId(),"hello");
+        Optional<Message> message = messageRepository.findByContent("hello");
         assertThat(message).isPresent();
-
-
     }
 
 

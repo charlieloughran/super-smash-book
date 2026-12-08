@@ -41,8 +41,17 @@
             <li th:each="post : ${posts}" th:id="'my-post-' + ${post.id}" class="post-card retro-box">
                 <p class="post-content" th:text="${post.content}"></p>
                 <span th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                <span class="edited-marker"
+                      th:if="${post.edited}"
+                      th:id="'show-edited-badge-' + ${post.id}">(edited)</span>
                 <!--                Like count for this post -->
                 <span th:id="'like-count-' + ${post.id}" th:text="${post.likeCount} + ' likes'"></span>
+                <a th:if="${isOwnProfile and post.user != null}"
+                   th:href="@{/posts/{id}/edit(id=${post.id})}"
+                   th:id="'show-edit-post-' + ${post.id}"
+                   class="btn btn-secondary">
+                    Edit Post
+                </a>
 
                 <form th:if="${isOwnProfile and post.user != null}"
                       th:action="@{/posts/{id}/delete(id=${post.id})}"
@@ -58,7 +67,9 @@
                 <!--                This post's comments, newest first -->
                 <ul th:id="'comments-' + ${post.id}">
                     <li th:each="comment : ${post.comments}">
-                        <strong th:text="${comment.user != null ? comment.user.username : 'Deleted user'}"></strong>
+                        <!--                        update below line to show display name rather than email-->
+                        <strong th:text="${comment.user == null ? 'Deleted user' : (!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username)}"></strong>
+                        <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
                         <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
                         <p th:text="${comment.content}"></p>
                     </li>

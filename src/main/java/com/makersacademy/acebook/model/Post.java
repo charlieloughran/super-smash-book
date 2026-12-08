@@ -31,6 +31,9 @@ public class Post {
     @Column(name = "image", nullable = true, length = 500)
     private String image;
 
+    @Column(name = "edited", nullable = false)
+    private boolean edited = false;
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     // Added this to avoid infinite loop when printing a user as text

@@ -35,7 +35,7 @@ public class LikeController {
     public RedirectView likePost(@PathVariable Long postId) {
         User currentUser = currentUserService.getCurrentUser();
         likeService.toggleLike(postId, currentUser);
-        return new RedirectView("/posts");
+        return new RedirectView("/posts#post-" + postId);
     }
 }
 

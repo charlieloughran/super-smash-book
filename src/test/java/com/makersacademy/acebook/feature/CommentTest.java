@@ -55,6 +55,7 @@ public class CommentTest {
     }
     @AfterEach
     public void tearDown(){
+        commentRepository.deleteAll();
         postRepository.deleteAll();
         userRepository.deleteAll();
         browserHelper.close();

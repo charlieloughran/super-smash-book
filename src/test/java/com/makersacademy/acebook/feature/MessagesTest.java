@@ -20,6 +20,9 @@ public class MessagesTest {
     @Autowired
     UserRepository userRepository;
 
+    @Autowired
+    MessageService messageService;
+
 
 
 
@@ -50,6 +53,7 @@ public class MessagesTest {
     public void UserCanSendMessage(){
         message = new Message(sender,recipient,"Hello");
         messageRepository.save(message);
+        messageService.sendMessage(message);
         messageService.createMessage(recipient)
         assertThat(message).isPresent();
 

@@ -4,6 +4,7 @@ package com.makersacademy.acebook.feature;
 import com.makersacademy.acebook.model.Message;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.service.MessageService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -34,9 +35,11 @@ public class MessagesTest {
     public void setUp(){
         recipient = new User();
         recipient.setUsername("Jon");
+
         userRepository.save(recipient);
 
         sender = new User();
+        Long sender_id = sender.getId();
         sender.setUsername("Charlie");
         userRepository.save(sender);
 
@@ -51,11 +54,9 @@ public class MessagesTest {
     //User can send a message
     @Test
     public void UserCanSendMessage(){
-        message = new Message(sender,recipient,"Hello");
-        messageRepository.save(message);
-        messageService.sendMessage(message);
-        messageService.createMessage(recipient)
+        messageService.sendMessage(sender.getId(),recipient.getId(),"hello");
         assertThat(message).isPresent();
+
 
     }
 

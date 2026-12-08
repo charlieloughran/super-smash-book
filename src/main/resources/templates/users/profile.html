@@ -14,6 +14,11 @@
 
 <main class="container">
 
+    <section class="banner">
+        <h1>My Profile</h1>
+        <a th:href="@{/users/update-profile}" class="btn-action btn">Update Profile</a>
+    </section>
+
     <!-- Profile: photo, name and bio -->
     <section id="my-profile" class="composer-card retro-box">
         <div class="profile-row">
@@ -28,7 +33,6 @@
                 <p id="bio-error" class="flash-alert flash-error" th:if="${bioError}" th:text="${bioError}"></p>
             </div>
 
-            <a th:href="@{/users/update-profile}" id="edit-bio-btn" class="friends-banner-btn">Update Profile</a>
         </div>
 
         <!-- error message if name is too long -->
@@ -37,7 +41,7 @@
 
     <!-- The user's own posts, newest first -->
     <section class="feed-stream">
-        <h2>MY POSTS</h2>
+        <h2>My Posts</h2>
 
         <div th:if="${#lists.isEmpty(posts)}" class="empty-feed retro-box">
             You haven't posted anything yet.

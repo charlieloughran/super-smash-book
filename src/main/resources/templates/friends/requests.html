@@ -12,36 +12,39 @@
 <div th:insert="~{fragments/header :: site-header('friends')}"></div>
 
 <main class="container">
-    <header class="friends-banner retro-box">
-        <h1 class="friend-title">INCOMING FRIEND REQUESTS</h1>
-        <a th:href="@{/friends}" class="friends-banner-btn">BACK TO FRIENDS</a>
-    </header>
+    <section class="banner">
+        <h1>Friend Requests</h1>
+        <a th:href="@{/friends}" class="btn btn-action">Friends</a>
+    </section>
 
-    <section class="pending-container retro-box">
-        <h2 class="pending-banner-title friend-title" style="margin-bottom: 16px;">WANTS TO BE YOUR FRIEND</h2>
+    <section class="pending-container">
 
-        <p th:if="${#lists.isEmpty(incomingRequests)}">No incoming friend requests.</p>
+        <h4 th:if="${#lists.isEmpty(incomingRequests)}">No incoming friend requests.</h4>
 
         <ul th:if="${!#lists.isEmpty(incomingRequests)}" class="pending-list">
             <li th:each="request : ${incomingRequests}"
                 th:id="'request-' + ${request.id}"
-                class="pending-item retro-box"
-                style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                class="pending-item retro-box">
 
-                <img class="profile-avatar"
-                     th:src="${(request.user != null && request.user.image != null && !#strings.isEmpty(#strings.trim(request.user.image)) && !#strings.equalsIgnoreCase(#strings.trim(request.user.image), 'null')) ? request.user.imagePath : '/images/default-pic.jpg'}"
-                     alt="Placeholder" />
-                <a th:href="@{/users/{id}(id=${request.user.id})}"
-                   th:text="${!#strings.isEmpty(request.user.name) ? request.user.name : request.user.username}">
-                    Requester Name
-                </a>
+                <div class="pending-user">
+                    <img class="profile-avatar"
+                         th:src="${(request.user != null && request.user.image != null && !#strings.isEmpty(#strings.trim(request.user.image)) && !#strings.equalsIgnoreCase(#strings.trim(request.user.image), 'null')) ? request.user.imagePath : '/images/default-pic.jpg'}"
+                         alt="Requester profile photo" />
+                    <a class="pending-author"
+                       th:href="@{/users/{id}(id=${request.user.id})}"
+                       th:text="${!#strings.isEmpty(request.user.name) ? request.user.name : request.user.username}">
+                        Requester Name
+                    </a>
+                </div>
 
-                <div style="display: flex; gap: 8px;">
+                <p class="pending-prompt">wants to smash with you</p>
+
+                <div class="pending-actions">
                     <form th:action="@{/friends/{friendshipId}/confirm(friendshipId=${request.id})}" method="post">
-                        <button type="submit" class="friends-banner-btn">ACCEPT</button>
+                        <button type="submit" class="btn-primary btn">ACCEPT</button>
                     </form>
                     <form th:action="@{/friends/{friendshipId}/deny(friendshipId=${request.id})}" method="post">
-                        <button type="submit" class="friends-banner-btn">DECLINE</button>
+                        <button type="submit" class="btn-secondary btn">DECLINE</button>
                     </form>
                 </div>
             </li>

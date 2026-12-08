@@ -65,3 +65,48 @@
     background-color: var(--color-success);
     color: var(--color-text-inverse);
 }
+
+.composer-form.retro-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--pad-xl);
+}
+
+.composer-label {
+    font-weight: 800;
+    font-size: var(--font-size-lg);
+    letter-spacing: 0.5px;
+    color: var(--color-text-main);
+}
+
+.composer-file-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.composer-file-label {
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-main);
+}
+
+.composer-file-row input[type="file"] {
+    font-family: var(--font-main);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-main);
+}
+
+.composer-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.composer-actions .btn {
+    text-transform: uppercase;
+    font-weight: 700;
+}

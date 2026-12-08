@@ -5,11 +5,10 @@
     <meta charset="UTF-8"/>
     <title>Super Smash Book - Feed</title>
     <link rel="stylesheet" th:href="@{/main.css}" />
-    <link rel="stylesheet" th:href="@{css/posts.css}" />
-
+    <link rel="stylesheet" th:href="@{/css/posts.css}" />
+    <link rel="stylesheet" th:href="@{/css/post-item.css}" />
 </head>
 <body>
-<!--<div th:insert="~{fragments/header :: header}"></div>-->
 <div th:insert="fragments/header :: site-header('feed')"></div>
 
 <main class="container">
@@ -20,19 +19,25 @@
                       th:id="new-post-content"
                       rows="3"
                       placeholder="Drop a status update..." required ></textarea>
-            <div>
+            <div class="composer-actions">
                 <input id="submit-new-post" type="submit" value="Post" class="btn btn-primary" />
                 <input type="reset" value="Clear" class="btn btn-accent"/>
             </div>
-
         </form>
     </section>
+
     <p id="post-error"
        class="flash-alert flash-error"
        th:if="${postError}"
        th:text="${postError}"></p>
-    <p id="post-success" th:if="${postSuccess}" th:text="${postSuccess}"></p>
-    <p id="comment-error" th:if="${commentError}" th:text="${commentError}"></p>
+    <p id="post-success"
+       class="flash-alert flash-success"
+       th:if="${postSuccess}"
+       th:text="${postSuccess}"></p>
+    <p id="comment-error"
+       class="flash-alert flash-error"
+       th:if="${commentError}"
+       th:text="${commentError}"></p>
 
     <section class="feed-stream">
         <div th:if="${#lists.isEmpty(posts)}" class="retro-box empty-feed">
@@ -40,116 +45,142 @@
         </div>
 
         <ul class="posts-list">
-            <li th:each="post: ${posts}" th:id="'post-' + ${post.id}" class="retro-box">
+            <li th:each="post: ${posts}"
+                th:id="'post-' + ${post.id}"
+                class="retro-box post-card">
 
                 <div class="post-meta">
-                    <!-- If the user exists, show their name/username as a clickable link -->
-                    <span th:if="${post.user != null}">
-                    <img class="post-author-avatar"
-                         th:src="${(post != null && post.user != null && post.user.image != null && !#strings.isEmpty(#strings.trim(post.user.image)) && !#strings.equalsIgnoreCase(#strings.trim(post.user.image), 'null')) ? post.user.imagePath : '/images/default-pic.jpg'}"
-                         alt="Post author's profile photo" />
-                    <a th:href="@{/users/{id}(id=${post.user.id})}"
-                       th:id="'post-author-' + ${post.id}"
-                       th:class="author"
-                       th:text="${!#strings.isEmpty(post.user.name) ? post.user.name : post.user.username}"></a>
-                    </span>
+                    <div class="post-meta-main">
 
-                    <!-- If the user is null (e.g. deleted account), fall back to CHALLENGER -->
-                    <span th:if="${post.user == null}">CHALLENGER</span>
+                        <span th:if="${post.user != null}" class="post-author-group">
+                            <img class="post-author-avatar"
+                                 th:src="${(post != null && post.user != null && post.user.image != null && !#strings.isEmpty(#strings.trim(post.user.image)) && !#strings.equalsIgnoreCase(#strings.trim(post.user.image), 'null')) ? post.user.imagePath : '/images/default-pic.jpg'}"
+                                 alt="Post author's profile photo" />
+                            <a th:href="@{/users/{id}(id=${post.user.id})}"
+                               th:id="'post-author-' + ${post.id}"
+                               th:class="author"
+                               th:text="${!#strings.isEmpty(post.user.name) ? post.user.name : post.user.username}"></a>
+                        </span>
 
-                    <!-- Post ID number -->
-                    <span class="post-id" th:text="'#' + ${post.id}"></span>
+                        <span th:if="${post.user == null}">CHALLENGER</span>
 
-                    <span class="post-timestamp"
-                          th:if="${post.createdAt != null}"
-                          th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
-                    <span class="edited-marker"
-                          th:if="${post.edited}"
-                          th:id="'edited-badge-' + ${post.id}">(edited)</span>
+                        <span class="post-timestamp"
+                              th:if="${post.createdAt != null}"
+                              th:text="${#temporals.format(post.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                        <span class="edited-marker"
+                              th:if="${post.edited}"
+                              th:id="'edited-badge-' + ${post.id}">(edited)</span>
+                    </div>
+
+                    <details th:if="${post.user != null and post.user.id == currentUserId}" class="menu-dropdown post-menu">
+                        <summary class="dots-trigger"
+                                 th:id="'post-menu-toggle-' + ${post.id}"
+                                 aria-label="Post options">⋮</summary>
+                        <div class="menu-popover">
+                            <a th:href="@{/posts/{id}/edit(id=${post.id})}"
+                               th:id="'edit-post-' + ${post.id}"
+                               class="menu-action">
+                                Edit Post
+                            </a>
+                            <form th:action="@{/posts/{id}/delete(id=${post.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                <button type="submit"
+                                        th:id="'delete-post-' + ${post.id}"
+                                        class="menu-action menu-action--danger">
+                                    Delete Post
+                                </button>
+                            </form>
+                        </div>
+                    </details>
                 </div>
 
                 <div class="post-details">
-
                     <p class="post-content" th:text="${post.content}"></p>
                     <img th:if="${post.imagePath != null}"
-                    th:src="@{${post.imagePath}}"
-                    alt="Post image"
-                    class="post-image" />
+                         th:src="@{${post.imagePath}}"
+                         alt="Post image"
+                         class="post-image" />
 
                     <div class="post-counters">
                         <span class="counter" th:text="'Likes ' + ${post.likeCount}"><strong>Likes </strong>0</span>
                         <span class="counter" th:text="'Comments ' + ${post.commentCount}"><strong>Comments  </strong>0</span>
                     </div>
-
                 </div>
 
                 <div class="interactions-wrapper">
-                    <a th:if="${post.user != null and post.user.id == currentUserId}"
-                       th:href="@{/posts/{id}/edit(id=${post.id})}"
-                       th:id="'edit-post-' + ${post.id}"
-                       class="btn btn-secondary">
-                        Edit Post
-                    </a>
-                <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
-                    <button class="btn btn-secondary" type="submit" th:id="'like-post-' + ${post.id}">
-                        Like
-                    </button>
-                </form>
-                    <form th:if="${post.user != null and post.user.id == currentUserId}"
-                          th:action="@{/posts/{id}/delete(id=${post.id})}"
-                          method="post"
-                          onsubmit="return confirm('Are you sure you want to delete this post?');">
-                        <button class="btn btn-accent" type="submit" th:id="'delete-post-' + ${post.id}">
-                            Delete Post
-                        </button>
-                    </form>
+                    <div class="post-primary-actions">
+                        <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
+                            <button class="btn btn-secondary" type="submit" th:id="'like-post-' + ${post.id}">
+                                Like
+                            </button>
+                        </form>
+                    </div>
 
-                <form  class="new-comment" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
-                    <textarea type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required></textarea>
-                    <button type="submit" value="Submit" th:id="'submit-comment-' + ${post.id}" class="btn btn-primary">Submit</button>
-                </form>
+                    <div class="comments-section">
+                        <ul th:id="'comments-' + ${post.id}" class="comments-list">
+                            <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
+                                <div class="comment-header">
+                                    <div class="comment-header-main">
+                                        <a th:if="${comment.user != null}"
+                                           th:href="@{/users/{id}(id=${comment.user.id})}"
+                                           th:class="author">
+                                            <strong th:text="${!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username}"></strong>
+                                        </a>
+                                        <strong th:if="${comment.user == null}">Deleted user</strong>
+                                        <span class="comment-timestamp"
+                                              th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                                        <span th:if="${comment.edited}" class="comment-edited">(edited)</span>
+                                    </div>
 
-                <div class="comments-section">
+                                    <!-- Top-right controls for comment owner -->
+                                    <div th:if="${comment.user != null and comment.user.username == currentUsername}"
+                                         class="comment-header-actions">
 
+                                        <details class="menu-dropdown comment-menu">
+                                            <summary class="dots-trigger dots-trigger--sm"
+                                                     th:id="'comment-menu-toggle-' + ${comment.id}"
+                                                     aria-label="Comment options">⋮</summary>
+                                            <div class="menu-popover comment-menu-popover">
+                                                <form th:action="@{/comments/{id}/delete(id=${comment.id})}" method="post">
+                                                    <button type="submit"
+                                                            th:id="'delete-comment-' + ${comment.id}"
+                                                            class="menu-action menu-action--danger">
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </details>
+                                    </div>
+                                </div>
 
-                    <ul th:id="'comments-' + ${post.id}" class="comments-list">
-                        <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
-                            <div class="comment-header">
-                                <a th:if="${comment.user != null}"
-                                   th:href="@{/users/{id}(id=${comment.user.id})}"
-                                   th:class="author">
-                                    <strong th:text="${!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username}"></strong>
-                                </a>
-                                <strong th:if="${comment.user == null}">Deleted user</strong>
-                                <span th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
-                            </div>
-                            <p class="comment-content" th:text="${comment.content}"></p>
+                                <p class="comment-content" th:text="${comment.content}"></p>
 
-                            <!-- edit/delete comments -->
-                            <!-- show if comment is editted -->
-                            <span th:if="${comment.edited}" class="comment-edited">(edited)</span>
-
-                            <!-- edit and delete -->
-                            <div th:if="${comment.user != null and comment.user.username == currentUsername}" class = "comment-actions">
-                                <details>
-                                    <summary th:id = "'edit-comment-toggle-' + ${comment.id}">Edit</summary>
-                                    <form th:action = "@{/comments/{id}/edit(id=${comment.id})}" method = "post">
-                                        <textarea name = "content" th:id = "'edit-comment-content-' + ${comment.id}"
-                                                  th:text = "${comment.content}" required> </textarea>
-                                        <button type = "submit" th:id = "'save-comment-' + ${comment.id}" class = "btn btn-primary"> Save</button>
+                                <!-- Edit form panel underneath the comment -->
+                                <details th:if="${comment.user != null and comment.user.username == currentUsername}"
+                                         class="comment-edit-panel">
+                                    <summary th:id="'edit-comment-toggle-' + ${comment.id}"
+                                             class="comment-edit-summary">Edit comment</summary>
+                                    <form th:action="@{/comments/{id}/edit(id=${comment.id})}"
+                                          method="post"
+                                          class="comment-edit-form">
+                                        <textarea name="content"
+                                                  th:id="'edit-comment-content-' + ${comment.id}"
+                                                  th:text="${comment.content}"
+                                                  required></textarea>
+                                        <button type="submit"
+                                                th:id="'save-comment-' + ${comment.id}"
+                                                class="btn btn-primary">Save</button>
                                     </form>
                                 </details>
-<!--                                Delete button-->
-                                <form th:action = "@{/comments/{id}/delete(id=${comment.id})}" method = "post">
-                                    <button type ="submit" th:id = "'delete-comment-' + ${comment.id}" class = "btn">Delete</button>
-                                </form>
+                            </li>
+                        </ul>
 
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
-
+                        <form class="new-comment" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
+                            <textarea type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required></textarea>
+                            <button type="submit" value="Submit" th:id="'submit-comment-' + ${post.id}" class="btn btn-primary">Submit</button>
+                        </form>
+                    </div>
                 </div>
             </li>
         </ul>

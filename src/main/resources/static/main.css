@@ -56,6 +56,10 @@
     --shadow-sm: 2px 2px 0px var(--color-border);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;

@@ -34,10 +34,10 @@
 }
 
 .post-author-avatar {
-    width: 28px;
-    height: 28px;
+    width: 40px;
+    height: 40px;
     object-fit: cover;
-    border: var(--border-thin);
+    border: var(--border-thick);
 }
 
 .post-id {
@@ -47,6 +47,7 @@
 .author {
     text-decoration: none;
     color: var(--color-text-main);
+    font-size: 16px;
 }
 
 .post-details {
@@ -55,7 +56,7 @@
     gap: var(--space-md);
     flex-wrap: nowrap;
     width: 100%;
-    margin: 0 0 var(--space-lg) 0;
+    margin: 0;
 }
 
 .post-content {
@@ -78,29 +79,43 @@
     border: var(--border-solid);
 }
 
-.post-counters {
+/* Counters & Like button side-by-side */
+.post-counters,
+.post-footer-bar {
     display: flex;
     flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
     font-weight: 900;
-    flex-wrap: nowrap;
     gap: var(--space-lg);
 }
 
-.interactions-wrapper {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: 16px;
+.post-footer-bar {
+    padding-top: var(--space-sm);
+    border-top: var(--border-thin);
 }
 
-.post-primary-actions {
+.post-footer-bar form {
+    margin: 0;
+}
+
+.post-meta-actions {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    align-items: stretch;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.post-meta-actions form {
+    display: flex;
+    align-items: stretch;
+    margin: 0;
 }
 
 .menu-dropdown {
     position: relative;
+    display: flex;
+    align-items: stretch;
     flex-shrink: 0;
 }
 
@@ -111,25 +126,27 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
     font-size: 1.15rem;
     font-weight: 900;
     line-height: 1;
+    min-width: 26px;
+    padding: 4px 6px;
+    box-sizing: border-box;
     color: var(--color-text-main);
-    background-color: var(--color-bg-surface);
+    border: var(--border-solid);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    background-color: var(--color-accent);
 }
 
 .dots-trigger--sm {
-    width: 24px;
-    height: 24px;
+    min-width: 22px;
+    padding: 3px 5px;
     font-size: 1rem;
 }
 
 .dots-trigger:hover,
 .menu-dropdown[open] > .dots-trigger {
-    background-color: var(--color-bg-dark);
-    color: var(--color-text-inverse);
 }
 
 .menu-popover {
@@ -192,29 +209,11 @@
     color: var(--color-text-inverse);
 }
 
-.new-comment {
+.comments-section {
     display: flex;
     flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    gap: 8px;
-}
-
-.new-comment textarea {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.new-comment button {
-    min-width: 110px;
-    width: auto;
-}
-
-.comments-section {
-    display: block;
-    background: rgba(0, 0, 0, 0.15);
+    gap: var(--space-lg);
     border-radius: var(--radius-sm);
-    padding: var(--pad-lg);
     margin-top: var(--space-sm);
 }
 
@@ -222,9 +221,38 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
+    gap: var(--space-md);
     margin: 0;
     padding: 0;
+}
+
+.comments-list:empty {
+    display: none;
+}
+
+.comments-list + .new-comment {
+    padding-top: var(--space-md);
+    border-top: var(--border-thin);
+}
+
+.new-comment {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.new-comment textarea {
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+.new-comment button {
+    min-width: 110px;
+    width: auto;
 }
 
 .comment-item {
@@ -253,6 +281,21 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+}
+
+.comment-content {
+    color: var(--color-text-main);
+    font-size: var(--font-size-md);
+    margin: 0;
+    font-family: 'Courier New';
+    font-weight: 500;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.comment-edited {
+    font-size: var(--font-size-sm);
+    opacity: 0.75;
 }
 
 .comment-menu-popover {
@@ -303,9 +346,6 @@
     user-select: none;
 }
 
-.comment-edit-summary::-webkit-details-marker {
-    display: none;
-}
 
 .comment-edit-panel[open] .comment-edit-summary {
     margin-bottom: 8px;
@@ -315,11 +355,6 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 10px;
-    background-color: var(--color-bg-surface);
-    border: var(--border-solid);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-sm);
 }
 
 .comment-edit-form textarea {
@@ -329,7 +364,7 @@
     padding: 8px;
     font-family: 'Courier New';
     font-size: var(--font-size-md);
-    color: var(--color-text-inverse);
+    color: var(--color-input);
     background-color: var(--color-bg-dark);
     border: var(--border-solid);
     border-color: var(--color-disabled);

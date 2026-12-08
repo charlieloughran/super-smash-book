@@ -22,7 +22,14 @@
             <button id="upload-avatar" type="submit" class="friends-banner-btn" >Upload photo</button>
         </form>
     </section>
-
+    <section id="change-name" class="composer-card retro-box">
+    <!--        Name change form-->
+    <form th:action = "@{/users/profile/name}" method = "post">
+        <input type = "text" name = "name" id = "name-input" maxlength = "50" required
+               placeholder = "Your display name"
+               th:value = "${user != null ? user.name : ''}" />
+        <input type = "submit" value = "Save name" id = "save-name" class = "friends-banner-btn" />
+    </form>
     <section id="change-bio" class="composer-card retro-box">
     <!-- Form to write or change your bio -->
     <form th:action="@{/users/profile/bio}" method="post">

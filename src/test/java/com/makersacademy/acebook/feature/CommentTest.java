@@ -104,6 +104,7 @@ public class CommentTest {
     public void userCanDeleteTheirComment(){
         Comment comment = createComment(testUser, "Delete me");
         browserHelper.visit("/posts");
+        page.locator("#comment-menu-toggle-" + comment.getId()).click();
         page.locator("#delete-comment-" + comment.getId()).click();
         assertThat(page.locator("#comment-" + comment.getId())).hasCount(0);
     }

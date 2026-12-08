@@ -2,9 +2,8 @@
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
-    width:100%;
+    width: 100%;
 }
-
 
 .empty-feed {
     width: 100%;
@@ -23,16 +22,19 @@
 }
 
 
+.composer {
 
+    margin-bottom: var(--space-xl);
+
+}
 .composer-actions {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     margin-top: var(--space-sm);
-    gap: 16px;
+    gap: 8px;
     align-items: center;
 }
-
 
 .posts-list {
     list-style: none;
@@ -42,85 +44,6 @@
     flex-direction: column;
     gap: 16px;
     width: 100%;
-}
-
-.post-card {
-    width: 100%;
-    gap: 16px;
-    display: flex;
-    flex-direction: column;
-    flew-wrap: nowrap;
-
-    }
-
-.post-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: var(--font-size-sm);
-    font-weight: 900;
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-sm);
-    border-bottom: var(--border-thin);
-    padding-bottom: 6px;
-    text-decoration: none;
-}
-
-.post-id {
-    color: var(--color-text-muted);
-}
-
-.author {
-    text-decoration: none;
-    color: var(--color-text-main);
-}
-
-.post-details {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    flex-wrap: nowrap;
-    width: 100%;
-    margin: 0 0 var(--space-xl) 0;
-}
-
-.post-content {
-    background: var(--color-bg-dark);
-    font-family: 'Courier New';
-    padding: var(--pad-xl);
-    color: var(--color-text-inverse);
-    border: var(--border-solid);
-    border-color: var(--color-disabled);
-    font-size: var(--font-size-lg);
-    line-height: 1.5;
-    word-break: break-word;
-    white-space: pre-wrap;
-}
-
-.post-counters {
-    display: flex;
-    flex-direction: row;
-    font-weight: 900;
-    flex-wrap: nowrap;
-    gap: var(--space-lg);
-
-}
-
-.interactions-wrapper {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: 16px;
-
-
-}
-
-.interactions-wrapper a.btn {
-    align-self: flex-start;
-    width: auto;
-    text-decoration: none;
-    line-height: 1.2;
-    font-family: var(--font-main);
 }
 
 .flash-alert {
@@ -143,66 +66,47 @@
     color: var(--color-text-inverse);
 }
 
-.new-comment {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    gap: 0px;
-}
-
-.new-comment button {
-    width: 25%;
-}
-
-
-.comments-form p {
-    margin-bottom: var(--space-md);
-    font-weight: 600;
-}
-
-
-comments-section {
-    display: block;
-    background: rgba(0, 0, 0, 0.15);
-    border-radius: var(--radius-sm);
-    padding: var(--pad-lg);
-    margin-top: var(--space-sm);
-}
-
-.comments-list {
-    list-style: none;
+.composer-form.retro-box {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
-    margin-bottom: var(--space-md);
-    padding: 0;
-}
-
-.comment-item {
-    background-color: var(--color-bg-surface);
     padding: var(--pad-xl);
-    border: var(--border-solid);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-sm);
-
 }
 
-.comment-header {
+.composer-label {
+    font-weight: 800;
+    font-size: var(--font-size-lg);
+    letter-spacing: 0.5px;
+    color: var(--color-text-main);
+}
+
+.composer-file-row {
     display: flex;
-    color: var(--color-text-main);
-    justify-content: space-between;
     align-items: center;
-    font-size: var(--font-size-sm);
-    margin-bottom: 0.25rem;
-    text-decoration: none;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
 }
 
-.comment-content {
+.composer-file-label {
+    font-weight: 700;
+    font-size: var(--font-size-sm);
     color: var(--color-text-main);
-    font-size: var(--font-size-md);
-    margin: 0;
-    font-family: 'Courier New';
-    font-weight: 500;
+}
 
+.composer-file-row input[type="file"] {
+    font-family: var(--font-main);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-main);
+}
+
+.composer-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.composer-actions .btn {
+    text-transform: uppercase;
+    font-weight: 700;
 }

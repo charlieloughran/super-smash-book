@@ -12,19 +12,11 @@
 <div th:insert="fragments/header :: site-header('notifications')"></div>
 
 <main class="container">
-    <section class="retro-box notif-panel" aria-label="Notifications HQ">
-        <div class="notif-panel-header">
-            <div class="notif-heading-group">
-                <h2 class="notif-panel-title">NOTIFICATIONS HQ</h2>
-                <span class="notif-new-badge"
-                      id="unreadCountBadge"
-                      th:text="${unreadCount != null ? unreadCount + ' NEW' : '0 NEW'}">6 NEW</span>
-            </div>
 
-            <form th:action="@{/notifications/read-all}" method="post" class="notif-mark-all-form">
-                <button type="submit" class="btn notif-mark-all-btn" id="markAllReadBtn">MARK ALL READ</button>
-            </form>
-        </div>
+    <section class="banner">
+        <h1>Notifications</h1>
+    </section>
+
 
         <div th:if="${#lists.isEmpty(notifications)}" class="empty-feed retro-box">
             You have no new notifications.

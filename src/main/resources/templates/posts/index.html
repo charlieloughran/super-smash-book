@@ -13,7 +13,12 @@
 
 <main class="container">
 
-    <section class="retro-box post-card">
+    <section class="banner">
+        <h1>Feed</h1>
+        <a th:href="@{/posts/upload}" class="btn-action btn">Upload Image</a>
+    </section>
+
+    <section class="post-card composer">
         <form action="#" th:action="@{/posts}" th:object="${post}" method="post" class="new-post">
             <textarea th:field="*{content}"
                       th:id="new-post-content"

@@ -10,6 +10,8 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class MessageService {
     @Autowired
@@ -20,7 +22,7 @@ public class MessageService {
 
 
     @Transactional
-    public void sendMessage(Long sender_id, Long recipient_id, String content){
+    public Message sendMessage(Long sender_id, Long recipient_id, String content){
 
         if (sender_id.equals(recipient_id)){
             throw new IllegalArgumentException("you can't message yourself");
@@ -47,8 +49,15 @@ public class MessageService {
                 recipient,
                 trimmed
         );
+        return messageRepository.save(message);
 
 
     }
     @Transactional
+    public List<Message> getConversation(Long currentUserId, Long otherUserId){
+        return messageRepository.findBySenderIdAndRecipientIdOrRecipientIdAndSenderIdOrderByCreatedAtAsc(
+                currentUserId,otherUserId,currentUserId,otherUserId
+        );
+    }
+
 }

@@ -1,5 +1,7 @@
 package com.makersacademy.acebook.controller;
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.LikeRepository;
@@ -50,6 +52,8 @@ public class UsersController {
     private PostRepository postRepository;
     @Autowired
     FriendshipService friendshipService;
+    @Autowired
+    Cloudinary cloudinary;
 
     @GetMapping("/users/after-login")
     public RedirectView afterLogin() {
@@ -92,7 +96,7 @@ public class UsersController {
         modelAndView.addObject("profileUser", profileUser);
         modelAndView.addObject("isOwnProfile", isOwnProfile);
         modelAndView.addObject("areFriends", areFriends);
-        modelAndView.addObject("hasPendingRequest",hasPendingRequest);
+        modelAndView.addObject("hasPendingRequest", hasPendingRequest);
         modelAndView.addObject("posts", posts);
         return modelAndView;
     }
@@ -116,7 +120,6 @@ public class UsersController {
     }
 
 
-
     @GetMapping("/users/profile") // Show the User their profile
     public ModelAndView showUserProfile() {
         User currentUser = currentUserService.getCurrentUser();
@@ -130,10 +133,10 @@ public class UsersController {
 
     // Runs when bio form on profile is submitted
     @PostMapping("/users/profile/bio")
-    public RedirectView updateBio(@RequestParam String bio, RedirectAttributes redirectAttributes){
+    public RedirectView updateBio(@RequestParam String bio, RedirectAttributes redirectAttributes) {
         String trimmedBio = bio.trim();
         //rejects if bio is too long
-        if (trimmedBio.length() > 300){
+        if (trimmedBio.length() > 300) {
             redirectAttributes.addFlashAttribute("bioError", "Bio can't be longer than 300 characters.");
             return new RedirectView("/users/profile");
         }
@@ -147,17 +150,17 @@ public class UsersController {
 
     // change display name
     @PostMapping("/users/profile/name")
-    public RedirectView updateName (@RequestParam String name, RedirectAttributes redirectAttributes){
+    public RedirectView updateName(@RequestParam String name, RedirectAttributes redirectAttributes) {
         String trimmedName = name.trim();
 
         // reject empty name
-        if (trimmedName.isEmpty()){
+        if (trimmedName.isEmpty()) {
             redirectAttributes.addFlashAttribute("nameError", "Display name can't be empty.");
             return new RedirectView("/users/profile");
         }
 
         // reject if name is too long
-        if (trimmedName.length() > 50){
+        if (trimmedName.length() > 50) {
             redirectAttributes.addFlashAttribute("nameError", "Display name can't be longer than 50 characters.");
             return new RedirectView("/users/profile");
         }
@@ -197,25 +200,40 @@ public class UsersController {
 
     @PostMapping("/users/profile/avatar")
     public RedirectView uploadAvatar(@ModelAttribute User user,
-                                     @RequestParam("avatar") MultipartFile multipartFile)
-            //user stays in user, and image saved in multipart file, similar to post photos
-        throws IOException {
+                                     @RequestParam("avatar") MultipartFile multipartFile,
+                                     RedirectAttributes redirectAttributes)
+        //user stays in user, and image saved in multipart file, similar to post photos
+            throws IOException {
 
         User currentUser = currentUserService.getOrCreateCurrentUser();
-        // only upload a profile picture if present
+//            // only upload a profile picture if present
+//            if (!multipartFile.isEmpty()) {
+//                String fileName = StringUtils.cleanPath(multipartFile.getOriginalFilename());
+//                String uploadDir = "src/main/resources/static/profile-photos/" + currentUser.getId();
+//                FileUploadUtil.saveFile(uploadDir, fileName, multipartFile);
+//                currentUser.setImage(fileName);
+//            }
+        // Only upload a photo if the user added one.
         if (!multipartFile.isEmpty()) {
-            String fileName = StringUtils.cleanPath(multipartFile.getOriginalFilename());
-            String uploadDir = "src/main/resources/static/profile-photos/" + currentUser.getId();
-            FileUploadUtil.saveFile(uploadDir, fileName, multipartFile);
-            currentUser.setImage(fileName);
+            try {
+                Map result = cloudinary.uploader().upload(
+                        multipartFile.getBytes(),
+                        ObjectUtils.asMap(
+                                "folder", "profile-photos/" + currentUser.getId(),
+                                "resource_type", "image",
+                                "allowed_formats", "jpg,png,webp"));
+
+                // Store the full Cloudinary URL instead of a filename.
+                currentUser.setImage((String) result.get("secure_url"));
+            } catch (RuntimeException e) {
+                redirectAttributes.addFlashAttribute("avatarError", "Photo upload failed. Check the file type and try again.");
+                return new RedirectView("/users/profile/avatar");
+            }
         }
 
         userRepository.save(currentUser);
         return new RedirectView("/users/profile");
     }
-
-
-
 
 
     @GetMapping("/users/update-profile")

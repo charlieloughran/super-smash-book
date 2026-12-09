@@ -103,7 +103,10 @@
                             Delete Post
                         </button>
                     </form>
-
+<!--                    Comments toggle-->
+                    <details class = "comments-toggle" th:open = "${openPostId == post.id}">
+                        <summary th:id = "'comments-toggle-' + ${post.id}"
+                                 th:text = "'Comments (' + ${post.commentCount} + ')'">Comments (0)</summary>
                 <form  class="new-comment" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
                     <textarea type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required></textarea>
                     <button type="submit" value="Submit" th:id="'submit-comment-' + ${post.id}" class="btn btn-primary">Submit</button>
@@ -148,6 +151,7 @@
                         </li>
                     </ul>
                 </div>
+                    </details>
 
 
                 </div>

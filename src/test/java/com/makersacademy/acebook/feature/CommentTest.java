@@ -65,6 +65,7 @@ public class CommentTest {
     public void testUserCanCommentOnPost(){
         String commentContent = faker.lorem().sentence();
         browserHelper.visit("/posts");
+        openComments();
         page.locator("#comment-content-" + testPost.getId()).fill(commentContent);
         page.locator("#submit-comment-" + testPost.getId()).click();
         Locator comments = page.locator("#comments-" + testPost.getId());
@@ -75,6 +76,7 @@ public class CommentTest {
     @Test
     public void testBlankCommentIsRejected(){
         browserHelper.visit("/posts");
+        openComments();
         page.locator("#comment-content-" + testPost.getId()).fill(" ");
         page.locator("#submit-comment-" + testPost.getId()).click();
         assertThat(page.locator("#comment-error")).hasText("Comment can't be empty.");
@@ -95,15 +97,20 @@ public class CommentTest {
     public void userCanEditTheirComment(){
         Comment comment = createComment(testUser, "Here is my comment");
         browserHelper.visit("/posts");
+        openComments();
         page.locator("#edit-comment-toggle-" + comment.getId()).click();
         page.locator("#edit-comment-content-" + comment.getId()).fill("I've edited this comment");
         page.locator("#save-comment-" + comment.getId()).click();
+        Locator editedComment = page.locator("#comment-" + comment.getId());
+        assertThat(editedComment).containsText("I've edited this comment");
+        assertThat(editedComment).containsText("(edited)");
     }
 
     @Test
     public void userCanDeleteTheirComment(){
         Comment comment = createComment(testUser, "Delete me");
         browserHelper.visit("/posts");
+        openComments();
         page.locator("#delete-comment-" + comment.getId()).click();
         assertThat(page.locator("#comment-" + comment.getId())).hasCount(0);
     }
@@ -117,5 +124,39 @@ public class CommentTest {
         assertThat(page.locator("#comment-" + comment.getId())).containsText("Not yours");
         assertThat(page.locator("#edit-comment-toggle-" + comment.getId())).hasCount(0);
         assertThat(page.locator("#delete-comment-" + comment.getId())).hasCount(0);
+    }
+    private void openComments(){
+        page.locator("#comments-toggle-" + testPost.getId()).click();
+    }
+
+    //comments hidden until open
+    @Test
+    public void commentsAreCollapsedByDefault(){
+        Comment comment = createComment(testUser, "Hidden at first");
+        browserHelper.visit("/posts");
+        assertThat(page.locator("#comments-toggle-" + testPost.getId())).hasText("Comments (1)");
+        assertThat(page.locator("#comment-" + comment.getId())).isHidden();
+    }
+
+    //clicking toggle open comments, click again to close
+    @Test
+    public void toggleOpensAndClosesComments(){
+        Comment comment = createComment(testUser, "Now you can see my comment");
+        browserHelper.visit("/posts");
+        openComments();
+        assertThat(page.locator("#comment-" + comment.getId())).isVisible();
+        openComments();
+        assertThat(page.locator("#comment-" + comment.getId())).isHidden();
+    }
+
+    //after posting, comments still visible so you can see yours
+    @Test
+    public void commentsStayOpenAfterPosting(){
+        browserHelper.visit("/posts");
+        openComments();
+        page.locator("#comment-content-" + testPost.getId()).fill("Eyooo");
+        page.locator("#submit-comment-" + testPost.getId()).click();
+        assertThat(page.locator("#comments-" + testPost.getId())).isVisible();
+        assertThat(page.locator("#comments-" + testPost.getId())).containsText("Eyooo");
     }
 }

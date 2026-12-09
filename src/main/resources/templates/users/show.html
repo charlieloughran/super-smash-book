@@ -63,6 +63,9 @@
                         Delete
                     </button>
                 </form>
+                <details class = "comments-toggle">
+                    <summary th:id = "'comments-toggle-' + ${post.id}"
+                             th:text = "'Comments (' + ${post.commentCount} + ')'">Comments (0)</summary>
 
                 <!--                This post's comments, newest first -->
                 <ul th:id="'comments-' + ${post.id}">
@@ -74,6 +77,7 @@
                         <p th:text="${comment.content}"></p>
                     </li>
                 </ul>
+                </details>
             </li>
         </ul>
     </section>

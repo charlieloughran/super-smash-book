@@ -36,7 +36,7 @@ public class PostsController {
 
 
     @GetMapping("/posts")
-    public String index(Model model) {
+    public String index(@RequestParam(name = "open", required = false) Long openPostId, Model model) {
         List<Post> posts = postRepository.findAllByOrderByCreatedAtDesc(); // list posts order by newest
 
         for (Post post : posts){
@@ -50,6 +50,7 @@ public class PostsController {
 //        added the logged-in users username, needed to make it clickable
         model.addAttribute("currentUsername", currentUserService.getCurrentUsername());
         model.addAttribute("currentUserId", loggedInUser.getId());
+        model.addAttribute("openPostId", openPostId);
 
         return "posts/index";
     }

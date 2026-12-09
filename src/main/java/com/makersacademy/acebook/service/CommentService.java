@@ -59,6 +59,12 @@ public class CommentService {
         Comment comment = findOwnComment(commentId);
         commentRepository.delete(comment);
     }
+// find which post a comment belongs to so controller can reopen
+    public Long findPostIdForComment(Long commentId){
+        Comment comment = commentRepository.findById(commentId)
+                .orElseThrow(() -> new IllegalStateException("Operation failed - try again later"));
+        return comment.getPost().getId();
+    }
 
     public Comment findOwnComment(Long commentId) {
         Comment comment = commentRepository.findById(commentId)

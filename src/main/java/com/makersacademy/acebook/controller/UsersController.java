@@ -206,13 +206,7 @@ public class UsersController {
             throws IOException {
 
         User currentUser = currentUserService.getOrCreateCurrentUser();
-//            // only upload a profile picture if present
-//            if (!multipartFile.isEmpty()) {
-//                String fileName = StringUtils.cleanPath(multipartFile.getOriginalFilename());
-//                String uploadDir = "src/main/resources/static/profile-photos/" + currentUser.getId();
-//                FileUploadUtil.saveFile(uploadDir, fileName, multipartFile);
-//                currentUser.setImage(fileName);
-//            }
+
         // Only upload a photo if the user added one.
         if (!multipartFile.isEmpty()) {
             try {

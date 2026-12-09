@@ -44,9 +44,19 @@
        th:if="${commentError}"
        th:text="${commentError}"></p>
 
+    <nav class="feed-filter">
+        <a th:href = "@{/posts}" id = "filter-everyone" class = "btn"
+           th:classappend="${filter == 'everyone'} ? 'btn=primary'">Everyone</a>
+        <a th:href="@{/posts(filter='friends')}" id="filter-friends" class="btn"
+           th:classappend="${filter == 'friends'} ? 'btn-primary'">Friends</a>
+    </nav>
     <section class="feed-stream">
-        <div th:if="${#lists.isEmpty(posts)}" class="retro-box empty-feed">
+        <div th:if="${#lists.isEmpty(posts) and hasFriends}" class="retro-box empty-feed">
             <p>NO POSTS TO VIEW.</p>
+        </div>
+        <div th:if="${!hasFriends}" id="no-friends-message" class="retro-box empty-feed">
+            <p>You have no friends...</p>
+            <a th:href="@{/users/search}" id="find-people-link" class="btn btn-primary">Find people</a>
         </div>
 
         <ul class="posts-list">

@@ -115,4 +115,11 @@ public class NotificationService {
         );
         notificationRepository.save(notification);
     }
+
+    @Transactional
+    public void markAllAsRead(User currentUser){
+        for (Notification notification : notificationRepository.findAllByRecipientIdAndReadFalse(currentUser.getId())){
+            notification.setRead(true);
+        }
+    }
 }

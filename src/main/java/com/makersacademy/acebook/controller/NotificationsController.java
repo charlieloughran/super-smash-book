@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
@@ -65,6 +66,12 @@ public class NotificationsController {
             return new RedirectView("/users/" + notification.getInteractor().getId());
         }
 
+        return new RedirectView("/notifications");
+    }
+
+    @PostMapping("notifications/read-all")
+    public RedirectView markAllAsRead() {
+        notificationService.markAllAsRead(currentUserService.getCurrentUser());
         return new RedirectView("/notifications");
     }
 

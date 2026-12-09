@@ -38,4 +38,6 @@ public interface NotificationRepository extends CrudRepository <Notification, Lo
     boolean existsByRecipientAndInteractorAndNotificationTypeAndReadFalse(User recipient, User interactor, String notificationType);
 
     Iterable<Notification> findAllByRecipientIdOrderByCreatedAtDesc(Long id);
+
+    List<Notification> findAllByRecipientIdAndReadFalse(Long recipientId);
 }

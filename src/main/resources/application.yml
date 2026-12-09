@@ -13,8 +13,4 @@ spring:
               - profile
               - email
 cloudinary:
-
   url: ${CLOUDINARY_URL}
-
-
-

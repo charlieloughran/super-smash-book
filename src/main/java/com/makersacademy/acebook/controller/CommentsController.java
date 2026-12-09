@@ -24,29 +24,35 @@ public class CommentsController {
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("commentError", e.getMessage());
         }
-        return new RedirectView("/posts");
+        return backToPost(postId);
     }
 
     @PostMapping("/comments/{commentId}/edit")
     public RedirectView edit(@PathVariable Long commentId,
                              @RequestParam String content,
                              RedirectAttributes redirectAttributes) {
+        Long postId = commentService.findPostIdForComment(commentId);
         try {
+            // which post to reopen, error if doesn't exist
             commentService.updateComment(commentId, content);
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("commentError", e.getMessage());
         }
-        return new RedirectView("/posts");
+        return backToPost(postId);
     }
 
     @PostMapping("/comments/{commentId}/delete")
     public RedirectView delete(@PathVariable Long commentId,
                                RedirectAttributes redirectAttributes) {
+        Long postId = commentService.findPostIdForComment(commentId);
         try {
             commentService.deleteComment(commentId);
         } catch (IllegalStateException e) {
             redirectAttributes.addFlashAttribute("commentError", e.getMessage());
         }
-        return new RedirectView("/posts");
+        return backToPost(postId);
+    }
+    private RedirectView backToPost(Long postId){
+        return new RedirectView("/posts?open=" + postId + "#post-" + postId);
     }
 }

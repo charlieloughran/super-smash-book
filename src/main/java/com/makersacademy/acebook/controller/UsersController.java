@@ -40,7 +40,6 @@ import java.util.Map;
 
 @RestController
 public class UsersController {
-    private static final int MAX_AVATAR_DIMENSION = 512;
 
 
     @Autowired
@@ -209,20 +208,10 @@ public class UsersController {
 
         // Only upload a photo if the user added one.
         if (!multipartFile.isEmpty()) {
-            try {
-                Map result = cloudinary.uploader().upload(
-                        multipartFile.getBytes(),
-                        ObjectUtils.asMap(
-                                "folder", "profile-photos/" + currentUser.getId(),
-                                "resource_type", "image",
-                                "allowed_formats", "jpg,png,webp"));
-
-                // Store the full Cloudinary URL instead of a filename.
-                currentUser.setImage((String) result.get("secure_url"));
-            } catch (RuntimeException e) {
-                redirectAttributes.addFlashAttribute("avatarError", "Photo upload failed. Check the file type and try again.");
-                return new RedirectView("/users/profile/avatar");
-            }
+            String fileName = StringUtils.cleanPath(multipartFile.getOriginalFilename());
+            String uploadDir = "profile-photos/" + currentUser.getId();
+            FileUploadUtil.saveFile(uploadDir, fileName, multipartFile);
+            currentUser.setImage(fileName);
         }
 
         userRepository.save(currentUser);

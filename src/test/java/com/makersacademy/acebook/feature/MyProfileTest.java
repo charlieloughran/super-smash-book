@@ -96,7 +96,8 @@ public class MyProfileTest {
 //    writing a bio shows it on profile
     @Test
     public void userCanAddBio(){
-        browserHelper.visit("/users/update-profile");
+        browserHelper.visit("/users/profile");
+        page.locator("#edit-bio-btn").click();
         page.locator("#bio-input").fill("It's-ah-me ah-Mariooo");
         page.locator("#save-bio").click();
         assertThat(page.locator("#my-page-bio")).hasText("It's-ah-me ah-Mariooo");
@@ -106,7 +107,8 @@ public class MyProfileTest {
     public void userCanClearTheirBio(){
         testUser.setBio("Delete me");
         userRepository.save(testUser);
-        browserHelper.visit("/users/update-profile");
+        browserHelper.visit("/users/profile");
+        page.locator("#edit-bio-btn").click();
         page.locator("#bio-input").fill("");
         page.locator("#save-bio").click();
         assertThat(page.locator("#my-page-bio")).hasText("No bio yet.");

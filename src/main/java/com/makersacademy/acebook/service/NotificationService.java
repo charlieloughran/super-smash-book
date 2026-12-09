@@ -93,4 +93,26 @@ public class NotificationService {
         notificationRepository.save(notification);
 
     }
+    @Transactional
+    public void createChatNotification(User recipient, User sender) {
+
+        if(Objects.equals(recipient.getId(), sender.getId())){
+            return;
+        }
+        boolean exists = notificationRepository.existsByRecipientAndInteractorAndNotificationTypeAndReadFalse(recipient, sender, "message");
+        if (exists) {
+            return;
+        }
+
+        Notification notification = new Notification(
+                recipient,
+                sender,
+                "message",
+                null,
+                null,
+                null,
+                null
+        );
+        notificationRepository.save(notification);
+    }
 }

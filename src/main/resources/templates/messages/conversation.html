@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="5">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Smash Book - Messages</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="/css/notifications.css" />
+    <link rel="stylesheet" href="/css/messages.css" />
+</head>
+<body>
+<div th:insert="fragments/header :: site-header('messages')"></div>
+
+<main class="container">
+    <section class="retro-box notif-panel" aria-label="Conversation">
+        <!-- Title: who you're chatting with, falls back to username like the feed does -->
+        <div class="notif-panel-header">
+            <div class="notif-heading-group">
+                <h2 class="notif-panel-title"
+                    th:text="'CHAT WITH ' + ${!#strings.isEmpty(otherUser.name) ? otherUser.name : otherUser.username}">CHAT WITH MARIO</h2>
+            </div>
+            <a th:href="@{/users/{id}(id=${otherUser.id})}" class="btn btn-accent">VIEW PROFILE</a>
+        </div>
+
+        <!-- Error from the POST (flash attribute survives the redirect) -->
+        <p id="message-error"
+           class="flash-alert flash-error"
+           th:if="${messageError}"
+           th:text="${messageError}"></p>
+
+        <!-- Empty state -->
+        <div th:if="${#lists.isEmpty(messages)}" class="empty-feed retro-box">
+            NO MESSAGES YET. SAY HELLO!
+        </div>
+
+        <!-- The conversation, oldest at the top -->
+        <ul id="message-list" class="chat-stack" th:if="${!#lists.isEmpty(messages)}">
+            <li th:each="message : ${messages}"
+                th:id="'message-' + ${message.id}"
+                class="notif-window chat-bubble"
+                th:classappend="${message.sender.id == me.id} ? ' chat-mine' : ' chat-theirs'">
+
+                <div class="notif-window-bar"
+                     th:classappend="${message.sender.id == me.id} ? ' chat-bar--mine' : ' chat-bar--theirs'">
+                <span class="notif-window-label"
+                      th:text="${message.sender.id == me.id} ? 'YOU' : ${!#strings.isEmpty(otherUser.name) ? otherUser.name : otherUser.username}">YOU</span>
+                    <time class="notif-time"
+                          th:datetime="${message.createdAt}"
+                          th:text="${#temporals.format(message.createdAt, 'dd MMM, HH:mm')}">08 DEC, 14:55</time>
+                </div>
+                <div class="notif-window-body">
+                    <p class="notif-message chat-text" th:text="${message.content}">hello</p>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Send box: name="content" must match @RequestParam String content -->
+        <form th:action="@{/messages/{id}(id=${otherUser.id})}" method="post" class="chat-form">
+            <input type="text"
+                   id="message-content"
+                   name="content"
+                   placeholder="Type a message..."
+                   maxlength="300"
+                   required
+                   autocomplete="off" />
+            <button type="submit" id="send-message" class="btn btn-primary">SEND</button>
+        </form>
+    </section>
+    </main>
+
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.chat-stack {
+list-style: none;
+padding: 0;
+margin: 0 0 1rem;
+display: flex;
+flex-direction: column;
+gap: 0.6rem;
+}
+.chat-bubble {
+max-width: 70%;
+margin: 0;
+}
+.chat-mine {
+align-self: flex-end;
+}
+.chat-theirs {
+align-self: flex-start;
+}
+.chat-mine .notif-window-body {
+background: #dcf8c6;
+}
+.chat-text {
+margin: 0;
+overflow-wrap: anywhere;
+}
+.chat-form {
+display: flex;
+gap: 0.5rem;
+}
+.chat-form input {
+flex: 1;
+}

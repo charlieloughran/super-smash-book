@@ -13,8 +13,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
-import java.util.Iterator;
-import java.util.List;
 
 @Controller
 public class NotificationsController {
@@ -30,7 +28,7 @@ public class NotificationsController {
     CurrentUserService currentUserService;
 
 
-    @GetMapping("/notifications") // Show friends profile
+    @GetMapping("/notifications")
     public ModelAndView showNotifications() {
         ModelAndView notificationsPage = new ModelAndView("/notifications/index");
 
@@ -72,7 +70,7 @@ public class NotificationsController {
         return new RedirectView("/notifications");
     }
 
-    @PostMapping("notifications/read-all")
+    @PostMapping("/notifications/read-all")
     public RedirectView markAllAsRead() {
         notificationService.markAllAsRead(currentUserService.getCurrentUser());
         return new RedirectView("/notifications");

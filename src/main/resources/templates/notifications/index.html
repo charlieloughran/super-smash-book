@@ -94,8 +94,29 @@
                 </div>
 
 
-                <!-- 6. POST LIKED  -->
-                <div th:if="${notification.notificationType == 'like' or (notification.notificationType != 'request' and notification.notificationType != 'comment' and notification.notificationType != 'accepted')}">
+                <!-- 4. NEW MESSAGE RECIEVED  -->
+                <div th:if="${notification.notificationType == 'message'}">
+                    <div class="notif-window-bar notif-bar--chat">
+                        <div class="notif-window-title-group">
+                            <span class="notif-icon-box" aria-hidden="true">✉</span>
+                            <span class="notif-window-label">NEW MESSAGE</span>
+                        </div>
+                        <time class="notif-time"
+                              th:datetime="${notification.createdAt}"
+                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">5M AGO</time>
+                    </div>
+                    <div class="notif-window-body">
+                        <p class="notif-message">
+                            <strong th:text="${notification.interactor.username}">User</strong> sent you a message.
+                        </p>
+                        <div class="notif-actions">
+                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--reply">OPEN CHAT</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. POST LIKED  -->
+                <div th:if="${notification.notificationType == 'like'}">
                     <div class="notif-window-bar notif-bar--like">
                         <div class="notif-window-title-group">
                             <span class="notif-icon-box" aria-hidden="true">♥</span>

@@ -50,7 +50,7 @@ public class FriendshipService {
         friendship.setAccepted(false);
         // save the friendship into the database
         friendshipRepository.save(friendship);
-        notificationService.createRequestNotification(requester,addressee,friendship);
+        notificationService.createRequestNotification(addressee,requester,friendship);
 
     }
 

@@ -36,7 +36,7 @@ public class NotificationsController {
         User loggedInUser = currentUserService.getCurrentUser();
 
 
-        Iterable<Notification> notifications = notificationRepository.findAllByRecipientId(loggedInUser.getId());
+        Iterable<Notification> notifications = notificationRepository.findAllByRecipientIdOrderByCreatedAtDesc(loggedInUser.getId());
 
         notificationsPage.addObject("notifications", notifications);
 

@@ -69,31 +69,37 @@ INSERT INTO users (username, enabled, name, bio, image) VALUES
 -- created_at is spread over the last few days so the feed has a sensible order
 -- (newest first). Users are matched by username, so ids never need hardcoding.
 
-INSERT INTO posts (content, user_id, created_at)
-SELECT p.content, u.id, now() - p.age
+INSERT INTO posts (content, user_id, created_at, image)
+SELECT p.content, u.id, now() - p.age, p.image
 FROM (VALUES
-  ('mario@smashbook.test',         'Just saved the princess again. Third time this week. Anyone know a good locksmith for castles?', interval '3 days 4 hours'),
-  ('bowser@smashbook.test',        'For the record, I was just inviting Peach round for dinner. The cage was decorative.',          interval '3 days 2 hours'),
-  ('peach@smashbook.test',         'Baked a cake for everyone at the castle. Mario, it''s for EVERYONE.',                           interval '3 days'),
-  ('luigi@smashbook.test',         'Does anyone else feel like they''re always in someone''s shadow? Asking for a friend. The friend is me.', interval '2 days 20 hours'),
-  ('link@smashbook.test',          'Hyah!',                                                                                          interval '2 days 18 hours'),
-  ('zelda@smashbook.test',         'Reminder: I am Zelda. He is Link. Please stop tagging him in my photos.',                        interval '2 days 15 hours'),
-  ('ganondorf@smashbook.test',     'Looking to connect with like-minded people interested in power, wisdom and courage. Mostly power.', interval '2 days 12 hours'),
-  ('kirby@smashbook.test',         'Poyo! Ate a whole buffet. Now I can breathe fire.',                                              interval '2 days 9 hours'),
-  ('dedede@smashbook.test',        'Whoever ate all the food in my castle: I KNOW IT WAS YOU, KIRBY.',                               interval '2 days 8 hours'),
-  ('pikachu@smashbook.test',       'Pika pika pi! Pikachu!',                                                                         interval '2 days 2 hours'),
-  ('jigglypuff@smashbook.test',    'New single drops tonight. Lullaby vibes. Please stay awake for the whole thing this time.',     interval '1 day 22 hours'),
-  ('samus@smashbook.test',         'Another planet, another Metroid. Taking contracts for next month.',                              interval '1 day 18 hours'),
-  ('dk@smashbook.test',            'Someone has stolen my banana hoard. Again. Diddy and I are on the case.',                       interval '1 day 14 hours'),
-  ('fox@smashbook.test',           'Barrel roll training this afternoon for the whole team. Slippy, that means you too.',            interval '1 day 10 hours'),
-  ('falco@smashbook.test',         'Personally I don''t need barrel roll training.',                                                 interval '1 day 9 hours'),
-  ('captainfalcon@smashbook.test', 'FALCON PUNCH! Just set a new lap record at Mute City. Show me your moves!',                       interval '1 day 2 hours'),
-  ('ness@smashbook.test',          'Mum made steak. Best day ever. PK Fire is also going well.',                                     interval '20 hours'),
-  ('yoshi@smashbook.test',         'Yoshi! Ate 47 apples today. Feeling egg-cellent.',                                               interval '16 hours'),
-  ('mario@smashbook.test',         'Smash Bros tournament at the castle this Friday. Bring your own controller. No items, Fox only, Final Destination.', interval '6 hours'),
-  ('bowser@smashbook.test',        'I would like to formally enter the tournament. I will not be kidnapping anyone during it.',     interval '3 hours'),
-  ('kirby@smashbook.test',         'Poyo poyo! Who brought snacks for Friday?',                                                      interval '1 hour')
-) AS p(username, content, age)
+    ('mario@smashbook.test', 'Just saved the princess again. Third time this week. Anyone know a good locksmith for castles?', interval '3 days 4 hours', NULL),
+    ('bowser@smashbook.test', 'For the record, I was just inviting Peach round for dinner. The cage was decorative.', interval '3 days 2 hours',
+    'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796826179/Lakeshore_Subspace_Emissary.png'),
+    ('peach@smashbook.test', 'Baked a cake for everyone at the castle. Mario, it''s for EVERYONE.', interval '3 days', NULL),
+    ('luigi@smashbook.test', 'Does anyone else feel like they''re always in someone''s shadow? Asking for a friend. The friend is me.', interval '2 days 20 hours', NULL),
+    ('link@smashbook.test', 'Hyah!', interval '2 days 18 hours', NULL),
+    ('zelda@smashbook.test', 'Reminder: I am Zelda. He is Link. Please stop tagging him in my photos.', interval '2 days 15 hours', NULL),
+    ('ganondorf@smashbook.test', 'Looking to connect with like-minded people interested in power, wisdom and courage. Mostly power.', interval '2 days 12 hours', NULL),
+    ('kirby@smashbook.test', 'Poyo! Ate a whole buffet. Now I can breathe fire.', interval '2 days 9 hours', NULL),
+    ('dedede@smashbook.test', 'Whoever ate all the food in my castle: I KNOW IT WAS YOU, KIRBY.', interval '2 days 8 hours',
+    'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796825943/Cook_Kirby.jpg'),
+    ('pikachu@smashbook.test', 'Pika pika pi! Pikachu!', interval '2 days 2 hours',
+    'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796827017/twis2-dj-pikachu-episode-08-wwe-2k25_feature.jpg'),
+    ('jigglypuff@smashbook.test', 'New single drops tonight. Lullaby vibes. Please stay awake for the whole thing this time.', interval '1 day 22 hours', NULL),
+    ('samus@smashbook.test', 'Another planet, another Metroid. Taking contracts for next month.', interval '1 day 18 hours', NULL),
+    ('dk@smashbook.test', 'Someone has stolen my banana hoard. Again. Diddy and I are on the case.', interval '1 day 14 hours',
+    'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796825988/SSBU_Diddy_Kong_Banana_Peel.png'),
+    ('fox@smashbook.test', 'Barrel roll training this afternoon for the whole team. Slippy, that means you too.', interval '1 day 10 hours', NULL),
+    ('falco@smashbook.test', 'Personally I don''t need barrel roll training.', interval '1 day 9 hours', NULL),
+    ('captainfalcon@smashbook.test', 'FALCON PUNCH! Just set a new lap record at Mute City. Show me your moves!', interval '1 day 2 hours',
+    'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796826282/Falcon_Punch_SSB4.jpg'),
+    ('ness@smashbook.test', 'Mum made steak. Best day ever. PK Fire is also going well.', interval '20 hours', NULL),
+    ('yoshi@smashbook.test', 'Yoshi! Ate 47 apples today. Feeling egg-cellent.', interval '16 hours', NULL),
+    ('mario@smashbook.test', 'Smash Bros tournament at the castle this Friday. Bring your own controller. No items, Fox only, Final Destination.', interval '6 hours', NULL),
+    ('bowser@smashbook.test', 'I would like to formally enter the tournament. I will not be kidnapping anyone during it.', interval '3 hours',
+    'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796827172/f64ece626183b19fb742c01238e8748d.jpg'),
+    ('kirby@smashbook.test', 'Poyo poyo! Who brought snacks for Friday?', interval '1 hour', NULL)
+) AS p(username, content, age, image)
 JOIN users u ON u.username = p.username;
 
 -- 4. Comments ---------------------------------------------------------------

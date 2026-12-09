@@ -8,6 +8,7 @@ import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.LikeRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
+import com.makersacademy.acebook.service.FriendshipService;
 import com.makersacademy.acebook.util.FileUploadUtil;
 import net.minidev.json.JSONUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,7 @@ import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -38,24 +40,44 @@ public class PostsController {
     LikeRepository likeRepository;
 
     @Autowired
+    FriendshipService friendshipService;
+
+    @Autowired
     Cloudinary cloudinary;
 
     @GetMapping("/posts")
-    public String index(@RequestParam(name = "open", required = false) Long openPostId, Model model) {
-        List<Post> posts = postRepository.findAllByOrderByCreatedAtDesc(); // list posts order by newest
+    public String index(@RequestParam(name = "open", required = false) Long openPostId,
+                        @RequestParam(name = "filter", defaultValue = "everyone") String filter,
+                        Model model) {
+        User loggedInUser = currentUserService.getCurrentUser();
+        boolean friendsOnly = filter.equals("friends");
+        boolean hasFriends = true;
+        List<Post> posts;
 
+        if (friendsOnly) {
+            //posts by friends view
+            List<User> friends = friendshipService.getFriends(loggedInUser.getId());
+            hasFriends = !friends.isEmpty();
+            List<User> authors = new ArrayList<>(friends);
+            authors.add(loggedInUser);
+            posts = postRepository.findByUserInOrderByCreatedAtDesc(authors);
+        } else {
+            //posts by everyone
+            posts = postRepository.findAllByOrderByCreatedAtDesc();
+        }
         for (Post post : posts){
             List<Like> likesPerPost = likeRepository.findAllByPostId(post.getId());
             post.setLikes(likesPerPost);
 
         }
-        User loggedInUser = currentUserService.getCurrentUser();
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
 //        added the logged-in users username, needed to make it clickable
         model.addAttribute("currentUsername", currentUserService.getCurrentUsername());
         model.addAttribute("currentUserId", loggedInUser.getId());
         model.addAttribute("openPostId", openPostId);
+        model.addAttribute("filter", friendsOnly ? "friends" : "everyone");
+        model.addAttribute("hasFriends", hasFriends);
 
         return "posts/index";
     }

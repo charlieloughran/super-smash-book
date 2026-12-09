@@ -56,7 +56,7 @@ public class NavigationBarTest {
     @Test
     public void clickingFriendsGoesToFriends() {
         browserHelper.visit("/posts");
-        page.getByText("Friends").click();
+        page.locator("header").getByText("Friends").click();
         assertThat(page).hasURL(browserHelper.url("/friends"));
     }
 

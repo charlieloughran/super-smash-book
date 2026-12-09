@@ -135,19 +135,15 @@
                                 </ul>
                             </div>
                         </details>
-                        <span class="counter" th:text="'Comments ' + ${post.commentCount}"><strong>Comments  </strong>0</span>
                     </div>
                 </div>
-<!--                    Comments toggle-->
-                    <details class = "comments-toggle" th:open = "${openPostId == post.id}">
-                        <summary th:id = "'comments-toggle-' + ${post.id}"
-                                 th:text = "'Comments (' + ${post.commentCount} + ')'">Comments (0)</summary>
-                <form  class="new-comment" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
-                    <textarea type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required></textarea>
-                    <button type="submit" value="Submit" th:id="'submit-comment-' + ${post.id}" class="btn btn-primary">Submit</button>
-                </form>
+
 
                 <div class="comments-section">
+
+                <details class = "comments-toggle" th:open = "${openPostId == post.id}">
+                        <summary class="counter comments-toggle" th:id = "'comments-toggle-' + ${post.id}"
+                                 th:text = "'Comments (' + ${post.commentCount} + ')'">Comments (0)</summary>
                     <ul th:id="'comments-' + ${post.id}" class="comments-list">
                         <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
                             <div class="comment-header">
@@ -205,15 +201,14 @@
                             </details>
                         </li>
                     </ul>
+                </details>
                 </div>
-                    </details>
 
 
-                    <form class="new-comment" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
+                    <form  class="new-comment" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
                         <textarea type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required></textarea>
                         <button type="submit" value="Submit" th:id="'submit-comment-' + ${post.id}" class="btn btn-primary">Submit</button>
                     </form>
-                </div>
             </li>
         </ul>
     </section>

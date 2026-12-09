@@ -104,82 +104,95 @@
                 <div class="post-details">
                     <p class="post-content" th:text="${post.content}"></p>
 
+
                     <div class="post-counters">
-                        <span class="counter"
-                              th:id="'like-count-' + ${post.id}"
-                              th:text="${post.likeCount} + ' likes'">0 Likes</span>
-                        <span class="counter"
-                              th:text="${post.commentCount} + ' comments'">0 Comments</span>
-                    </div>
-                </div>
-              
-                <details class = "comments-toggle">
-                    <summary th:id = "'comments-toggle-' + ${post.id}"
-                             th:text = "'Comments (' + ${post.commentCount} + ')'">Comments (0)</summary>
-
-                            <div class="comments-section" th:if="${!#lists.isEmpty(post.comments)}">
-                                <ul th:id="'comments-' + ${post.id}" class="comments-list">
-                                    <li th:each="comment : ${post.comments}"
-                                        th:id="'comment-' + ${comment.id}"
-                                        class="comment-item">
-                                        <div class="comment-header">
-                                            <div class="comment-header-main">
-                                                <a th:if="${comment.user != null}"
-                                                   th:href="@{/users/{id}(id=${comment.user.id})}"
-                                                   th:class="author">
-                                                    <strong th:text="${!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username}"></strong>
-                                                </a>
-                                                <strong th:if="${comment.user == null}">Deleted user</strong>
-                                                <span class="comment-timestamp"
-                                                      th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
-                                                <span th:if="${comment.edited}" class="comment-edited">(edited)</span>
-                                            </div>
-
-                                            <!-- Top-right delete menu for comment owner -->
-                                            <div th:if="${comment.user != null and comment.user.username == currentUsername}"
-                                                 class="comment-header-actions">
-                                                <details class="menu-dropdown comment-menu">
-                                                    <summary class="dots-trigger dots-trigger--sm"
-                                                             th:id="'profile-comment-menu-toggle-' + ${comment.id}"
-                                                             aria-label="Comment options">⋮</summary>
-                                                    <div class="menu-popover comment-menu-popover">
-                                                        <form th:action="@{/comments/{id}/delete(id=${comment.id})}" method="post">
-                                                            <input type="hidden" name="redirectTo" value="/users/me" />
-                                                            <button type="submit"
-                                                                    th:id="'profile-delete-comment-' + ${comment.id}"
-                                                                    class="menu-action menu-action--danger">
-                                                                Delete
-                                                            </button>
-                                                        </form>
-                                                    </div>
-                                                </details>
-                                            </div>
-                                        </div>
-
-                                        <p class="comment-content" th:text="${comment.content}"></p>
-
-                                        <!-- Edit form panel underneath the comment -->
-                                        <details th:if="${comment.user != null and comment.user.username == currentUsername}"
-                                                 class="comment-edit-panel">
-                                            <summary th:id="'profile-edit-comment-toggle-' + ${comment.id}"
-                                                     class="comment-edit-summary">Edit comment</summary>
-                                            <form th:action="@{/comments/{id}/edit(id=${comment.id})}"
-                                                  method="post"
-                                                  class="comment-edit-form">
-                                                <input type="hidden" name="redirectTo" value="/users/me" />
-                                                <textarea name="content"
-                                                          th:id="'profile-edit-comment-content-' + ${comment.id}"
-                                                          th:text="${comment.content}"
-                                                          required></textarea>
-                                                <button type="submit"
-                                                        th:id="'profile-save-comment-' + ${comment.id}"
-                                                        class="btn btn-primary">Save</button>
-                                            </form>
-                                        </details>
+                        <details class="likes-dropdown" th:id="'likes-dropdown-' + ${post.id}">
+                            <summary class="counter likes-toggle"
+                                     th:id="'likes-toggle-' + ${post.id}"
+                                     th:text="'Likes ' + ${post.likeCount}">
+                                Likes 0
+                            </summary>
+                            <div class="likes-list"
+                                 th:id="'likes-list-' + ${post.id}"
+                                 th:with="usersWholiked=${post.likedByUsers()}">
+                                <p class="no-likes" th:if="${usersWholiked == null or #lists.isEmpty(usersWholiked)}">No likes yet.</p>
+                                <ul th:unless="${usersWholiked == null or #lists.isEmpty(usersWholiked)}">
+                                    <li th:each="liker : ${usersWholiked}">
+                                        <a th:href="@{/users/{id}(id=${liker.id})}"
+                                           th:id="'liker-' + ${post.id} + '-' + ${liker.id}"
+                                           th:text="${!#strings.isEmpty(liker.name) ? liker.name : liker.username}"></a>
                                     </li>
                                 </ul>
                             </div>
-          </details>
+                        </details>
+                    </div>
+                </div>
+
+
+                <div class="comments-section">
+
+                    <details class = "comments-toggle" th:open = "${openPostId == post.id}">
+                        <summary class="counter comments-toggle" th:id = "'comments-toggle-' + ${post.id}"
+                                 th:text = "'Comments (' + ${post.commentCount} + ')'">Comments (0)</summary>
+                        <ul th:id="'comments-' + ${post.id}" class="comments-list">
+                            <li th:each="comment : ${post.comments}" th:id="'comment-' + ${comment.id}" class="comment-item">
+                                <div class="comment-header">
+                                    <div class="comment-header-main">
+                                        <a th:if="${comment.user != null}"
+                                           th:href="@{/users/{id}(id=${comment.user.id})}"
+                                           th:class="author">
+                                            <strong th:text="${!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username}"></strong>
+                                        </a>
+                                        <strong th:if="${comment.user == null}">Deleted user</strong>
+                                        <span class="comment-timestamp"
+                                              th:text="${#temporals.format(comment.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+                                        <span th:if="${comment.edited}" class="comment-edited">(edited)</span>
+                                    </div>
+
+                                    <!-- Top-right controls for comment owner -->
+                                    <div th:if="${comment.user != null and comment.user.username == currentUsername}"
+                                         class="comment-header-actions">
+
+                                        <details class="menu-dropdown comment-menu">
+                                            <summary class="dots-trigger dots-trigger--sm"
+                                                     th:id="'comment-menu-toggle-' + ${comment.id}"
+                                                     aria-label="Comment options">⋮</summary>
+                                            <div class="menu-popover comment-menu-popover">
+                                                <form th:action="@{/comments/{id}/delete(id=${comment.id})}" method="post">
+                                                    <button type="submit"
+                                                            th:id="'delete-comment-' + ${comment.id}"
+                                                            class="menu-action menu-action--danger">
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </details>
+                                    </div>
+                                </div>
+
+                                <p class="comment-content" th:text="${comment.content}"></p>
+
+                                <!-- Edit form panel underneath the comment -->
+                                <details th:if="${comment.user != null and comment.user.username == currentUsername}"
+                                         class="comment-edit-panel">
+                                    <summary th:id="'edit-comment-toggle-' + ${comment.id}"
+                                             class="comment-edit-summary">Edit comment</summary>
+                                    <form th:action="@{/comments/{id}/edit(id=${comment.id})}"
+                                          method="post"
+                                          class="comment-edit-form">
+                                    <textarea name="content"
+                                              th:id="'edit-comment-content-' + ${comment.id}"
+                                              th:text="${comment.content}"
+                                              required></textarea>
+                                        <button type="submit"
+                                                th:id="'save-comment-' + ${comment.id}"
+                                                class="btn btn-primary">Save</button>
+                                    </form>
+                                </details>
+                            </li>
+                        </ul>
+                    </details>
+                </div>
           </li>
         </ul>
     </section>

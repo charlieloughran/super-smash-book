@@ -142,6 +142,15 @@
     font-family: 'Courier New';
     font-weight: 500;
 
+ }
+
+ .comments-toggle {
+     cursor: pointer;
+     list-style: none;
+     text-decoration: underline;
+     font-weight: 700;
+     }
+
     .likes-dropdown {
         display: inline-block;
         position: relative;

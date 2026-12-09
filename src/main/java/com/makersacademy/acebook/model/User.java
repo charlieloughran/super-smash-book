@@ -56,9 +56,7 @@ public class User {
     // saves the path to an object in memory but doesnt stroe it in the database
     @Transient
     public String getImagePath() {
-        if (image == null ) return null;
-
-        return "/profile-photos/" + id + "/" + image;
+        return image;
     }
 
 

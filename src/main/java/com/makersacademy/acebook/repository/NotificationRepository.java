@@ -40,4 +40,6 @@ public interface NotificationRepository extends CrudRepository <Notification, Lo
     Iterable<Notification> findAllByRecipientIdOrderByCreatedAtDesc(Long id);
 
     List<Notification> findAllByRecipientIdAndReadFalse(Long recipientId);
+
+    Notification findByIdAndRecipientId(Long notificationId, Long id);
 }

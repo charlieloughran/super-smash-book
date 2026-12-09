@@ -46,10 +46,10 @@ public class NotificationsController {
 
     @GetMapping("/notifications/{id}/go")
     public RedirectView openNotification(@PathVariable Long id) {
-        Notification notification = notificationRepository.findById(id)
-                .orElseThrow(() -> new IllegalStateException("Notification not found"));
-        notification.setRead(true);
-        notificationRepository.save(notification);
+        Notification notification = notificationService.markAsRead(id,currentUserService.getCurrentUser());
+        if (notification == null){
+            return new RedirectView("/notifications");
+        }
 
         if ("like".equals(notification.getNotificationType()) && notification.getPost() != null) {
             return new RedirectView("/posts#post-" + notification.getPost().getId());

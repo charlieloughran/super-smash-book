@@ -47,7 +47,7 @@
                             <strong th:text="${notification.interactor.username}">User</strong> wants to connect.
                         </p>
                         <div class="notif-actions" th:if="${notification.interactor != null}">
-                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW PROFILE</a>
+                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW REQUEST</a>
                         </div>
                     </div>
                 </div>

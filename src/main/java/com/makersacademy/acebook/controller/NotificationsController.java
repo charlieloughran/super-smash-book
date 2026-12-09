@@ -61,8 +61,11 @@ public class NotificationsController {
         if ("message".equals(notification.getNotificationType())) {
             return new RedirectView("/messages/" + notification.getInteractor().getId());
         }
+        if ("request".equals(notification.getNotificationType())){
+            return new RedirectView("/friends/requests");
+        }
 
-        if ("request".equals(notification.getNotificationType()) || "accept".equals(notification.getNotificationType())) {
+        if ("accept".equals(notification.getNotificationType())) {
             return new RedirectView("/users/" + notification.getInteractor().getId());
         }
 

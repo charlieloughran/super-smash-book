@@ -1,6 +1,8 @@
 package com.makersacademy.acebook.feature;
 
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.Uploader;
 import com.makersacademy.acebook.config.TestSecurityConfiguration;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
@@ -15,10 +17,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.nio.file.Path;
+import java.util.Map;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.Mockito.when;
 
 // RANDOM_PORT starts the app on a free port for these tests, so you don't need to run it yourself
 @ActiveProfiles("test")
@@ -32,6 +39,13 @@ public class ImageTest {
 
     @Autowired
     public PostRepository postRepository;
+
+    @MockitoBean
+    Cloudinary cloudinary;
+
+    @MockitoBean
+    Uploader uploader;
+
 
     BrowserHelper browserHelper;
     Page page;
@@ -71,7 +85,12 @@ public class ImageTest {
     }
 
     @Test
-    public void testUserCanCreateNewPostWithImage() {
+    public void testUserCanCreateNewPostWithImage() throws Exception {
+        String fakeUrl = "https://res.cloudinary.com/demo/image/upload/test-photo.jpg";
+        when(cloudinary.uploader()).thenReturn(uploader);
+        when(uploader.upload(any(byte[].class), anyMap()))
+                .thenReturn(Map.of("secure_url", fakeUrl));
+
         String newPostContent = faker.lorem().sentence();
         browserHelper.visit("/posts/upload");
 
@@ -81,7 +100,7 @@ public class ImageTest {
         page.locator("#submit-new-post").click();
 
         assertThat(page.locator(".posts-list")).containsText(newPostContent);
-        assertThat(page.locator(".posts-list img[src$='/test-photo.jpeg']")).isVisible();
+        assertThat(page.locator(".posts-list img.post-image")).hasAttribute("src", fakeUrl);
     }
 
     @Test

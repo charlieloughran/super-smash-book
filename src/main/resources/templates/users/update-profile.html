@@ -4,43 +4,67 @@
       lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Profile </title>
-    <link rel="stylesheet" href="/main.css" />
-    <link rel="stylesheet" href="/css/friends.css" />
+    <title>Super Smash Book - Edit Profile</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/friends.css}" />
+    <link rel="stylesheet" th:href="@{/css/profile.css}" />
+    <link rel="stylesheet" th:href="@{/css/users.css}" />
 </head>
 <body>
-<div th:insert="~{fragments/header :: site-header('')}"></div>
+<div th:insert="~{fragments/header :: site-header('profile')}"></div>
+
 <main class="container">
-    <section id="upload-new-profile" class="composer-card retro-box">
-        <p id="avatar-error" th:if="${param.avatarError}" role="alert">Choose a supported PNG, JPEG, or GIF image.</p>
-        <p th:if="${param.avatarUpdated}">Your profile photo has been updated.</p>
+
+    <section class="banner">
+        <h1>Edit Profile</h1>
+        <a th:href="@{/users/profile}" class="btn btn-action">Back to Profile</a>
+    </section>
+
+    <section id="upload-new-profile" class="composer-card">
+        <p id="avatar-error" class="flash-alert flash-error" th:if="${param.avatarError}" role="alert">
+            Choose a supported PNG, JPEG, or GIF image.
+        </p>
+        <p class="flash-alert" th:if="${param.avatarUpdated}">
+            Your profile photo has been updated.
+        </p>
 
         <form th:action="@{/users/profile/avatar}" method="post" enctype="multipart/form-data">
-            <label class="half-size-title" for="avatar">Profile photo</label>
-            <p>Large photos are automatically resized to fit within 512 × 512 pixels.</p>
-            <input type="file" id="avatar" name="avatar" class="friends-banner-btn" accept="image/png,image/jpeg,image/gif" />
-            <button id="upload-avatar" type="submit" class="friends-banner-btn" >Upload photo</button>
+            <h2><label for="avatar">Profile Photo</label></h2>
+            <p class="profile-username">Large photos are automatically resized to fit within 512 × 512 pixels.</p>
+            <input type="file" id="avatar" name="avatar" class="btn btn-action" accept="image/png,image/jpeg,image/gif" />
+            <button id="upload-avatar" type="submit" class="btn btn-primary">Upload Photo</button>
         </form>
     </section>
-    <section id="change-name" class="composer-card retro-box">
-    <!--        Name change form-->
-    <form th:action = "@{/users/profile/name}" method = "post">
-        <input type = "text" name = "name" id = "name-input" maxlength = "50" required
-               placeholder = "Your display name"
-               th:value = "${user != null ? user.name : ''}" />
-        <input type = "submit" value = "Save name" id = "save-name" class = "friends-banner-btn" />
-    </form>
-    <section id="change-bio" class="composer-card retro-box">
-    <!-- Form to write or change your bio -->
-    <form th:action="@{/users/profile/bio}" method="post">
-        <p class="half-size-title">EDIT BIO</p>
-        <textarea name="bio" id="bio-input" rows="3" maxlength="300"
-                  placeholder="Write something about yourself..."
-                  th:text="${user != null ? user.bio : ''}"></textarea>
-        <input type="submit" value="Save bio" id="save-bio" class="friends-banner-btn" />
-    </form>
+
+    <section id="change-name" class="composer-card">
+        <form th:action="@{/users/profile/name}" method="post">
+            <h2><label for="name-input">Display Name</label></h2>
+            <input type="text"
+                   name="name"
+                   id="name-input"
+                   maxlength="50"
+                   required
+                   placeholder="Your display name"
+                   th:value="${user != null ? user.name : ''}" />
+            <input type="submit" value="Save Name" id="save-name" class="btn btn-primary" />
+        </form>
     </section>
+
+    <section id="change-bio" class="composer-card">
+        <form th:action="@{/users/profile/bio}" method="post">
+            <h2 class="half-size-title"><label for="bio-input">Edit Bio</label></h2>
+            <textarea name="bio"
+                      id="bio-input"
+                      rows="3"
+                      maxlength="300"
+                      placeholder="Write something about yourself..."
+                      th:text="${user != null ? user.bio : ''}"></textarea>
+            <input type="submit" value="Save Bio" id="save-bio" class="btn btn-primary" />
+        </form>
+    </section>
+
 </main>
+
 <div th:insert="fragments/footer :: footer"></div>
 </body>
 </html>

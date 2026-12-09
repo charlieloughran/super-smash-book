@@ -28,7 +28,7 @@ public class Post {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "image", nullable = true)
+    @Column(name = "image", nullable = true, length = 500)
     private String image;
 
     @Column(name = "edited", nullable = false)
@@ -58,9 +58,7 @@ public class Post {
     // Returns null if either is missing. @Transient keeps the URL out of the database.
     @Transient
     public String getImagePath() {
-        if (image == null || user == null) return null;
-
-        return "/user-photos/" + user.getId() + "/" + image;
+        return image;
     }
 
     // One post to many comments, mapped to post
@@ -96,5 +94,16 @@ public class Post {
         return comments != null ? comments.size() : 0;
     }
 
-
+    public List<User> likedByUsers() {
+        List<User> usersWhoLiked = new ArrayList<>();
+        if (likes == null) {
+            return usersWhoLiked;
+        }
+        for (Like like : likes) {
+            if (like != null && like.getUser() != null) {
+                usersWhoLiked.add(like.getUser());
+            }
+        }
+        return usersWhoLiked;
+    }
 }

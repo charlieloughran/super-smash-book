@@ -51,3 +51,35 @@
     text-transform: uppercase;
     color: var(--color-text-main);
 }
+
+.search-empty-message {
+    font-weight: 600;
+    color: var(--color-text-main);
+}
+
+.search-results-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+}
+
+.search-result-item.retro-box {
+    margin-bottom: 0;
+    padding: var(--pad-md) var(--pad-lg);
+}
+
+.search-result-link {
+    display: block;
+    color: var(--color-text-main);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.search-result-link:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

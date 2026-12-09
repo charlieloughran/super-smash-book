@@ -68,6 +68,7 @@ public class DeletePostTest {
         browserHelper.visit("/posts");
         assertThat(page.locator("body")).containsText("Post to delete");
         page.onceDialog(Dialog::accept);
+        page.locator("#post-menu-toggle-" + ownPost.getId()).click();
         page.locator("#delete-post-" + ownPost.getId()).click();
         assertThat(page.locator("body")).not().containsText("Post to delete");
     }

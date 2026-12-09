@@ -35,4 +35,5 @@ public interface NotificationRepository extends CrudRepository <Notification, Lo
 
     boolean existsByRecipientAndInteractorAndPostAndNotificationType(User recipient, User interactor, Post post, String notificationType);
 
+    boolean existsByRecipientAndInteractorAndNotificationTypeAndReadFalse(User recipient, User interactor, String notificationType);
 }

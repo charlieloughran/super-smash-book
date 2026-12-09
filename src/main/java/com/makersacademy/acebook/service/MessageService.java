@@ -19,6 +19,9 @@ public class MessageService {
     @Autowired
     MessageRepository messageRepository;
 
+    @Autowired
+    NotificationService notificationService;
+
 
     @Transactional
     public Message sendMessage(Long sender_id, Long recipient_id, String content){
@@ -48,7 +51,9 @@ public class MessageService {
                 recipient,
                 trimmed
         );
-        return messageRepository.save(message);
+        Message saved = messageRepository.save(message);
+        notificationService.createChatNotification(recipient, sender);
+        return saved;
 
 
     }

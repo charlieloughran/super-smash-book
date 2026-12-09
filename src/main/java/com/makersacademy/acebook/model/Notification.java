@@ -49,7 +49,7 @@ public class Notification {
     private Friendship friendship;
 
     @Column(name = "is_read", nullable = false)
-    private boolean isRead = false;
+    private boolean read = false;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
@@ -74,7 +74,7 @@ public class Notification {
         this.comment = comment;
         this.like = like;
         this.friendship = friendship;
-        this.isRead = false;
+        this.read = false;
         this.createdAt = LocalDateTime.now();
     }
 

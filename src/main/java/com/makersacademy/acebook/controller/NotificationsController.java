@@ -47,6 +47,8 @@ public class NotificationsController {
     public RedirectView openNotification(@PathVariable Long id) {
         Notification notification = notificationRepository.findById(id)
                 .orElseThrow(() -> new IllegalStateException("Notification not found"));
+        notification.setRead(true);
+        notificationRepository.save(notification);
 
         if ("like".equals(notification.getNotificationType()) && notification.getPost() != null) {
             return new RedirectView("/posts#post-" + notification.getPost().getId());
@@ -54,6 +56,13 @@ public class NotificationsController {
 
         if ("comment".equals(notification.getNotificationType()) && notification.getPost() != null) {
             return new RedirectView("/posts#post-" + notification.getPost().getId());
+        }
+        if ("message".equals(notification.getNotificationType())) {
+            return new RedirectView("/messages/" + notification.getInteractor().getId());
+        }
+
+        if ("request".equals(notification.getNotificationType()) || "accept".equals(notification.getNotificationType())) {
+            return new RedirectView("/users/" + notification.getInteractor().getId());
         }
 
         return new RedirectView("/notifications");

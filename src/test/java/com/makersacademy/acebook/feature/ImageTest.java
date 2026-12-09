@@ -23,6 +23,7 @@ import java.nio.file.Path;
 import java.util.Map;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.Mockito.when;
@@ -70,6 +71,7 @@ public class ImageTest {
         testPost.setContent("This is a test post");
         postRepository.save(testPost);
     }
+
     //This block will run after each test
     @AfterEach
     public void tearDown() {
@@ -101,6 +103,22 @@ public class ImageTest {
 
         assertThat(page.locator(".posts-list")).containsText(newPostContent);
         assertThat(page.locator(".posts-list img.post-image")).hasAttribute("src", fakeUrl);
+    }
+
+    @Test
+    public void testUserCanUploadProfilePicture() throws Exception {
+        String fakeUrl = "https://res.cloudinary.com/demo/image/upload/avatar.jpg";
+        when(cloudinary.uploader()).thenReturn(uploader);
+        when(uploader.upload(any(byte[].class), anyMap()))
+                .thenReturn(Map.of("secure_url", fakeUrl));
+
+        browserHelper.visit("/users/update-profile");
+
+        page.locator("#avatar").setInputFiles(
+                Path.of("src/test/resources/fixtures/test-photo.jpeg"));
+        page.locator("#upload-avatar").click();
+
+        assertThat(page.locator("img.profile-avatar")).hasAttribute("src", fakeUrl);
     }
 
     @Test

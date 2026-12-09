@@ -28,27 +28,44 @@ DELETE FROM users    WHERE username LIKE '%@smashbook.test';
 
 -- 2. Users ------------------------------------------------------------------
 
-INSERT INTO users (username, enabled, name, bio) VALUES
-  ('mario@smashbook.test',          true, 'Mario',           'Plumber. Kart racer. Part-time doctor. It''s-a me!'),
-  ('luigi@smashbook.test',          true, 'Luigi',           'Player 2 forever. Professional ghost hunter. Afraid of most things.'),
-  ('peach@smashbook.test',          true, 'Princess Peach',  'Ruler of the Mushroom Kingdom. Baker of cakes. Frequently kidnapped, never defeated.'),
-  ('bowser@smashbook.test',         true, 'Bowser',          'King of the Koopas. Dad of eight. Castle owner. Misunderstood.'),
-  ('link@smashbook.test',           true, 'Link',            '...'),
-  ('zelda@smashbook.test',          true, 'Zelda',           'Princess of Hyrule. Researcher. The game is named after me, actually.'),
-  ('ganondorf@smashbook.test',      true, 'Ganondorf',       'Gerudo King. Triforce of Power holder. Open to new opportunities in Hyrule.'),
-  ('samus@smashbook.test',          true, 'Samus Aran',      'Bounty hunter. Galactic Federation contractor. Yes, I''m the one in the suit.'),
-  ('kirby@smashbook.test',          true, 'Kirby',           'Poyo! Star warrior from Dream Land. Will eat anything.'),
-  ('dedede@smashbook.test',         true, 'King Dedede',     'Self-proclaimed king of Dream Land. Hammer enthusiast. Kirby rival.'),
-  ('pikachu@smashbook.test',        true, 'Pikachu',         'Pika pika! Electric mouse. Ketchup connoisseur.'),
-  ('jigglypuff@smashbook.test',     true, 'Jigglypuff',      'Singer. Songwriter. Why does everyone fall asleep at my gigs?'),
-  ('dk@smashbook.test',             true, 'Donkey Kong',     'DK. Donkey Kong. Banana hoarder. Has a tie.'),
-  ('fox@smashbook.test',            true, 'Fox McCloud',     'Leader of Star Fox. Pilot. Can''t let you do that, Star Wolf.'),
-  ('falco@smashbook.test',          true, 'Falco Lombardi',  'Star Fox ace pilot. Personal best: everything.'),
-  ('captainfalcon@smashbook.test',  true, 'Captain Falcon',  'F-Zero champion. Bounty hunter. Show me your moves!'),
-  ('ness@smashbook.test',           true, 'Ness',            'From Onett. Baseball cap, baseball bat, PSI powers. Mum makes great steak.'),
-  ('yoshi@smashbook.test',          true, 'Yoshi',           'Dinosaur. Egg thrower. Mario''s ride. Yoshi!');
-
--- 3. Posts ------------------------------------------------------------------
+INSERT INTO users (username, enabled, name, bio, image) VALUES
+    ('mario@smashbook.test', true, 'Mario', 'Plumber. Kart racer. Part-time doctor. It''s-a me!',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796817138/mario.jpg'),
+    ('luigi@smashbook.test', true, 'Luigi', 'Player 2 forever. Professional ghost hunter. Afraid of most things.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796816483/luigi.jpg'),
+    ('peach@smashbook.test', true, 'Princess Peach', 'Ruler of the Mushroom Kingdom. Baker of cakes. Frequently kidnapped, never defeated.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796816501/peach.png'),
+    ('bowser@smashbook.test', true, 'Bowser', 'King of the Koopas. Dad of eight. Castle owner. Misunderstood.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796816517/bowser.jpg'),
+    ('link@smashbook.test', true, 'Link', '...',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796817282/link.jpg'),
+    ('zelda@smashbook.test', true, 'Zelda', 'Princess of Hyrule. Researcher. The game is named after me, actually.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796817809/zelda.jpg'),
+    ('ganondorf@smashbook.test', true, 'Ganondorf', 'Gerudo King. Triforce of Power holder. Open to new opportunities in Hyrule.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796818067/ganondorf.jpg'),
+    ('samus@smashbook.test', true, 'Samus Aran', 'Bounty hunter. Galactic Federation contractor. Yes, I''m the one in the suit.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796818158/samus.jpg'),
+    ('kirby@smashbook.test', true, 'Kirby', 'Poyo! Star warrior from Dream Land. Will eat anything.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796818263/kirby.jpg'),
+    ('dedede@smashbook.test', true, 'King Dedede', 'Self-proclaimed king of Dream Land. Hammer enthusiast. Kirby rival.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796818380/king_dedede.jpg'),
+    ('pikachu@smashbook.test', true, 'Pikachu', 'Pika pika! Electric mouse. Ketchup connoisseur.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796818472/pikachu.jpg'),
+    ('jigglypuff@smashbook.test', true, 'Jigglypuff', 'Singer. Songwriter. Why does everyone fall asleep at my gigs?',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796818631/igglypuff.jpg'),
+    ('dk@smashbook.test', true, 'Donkey Kong', 'DK. Donkey Kong. Banana hoarder. Has a tie.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796818720/donkey_kong.png'),
+    ('fox@smashbook.test', true, 'Fox McCloud', 'Leader of Star Fox. Pilot. Can''t let you do that, Star Wolf.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796818897/fox-mccloud.jpg'),
+    ('falco@smashbook.test', true, 'Falco Lombardi', 'Star Fox ace pilot. Personal best: everything.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796819054/falco.jpg'),
+    ('captainfalcon@smashbook.test', true, 'Captain Falcon', 'F-Zero champion. Bounty hunter. Show me your moves!',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796819178/captain_faclon.jpg'),
+    ('ness@smashbook.test', true, 'Ness', 'From Onett. Baseball cap, baseball bat, PSI powers. Mum makes great steak.',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796819328/ness.jpg'),
+    ('yoshi@smashbook.test', true, 'Yoshi', 'Dinosaur. Egg thrower. Mario''s ride. Yoshi!',
+     'https://res.cloudinary.com/q1pbcqgl/image/upload/v1796819340/yoshi.png');
+    -- 3. Posts ------------------------------------------------------------------
 -- created_at is spread over the last few days so the feed has a sensible order
 -- (newest first). Users are matched by username, so ids never need hardcoding.
 

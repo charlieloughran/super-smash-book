@@ -12,6 +12,5 @@ public interface MessageRepository extends CrudRepository <Message, Long>{
 
     Optional<Message> findByContent(String content);
 
-    // Every message the user has sent or received, newest first (used to build the chats list)
     List<Message> findBySenderIdOrRecipientIdOrderByCreatedAtDesc(Long senderId, Long recipientId);
 }

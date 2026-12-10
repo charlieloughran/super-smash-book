@@ -10,9 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class MessageService {
@@ -67,20 +65,26 @@ public class MessageService {
         );
     }
 
-    // One entry per chat: the newest message between the user and each person they've messaged.
-    // Messages come back newest first, so the first one we see for each person is their latest,
-    // and the LinkedHashMap keeps the chats in that newest-first order.
     @Transactional
     public List<Message> getLatestMessagePerChat(Long currentUserId){
         List<Message> allMessages = messageRepository.findBySenderIdOrRecipientIdOrderByCreatedAtDesc(currentUserId, currentUserId);
 
-        Map<Long, Message> latestByOtherUser = new LinkedHashMap<>();
+        List<Message> latestMessages = new ArrayList<>();
+
+        List<Long> seenUserIds = new ArrayList<>();
+
         for (Message message : allMessages){
-            boolean iSentIt = message.getSender().getId().equals(currentUserId);
-            Long otherUserId = iSentIt ? message.getRecipient().getId() : message.getSender().getId();
-            latestByOtherUser.putIfAbsent(otherUserId, message);
+
+            boolean currentUserSentIt = message.getSender().getId().equals(currentUserId);
+            Long otherUserId = currentUserSentIt ? message.getRecipient().getId() : message.getSender().getId();
+            
+
+            if (!seenUserIds.contains(otherUserId)){
+                seenUserIds.add(otherUserId);
+                latestMessages.add(message);
+            }
         }
-        return new ArrayList<>(latestByOtherUser.values());
+        return latestMessages;
     }
 
 }

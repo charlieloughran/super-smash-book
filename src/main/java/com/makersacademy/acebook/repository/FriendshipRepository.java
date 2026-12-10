@@ -24,6 +24,11 @@ public interface FriendshipRepository extends CrudRepository <Friendship, Long>{
 
     Optional<Object> findByUserIdAndFriendIdOrUserIdAndFriendId(Long requesterId, Long addresseeId, Long addresseeId1, Long requesterId1);
 
-
+    boolean existsByAcceptedTrueAndUser_IdAndFriend_IdOrAcceptedTrueAndUser_IdAndFriend_Id(
+            Long userId1,
+            Long friendId1,
+            Long userId2,
+            Long friendId2
+    );
 
 }

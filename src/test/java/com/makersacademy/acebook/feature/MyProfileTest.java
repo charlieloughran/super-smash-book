@@ -81,7 +81,7 @@ public class MyProfileTest {
     @Test
     public void navBarLinkToMyProfile(){
         browserHelper.visit("/posts");
-        page.locator("#nav-my-page").click();
+        page.locator("#user-details").click();
         assertThat(page).hasURL(browserHelper.url("/users/profile"));
     }
 

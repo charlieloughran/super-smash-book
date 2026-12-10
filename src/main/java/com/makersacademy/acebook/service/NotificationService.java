@@ -2,6 +2,7 @@ package com.makersacademy.acebook.service;
 
 import com.makersacademy.acebook.model.*;
 import com.makersacademy.acebook.repository.*;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -114,6 +115,29 @@ public class NotificationService {
                 null
         );
         notificationRepository.save(notification);
+    }
+
+    @Transactional
+    public void createPlayNotification(Long recipientId, Long interactorId) {
+
+        User recipient = userRepository.findById(recipientId)
+                .orElseThrow(() -> new EntityNotFoundException("Recipient not found: " + recipientId));
+
+        User interactor = userRepository.findById(interactorId)
+                .orElseThrow(() -> new EntityNotFoundException("Interactor not found: " + interactorId));
+
+        boolean areFriends = friendshipRepository
+                .existsByAcceptedTrueAndUser_IdAndFriend_IdOrAcceptedTrueAndUser_IdAndFriend_Id(
+                        recipient.getId(), interactor.getId(), interactor.getId(), recipient.getId());
+
+        // If users are friends, create a notification that asks the other user to play
+        if (areFriends){
+            Notification notification = new Notification(recipient, interactor, "challenge", null, null, null, null);
+            notificationRepository.save(notification);
+        }
+
+
+
     }
 
     @Transactional

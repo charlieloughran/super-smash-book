@@ -5,6 +5,7 @@ import com.makersacademy.acebook.model.Message;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
+import com.makersacademy.acebook.service.FriendshipService;
 import com.makersacademy.acebook.service.MessageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -16,6 +17,7 @@ import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,6 +32,36 @@ public class MessagesController {
 
     @Autowired
     CurrentUserService currentUserService;
+
+    @Autowired
+    FriendshipService friendshipService;
+
+    @GetMapping("/messages")
+    public ModelAndView index(){
+        User me = currentUserService.getOrCreateCurrentUser();
+        List<Message> chats = messageService.getLatestMessagePerChat(me.getId());
+        List<User> friends = friendshipService.getFriends(me.getId());
+
+        List<Long> chatUserIds = new ArrayList<>();
+        for (Message chat : chats){
+            boolean currentUserSentIt = chat.getSender().getId().equals(me.getId());
+            chatUserIds.add(currentUserSentIt ? chat.getRecipient().getId() : chat.getSender().getId());
+        }
+
+        List<User> friendsToChatWith = new ArrayList<>();
+        for (User friend : friends){
+            if (!chatUserIds.contains(friend.getId())){
+                friendsToChatWith.add(friend);
+            }
+        }
+
+        ModelAndView messagesPage = new ModelAndView("messages/index");
+        messagesPage.addObject("me", me);
+        messagesPage.addObject("chats", chats);
+        messagesPage.addObject("friends", friends);
+        messagesPage.addObject("friendsToChatWith", friendsToChatWith);
+        return messagesPage;
+    }
 
     @GetMapping("/messages/{otherUserId}")
     public ModelAndView conversation(@PathVariable Long otherUserId){

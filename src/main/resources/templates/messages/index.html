@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Smash Book - Messages</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="/css/friends.css" />
+    <link rel="stylesheet" href="/css/messages.css" />
+</head>
+<body>
+<div th:insert="fragments/header :: site-header('messages')"></div>
+
+<main class="container">
+    <section class="banner">
+        <h1>Messages</h1>
+    </section>
+
+    <section class="friends-container">
+        <h2>Your Chats</h2>
+        <ul id="chat-list" class="friends-list" th:if="${!#lists.isEmpty(chats)}">
+            <li class="pending-item retro-box"
+                th:each="chat : ${chats}"
+                th:with="otherUser=${chat.sender.id == me.id} ? ${chat.recipient} : ${chat.sender}"
+                th:id="'chat-' + ${otherUser.id}">
+                <div class="pending-user">
+                    <img class="profile-avatar"
+                         th:src="${(otherUser.image != null && !#strings.isEmpty(#strings.trim(otherUser.image)) && !#strings.equalsIgnoreCase(#strings.trim(otherUser.image), 'null')) ? otherUser.imagePath : '/images/default-pic.jpg'}"
+                         alt="Friend profile photo" />
+                    <div class="chat-summary">
+                        <a class="pending-author"
+                           th:href="@{/messages/{id}(id=${otherUser.id})}"
+                           th:text="${!#strings.isEmpty(otherUser.name) ? otherUser.name : otherUser.username}">
+                            Friend Name
+                        </a>
+                        <p class="chat-preview"
+                           th:text="${chat.sender.id == me.id} ? 'YOU: ' + ${chat.content} : ${chat.content}">
+                            Last message
+                        </p>
+                        <time class="chat-preview-time"
+                              th:datetime="${chat.createdAt}"
+                              th:text="${#temporals.format(chat.createdAt, 'dd MMM, HH:mm')}">08 DEC, 14:55</time>
+                    </div>
+                </div>
+                <div class="pending-actions">
+                    <a th:href="@{/messages/{id}(id=${otherUser.id})}" class="btn btn-primary">OPEN CHAT</a>
+                </div>
+            </li>
+        </ul>
+        <p th:if="${#lists.isEmpty(chats)}" class="retro-box">
+            No chats yet. Pick a friend below to start one!
+        </p>
+    </section>
+
+    <section class="friends-container">
+        <h2>Start a New Chat</h2>
+        <ul id="new-chat-list" class="friends-list" th:if="${!#lists.isEmpty(friendsToChatWith)}">
+            <li class="pending-item retro-box"
+                th:each="friend : ${friendsToChatWith}"
+                th:id="'new-chat-' + ${friend.id}">
+                <div class="pending-user">
+                    <img class="profile-avatar"
+                         th:src="${(friend.image != null && !#strings.isEmpty(#strings.trim(friend.image)) && !#strings.equalsIgnoreCase(#strings.trim(friend.image), 'null')) ? friend.imagePath : '/images/default-pic.jpg'}"
+                         alt="Friend profile photo" />
+                    <a class="pending-author"
+                       th:href="@{/users/{id}(id=${friend.id})}"
+                       th:text="${!#strings.isEmpty(friend.name) ? friend.name : friend.username}">
+                        Friend Name
+                    </a>
+                </div>
+                <div class="pending-actions">
+                    <a th:href="@{/messages/{id}(id=${friend.id})}"
+                       th:id="'start-chat-' + ${friend.id}"
+                       class="btn btn-accent">CHAT</a>
+                </div>
+            </li>
+        </ul>
+        <p th:if="${#lists.isEmpty(friends)}" class="retro-box">
+            No friends yet. <a th:href="@{/users/search}">Search for players</a> to add some!
+        </p>
+        <p th:if="${!#lists.isEmpty(friends) and #lists.isEmpty(friendsToChatWith)}" class="retro-box">
+            You've got a chat open with all your friends.
+        </p>
+    </section>
+</main>
+
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>

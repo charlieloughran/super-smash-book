@@ -9,4 +9,5 @@ import java.util.List;
 public interface PostRepository extends CrudRepository<Post, Long> {
     public List<Post> findAllByOrderByCreatedAtDesc();
     public List<Post> findByUserOrderByCreatedAtDesc(User user);
+    public List<Post> findByUserInOrderByCreatedAtDesc(List<User> users);
 }

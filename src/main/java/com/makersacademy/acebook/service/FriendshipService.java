@@ -50,12 +50,12 @@ public class FriendshipService {
         friendship.setAccepted(false);
         // save the friendship into the database
         friendshipRepository.save(friendship);
-        notificationService.createRequestNotification(requester,addressee,friendship);
+        notificationService.createRequestNotification(addressee,requester,friendship);
 
     }
 
     @Transactional
-    public Friendship acceptFriendRequest(Long friendshipId, Long currentUserId) {
+    public void acceptFriendRequest(Long friendshipId, Long currentUserId) {
         Friendship friendship = friendshipRepository.findById(friendshipId)
                 .orElseThrow(() -> new IllegalArgumentException("Friend request not found"));
 
@@ -63,9 +63,9 @@ public class FriendshipService {
             throw new SecurityException("Only the recipient can accept this friend request");
         }
 
+        User currentUser = userRepository.getReferenceById(currentUserId);
         friendship.setAccepted(true);
-
-        return friendship;
+        notificationService.createAcceptedNotification(currentUser,friendship.getUser(),friendship);
     }
 
     @Transactional

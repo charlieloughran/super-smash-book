@@ -57,21 +57,6 @@
     min-width: 0;
 }
 
-.notif-icon-box {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    flex-shrink: 0;
-    background-color: var(--color-bg-card);
-    color: var(--color-text-main);
-    border: var(--border-width-default) solid var(--color-border);
-    border-radius: var(--radius-xs);
-    font-size: var(--font-size-xs);
-    line-height: 1;
-}
-
 .notif-window-label {
     font-size: var(--font-size-lg);
     letter-spacing: 0.03em;

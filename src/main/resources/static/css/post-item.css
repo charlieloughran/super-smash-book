@@ -379,3 +379,62 @@
 .comment-edit-form button {
     align-self: flex-start;
 }
+
+/* Likes and comments toggles (shared by the feed and profiles) */
+
+.comments-toggle {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+}
+
+.likes-dropdown {
+    display: inline-block;
+    position: relative;
+}
+
+.likes-toggle {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+}
+
+.likes-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.likes-list {
+    margin-top: var(--space-xs);
+    padding: var(--pad-sm) var(--pad-md);
+    background-color: var(--color-bg-card);
+    color: var(--color-text-main);
+    border: var(--border-solid);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-sm);
+    font-size: var(--font-size-sm);
+}
+
+.likes-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.likes-list li + li {
+    margin-top: var(--space-xs);
+}
+
+.likes-list a {
+    color: var(--color-text-main);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.likes-list a:hover {
+    color: var(--color-primary);
+}
+
+.no-likes {
+    margin: 0;
+    color: var(--color-text-muted);
+}

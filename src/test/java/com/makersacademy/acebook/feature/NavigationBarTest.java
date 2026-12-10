@@ -61,6 +61,14 @@ public class NavigationBarTest {
     }
 
     @Test
+    public void clickingChatGoesToMessagesInbox() {
+        browserHelper.visit("/posts");
+        page.locator("header").getByText("Chat").click();
+        assertThat(page).hasURL(browserHelper.url("/messages"));
+        assertThat(page.getByText("No chats yet")).isVisible();
+    }
+
+    @Test
     public void clickingNotificationsGoesToNotifications() {
         browserHelper.visit("/posts");
         page.getByText("Notifications").click();

@@ -105,7 +105,7 @@ public class FriendshipTest {
     @Test
     public void clickingFriendGoesToTheirProfile() {
         browserHelper.visit("/friends");
-        page.locator("#friend-" + mario.getId() + " a").click();
+        page.locator("#friend-" + mario.getId() + " a.pending-author").click();
         assertThat(page).hasURL(browserHelper.url("/users/" + mario.getId()));
     }
 

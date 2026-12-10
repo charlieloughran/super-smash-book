@@ -4,8 +4,14 @@
         <ul class="nav-links">
             <li><a href="/posts" th:classappend="${currentPage == 'feed'} ? 'active' : ''">Feed</a></li>
             <li><a href="/friends" th:classappend="${currentPage == 'friends'} ? 'active' : ''">Friends</a></li>
-            <li><a href="/notifications" th:classappend="${currentPage == 'notifications'} ? 'active' : ''">Notifications</a></li>
-            <li><a href</li>
+<!--            <li><a href="/notifications" th:classappend="${currentPage == 'notifications'} ? 'active' : ''">Notifications</a></li>-->
+
+            <li><a href="/notifications" th:classappend="${currentPage == 'notifications'} ? 'active' : ''">
+                Notifications
+                <span th:if="${unreadCount != null and unreadCount > 0}" class="nav-badge" th:text="${unreadCount}"></span>
+            </a></li>
+
+
             <li><a href="/users/profile" id="nav-my-page" th:classappend="${currentPage == 'profile'} ? 'active' : ''">My Profile</a></li>
         </ul>
 

@@ -21,7 +21,7 @@
         <div th:if="${#lists.isEmpty(notifications)}" class="empty-feed retro-box">
             You have no new notifications.
         </div>
-        <form th:if="${!f#lists.isEmpty(notifications)}" th:action="@{/notifications/read-all}" method="post">
+        <form th:if="${!#lists.isEmpty(notifications)}" th:action="@{/notifications/read-all}" method="post">
             <button type="submit" class="btn notif-action-btn notif-btn--view">MARK ALL AS READ</button>
         </form>
         <ul id="my-notifications" class="notif-stack" th:if="${!#lists.isEmpty(notifications)}">

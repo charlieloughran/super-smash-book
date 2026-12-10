@@ -33,6 +33,12 @@
 
                 <div th:if="${!isOwnProfile}" class="profile-friend-controls">
                     <span th:if="${areFriends}">Friends</span>
+                    <form th:if="${areFriends}"
+                          th:action="@{/friends/{friendshipId}/remove(friendshipId=${friendshipId})}"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to remove this friend?');">
+                        <button type="submit" class="btn btn-accent" id="remove-friend-profile">Remove friend</button>
+                    </form>
                     <span th:if="${!areFriends and hasPendingRequest}"> Friend Request Pending...</span>
                     <form th:if="${!areFriends and !hasPendingRequest}"
                           th:action="@{/users/{id}/friend-requests(id=${profileUser.id})}"

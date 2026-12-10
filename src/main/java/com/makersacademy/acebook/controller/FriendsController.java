@@ -34,6 +34,7 @@ public class FriendsController {
             ModelAndView modelAndView = new ModelAndView("friends/index");
             modelAndView.addObject("friends", friends);
             modelAndView.addObject("outgoingRequests", outgoingRequests);
+            modelAndView.addObject("friendshipIds", friendshipService.getFriendshipIdsByFriend(userId));
             return modelAndView;
         }
 
@@ -69,6 +70,12 @@ public class FriendsController {
     @PostMapping("/friends/{friendshipId}/deny")
     public RedirectView denyRequest(@PathVariable long friendshipId) {
         friendshipService.declineFriendRequest(friendshipId, currentUserService.getCurrentUser().getId());
+        return new RedirectView("/friends");
+    }
+
+    @PostMapping("/friends/{friendshipId}/remove")
+    public RedirectView removeFriend(@PathVariable long friendshipId){
+        friendshipService.removeFriend(friendshipId, currentUserService.getCurrentUser().getId());
         return new RedirectView("/friends");
     }
 

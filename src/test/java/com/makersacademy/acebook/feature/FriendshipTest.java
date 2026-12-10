@@ -6,6 +6,8 @@ import com.makersacademy.acebook.model.Friendship;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.FriendshipRepository;
 import com.makersacademy.acebook.repository.UserRepository;
+import com.makersacademy.acebook.service.FriendshipService;
+import com.microsoft.playwright.Dialog;
 import com.microsoft.playwright.Page;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,6 +18,8 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @ActiveProfiles("test")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -35,6 +39,8 @@ public class FriendshipTest {
     Friendship acceptedFriendship;
     Friendship incomingRequest;
     Friendship outgoingRequest;
+    @Autowired
+    FriendshipService friendshipService;
 
     @BeforeEach
     public void setup() {
@@ -128,5 +134,43 @@ public class FriendshipTest {
         page.locator("#request-" + outgoingRequest.getId() + " button", new Page.LocatorOptions().setHasText("CANCEL REQUEST")).click();
         assertThat(page).hasURL(browserHelper.url("/friends"));
         assertThat(page.locator("#request-" + outgoingRequest.getId())).not().isVisible();
+    }
+
+    @Test
+    public void userCanRemoveFriendFromFriendsList(){
+        browserHelper.visit("/friends");
+        page.onceDialog(Dialog::accept);
+        page.locator("#remove-friend-" + mario.getId()).click();
+        assertThat(page).hasURL(browserHelper.url("/friends"));
+        assertThat(page.locator("#friend-" + mario.getId())).hasCount(0);
+        assertTrue(friendshipRepository.findById(acceptedFriendship.getId()).isEmpty());
+    }
+
+    @Test
+    public void userCanRemoveFriendFromTheirProfile(){
+        browserHelper.visit("/users/" + mario.getId());
+        page.onceDialog(Dialog::accept);
+        page.locator("#remove-friend-profile").click();
+        assertThat(page.locator("#friend-" + mario.getId())).hasCount(0);
+        assertTrue(friendshipRepository.findById(acceptedFriendship.getId()).isEmpty());
+    }
+
+    @Test
+    public void cancellingTheConfirmKeepsTheFriend(){
+        browserHelper.visit("/friends");
+        page.onceDialog(Dialog::dismiss);
+        page.locator("#remove-friend-" + mario.getId()).click();
+        assertThat(page.locator("#friend-" + mario.getId())).isVisible();
+    }
+
+    @Test
+    public void cannotRemoveSomeoneElsesFriendship(){
+        Friendship othersFriendship = new Friendship();
+        othersFriendship.setUser(luigi);
+        othersFriendship.setFriend(peach);
+        othersFriendship.setAccepted(true);
+        friendshipRepository.save(othersFriendship);
+
+        assertThrows(SecurityException.class, () -> friendshipService.removeFriend(othersFriendship.getId(), currentUser.getId()));
     }
 }

@@ -10,7 +10,9 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class FriendshipService {
@@ -140,5 +142,31 @@ public class FriendshipService {
         friendshipRepository.delete(friendship);
     }
 
+    @Transactional
+    public void removeFriend(Long friendshipId, Long currentUserId){
+        Friendship friendship = friendshipRepository.findById(friendshipId).orElseThrow(() -> new IllegalArgumentException("Friendship not found"));
 
+        // only friends can remove eachother, below is a failsafe for if someone goes to the url manually
+        boolean isPartOfFriendship = friendship.getUser().getId().equals(currentUserId) || friendship.getFriend().getId().equals(currentUserId);
+        if (!isPartOfFriendship){
+            throw new SecurityException("You can only remove your own friends");
+        }
+
+        //cancel/deny route for pending requests
+        if (!friendship.isAccepted()){
+            throw new IllegalStateException("Only accepted friendships can be removed");
+        }
+
+        friendshipRepository.delete(friendship);
+    }
+
+    @Transactional
+    public Map<Long, Long> getFriendshipIdsByFriend(Long userId){
+        Map<Long, Long> friendshipIds = new HashMap<>();
+        List<Friendship> friendships = friendshipRepository.findByAcceptedTrueAndUserIdOrAcceptedTrueAndFriendIdOrderByCreatedAtDesc(userId, userId);
+        for (Friendship friendship : friendships){
+            friendshipIds.put(getOtherUser(friendship, userId).getId(), friendship.getId());
+        }
+        return friendshipIds;
+    }
 }

@@ -35,6 +35,7 @@ import java.util.Map;
 public class TestSecurityConfiguration {
 
     public static final String TEST_USER_EMAIL = "test-user@example.com";
+    public static final String TEST_USER_NAME = "Test User";
 
     @Bean
     SecurityFilterChain testSecurityFilterChain(HttpSecurity http) throws Exception {
@@ -63,7 +64,7 @@ public class TestSecurityConfiguration {
                 "test-token",
                 Instant.now(),
                 Instant.now().plusSeconds(3600),
-                Map.of("sub", "test-user", "email", TEST_USER_EMAIL)
+                Map.of("sub", "test-user", "email", TEST_USER_EMAIL, "name", TEST_USER_NAME)
         );
         OidcUser principal = new DefaultOidcUser(
                 List.of(new SimpleGrantedAuthority("ROLE_USER")),

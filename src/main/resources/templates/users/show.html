@@ -124,6 +124,10 @@
 
                 <div class="post-details">
                     <p class="post-content" th:text="${post.content}"></p>
+                    <img th:if="${post.imagePath != null}"
+                         th:src="@{${post.imagePath}}"
+                         alt="Post image"
+                         class="post-image" />
 
 
                     <div class="post-counters">

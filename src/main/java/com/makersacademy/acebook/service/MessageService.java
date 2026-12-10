@@ -9,6 +9,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -62,6 +63,28 @@ public class MessageService {
         return messageRepository.findBySenderIdAndRecipientIdOrRecipientIdAndSenderIdOrderByCreatedAtAsc(
                 currentUserId,otherUserId,currentUserId,otherUserId
         );
+    }
+
+    @Transactional
+    public List<Message> getLatestMessagePerChat(Long currentUserId){
+        List<Message> allMessages = messageRepository.findBySenderIdOrRecipientIdOrderByCreatedAtDesc(currentUserId, currentUserId);
+
+        List<Message> latestMessages = new ArrayList<>();
+
+        List<Long> seenUserIds = new ArrayList<>();
+
+        for (Message message : allMessages){
+
+            boolean currentUserSentIt = message.getSender().getId().equals(currentUserId);
+            Long otherUserId = currentUserSentIt ? message.getRecipient().getId() : message.getSender().getId();
+            
+
+            if (!seenUserIds.contains(otherUserId)){
+                seenUserIds.add(otherUserId);
+                latestMessages.add(message);
+            }
+        }
+        return latestMessages;
     }
 
 }

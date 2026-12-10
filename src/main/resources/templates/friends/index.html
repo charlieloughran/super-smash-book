@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Friends List</title>
-    <link rel="stylesheet" href="/main.css" />
-    <link rel="stylesheet" href="/css/friends.css" />
+    <link rel="stylesheet" th:href="@{/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/friends.css}" />
 </head>
 <body>
 <div th:insert="fragments/header :: site-header('friends')"></div>
@@ -63,6 +63,10 @@
                     </a>
                 </div>
                 <div class="pending-actions">
+                    <a class="btn btn-success"
+                       th:href="@{/messages/{id}(id=${friend.id})}"
+                       th:id="'message-friend-' + ${friend.id}">MESSAGE</a>
+
                     <form th:action="@{/friends/{friendshipId}/remove(friendshipId=${friendshipIds.get(friend.id)})}"
                           method="post"
                           onsubmit="return confirm('Are you sure you want to remove this friend?');">

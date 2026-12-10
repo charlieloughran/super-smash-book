@@ -38,13 +38,14 @@
                 <input type="search"
                        name="query"
                        th:value="${query}"
-                       placeholder="Search players..."
+                       placeholder="Find player..."
                        aria-label="Search users" />
                 <button type="submit" class="btn btn-accent nav-search-btn">Search</button>
             </form>
 
-            <a href="/friends"
-               class="btn nav-btn btn-secondary"
+            <a href="/messages"
+               class="btn nav-btn"
+               th:classappend="${currentPage == 'messages'} ? 'btn-accent active' : 'btn-secondary'"
                aria-label="Chat"
                title="Chat">
                 <span class="nav-icon-label">Chat</span>

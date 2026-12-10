@@ -10,7 +10,6 @@ import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
 import com.makersacademy.acebook.service.FriendshipService;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.stereotype.Controller;
@@ -25,7 +24,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
 
 @Controller
 public class PostsController {
@@ -139,11 +137,6 @@ public class PostsController {
         newPost.addObject("posts", posts);
         newPost.addObject("post", new Post());
         return newPost;
-    }
-
-    @GetMapping("/posts/show") // Shows post details Likes and Comments
-    public ModelAndView showPostDetails () {
-        return new ModelAndView("/posts/show");
     }
 
     @PostMapping("/posts/{id}/delete")

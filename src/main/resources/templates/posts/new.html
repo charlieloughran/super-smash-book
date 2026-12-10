@@ -12,30 +12,32 @@
 <div th:insert="~{fragments/header :: site-header('feed')}"></div>
 
 <main class="container">
+
+
     <section class="banner">
         <h1>Image Post</h1>
-        <a th:href="@{/posts}" class="btn btn-action">Back to Feed</a>
     </section>
 
-    <section id="upload-new-profile" class="composer-card">
-        <p id="post-error" class="flash-alert flash-error" th:if="${postError}" th:text="${postError}" role="alert"></p>
+    <form th:action="@{/posts/upload}" th:object="${post}" method="post"
+          enctype="multipart/form-data" class="composer-form retro-box">
 
-        <form th:action="@{/posts/upload}" th:object="${post}" method="post" enctype="multipart/form-data">
-            <h2><label for="new-post-content">Your Post</label></h2>
-            <textarea th:field="*{content}"
-                      th:id="new-post-content"
-                      rows="3"
-                      placeholder="Write something with your image..."
-                      required></textarea>
+        <textarea th:field="*{content}"
+                  th:id="new-post-content"
+                  rows="3"
+                  placeholder="Write something with your image..."
+                  required></textarea>
 
-            <h2><label for="imageFile">Photo, GIF or Video</label></h2>
-            <p class="profile-username">PNG, JPG, WebP, GIF, MP4, WebM.</p>
-            <input type="file" id="imageFile" name="imageFile" class="btn btn-action"
-                   accept="image/png, image/jpeg, image/webp, image/gif, video/mp4, video/webm, video/quicktime" />
+        <div class="composer-file-row">
+            <label for="imageFile" class="composer-file-label">Photo, GIF or Video:</label>
+            <input type="file" id="imageFile" name="imageFile"
+                   accept="image/png, image/jpeg, image/webp, image/gif, video/mp4, video/webm, video/quicktime"/>
+        </div>
 
-            <button id="submit-new-post" type="submit" class="btn btn-primary">Post</button>
-        </form>
-    </section>
+        <div class="composer-actions">
+            <input id="submit-new-post" type="submit" value="Post" class="btn btn-primary" />
+            <input type="reset" value="Clear" class="btn btn-accent" />
+        </div>
+    </form>
 </main>
 
 <div th:insert="fragments/footer :: footer"></div>

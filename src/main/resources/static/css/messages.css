@@ -1,32 +1,149 @@
+/* Inbox (messages/index.html) */
+
+.chat-summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+
+.chat-preview {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chat-preview-time {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+/* Conversation (messages/conversation.html) */
+
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.chat-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding-bottom: var(--pad-md);
+    border-bottom: var(--border-comment);
+}
+
+.chat-panel-user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 0;
+}
+
+.chat-panel-avatar {
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: var(--border-solid);
+    border-radius: 50%;
+}
+
+.chat-panel-title {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--color-text-main);
+    overflow-wrap: anywhere;
+}
+
+/* column-reverse keeps the screen scrolled to the newest message without any JS */
+.chat-screen {
+    display: flex;
+    flex-direction: column-reverse;
+    max-height: 55vh;
+    min-height: 12rem;
+    overflow-y: auto;
+    padding: var(--pad-lg);
+    background-color: var(--color-bg-dark);
+    border: var(--border-solid);
+    border-radius: var(--radius-sm);
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.chat-empty {
+    margin: auto;
+    font-weight: 800;
+    color: var(--color-text-muted-inverse);
+    text-align: center;
+}
+
 .chat-stack {
-list-style: none;
-padding: 0;
-margin: 0 0 1rem;
-display: flex;
-flex-direction: column;
-gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
 }
+
 .chat-bubble {
-max-width: 70%;
-margin: 0;
+    max-width: 75%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--pad-sm) var(--pad-md);
+    border: var(--border-width-default) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
 }
-.chat-mine {
-align-self: flex-end;
+
+.chat-bubble--mine {
+    align-self: flex-end;
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
 }
-.chat-theirs {
-align-self: flex-start;
+
+.chat-bubble--theirs {
+    align-self: flex-start;
+    background-color: var(--color-bg-card);
+    color: var(--color-text-main);
 }
-.chat-mine .notif-window-body {
-background: #dcf8c6;
+
+.chat-bubble-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    font-size: var(--font-size-xs);
+    font-weight: 900;
+    text-transform: uppercase;
+    opacity: 0.85;
 }
+
+.chat-bubble-time {
+    white-space: nowrap;
+}
+
 .chat-text {
-margin: 0;
-overflow-wrap: anywhere;
+    margin: 0;
+    font-size: var(--font-size-md);
+    overflow-wrap: anywhere;
 }
+
 .chat-form {
-display: flex;
-gap: 0.5rem;
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-sm);
 }
-.chat-form input {
-flex: 1;
+
+.chat-form input[type="text"] {
+    flex: 1;
+    margin: 0;
 }

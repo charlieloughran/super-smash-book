@@ -531,6 +531,15 @@ h1 {
     box-shadow: var(--shadow-chunky);
 }
 
+.btn-success{
+    background-color: var(--color-success);
+    color: var(--color-text-inverse);
+}
+.btn-success{
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-chunky);
+    }
+
 .btn-accent {
     background-color: var(--color-accent);
     color: var(--color-text-main);

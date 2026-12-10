@@ -36,7 +36,6 @@
             <div th:if="${notification.notificationType == 'request'}">
                 <div class="notif-window-bar notif-bar--request">
                     <div class="notif-window-title-group">
-                        <span class="notif-icon-box" aria-hidden="true">♥</span>
                         <span class="notif-window-label">Friend Request</span>
                         <span th:if="${!notification.read}" class="notif-new-badge">New</span>
                     </div>
@@ -56,7 +55,6 @@
             <div th:if="${notification.notificationType == 'comment'}">
                 <div class="notif-window-bar notif-bar--comment">
                     <div class="notif-window-title-group">
-                        <span class="notif-icon-box" aria-hidden="true">💬</span>
                         <span class="notif-window-label">New Comment</span>
                         <span th:if="${!notification.read}" class="notif-new-badge">New</span>
                     </div>
@@ -76,7 +74,6 @@
             <div th:if="${notification.notificationType == 'accept'}">
                 <div class="notif-window-bar notif-bar--accept">
                     <div class="notif-window-title-group">
-                        <span class="notif-icon-box" aria-hidden="true">👥</span>
                         <span class="notif-window-label">Request Accepted</span>
                         <span th:if="${!notification.read}" class="notif-new-badge">New</span>
                     </div>
@@ -96,7 +93,6 @@
             <div th:if="${notification.notificationType == 'message'}">
                 <div class="notif-window-bar notif-bar--message">
                     <div class="notif-window-title-group">
-                        <span class="notif-icon-box" aria-hidden="true">✉</span>
                         <span class="notif-window-label">New Message</span>
                         <span th:if="${!notification.read}" class="notif-new-badge">New</span>
                     </div>
@@ -116,7 +112,6 @@
             <div th:if="${notification.notificationType == 'like'}">
                 <div class="notif-window-bar notif-bar--like">
                     <div class="notif-window-title-group">
-                        <span class="notif-icon-box" aria-hidden="true">★</span>
                         <span class="notif-window-label">Post Liked</span>
                         <span th:if="${!notification.read}" class="notif-new-badge">New</span>
                     </div>
@@ -136,7 +131,6 @@
             <div th:if="${notification.notificationType == 'challenge'}">
                 <div class="notif-window-bar notif-bar--challenge">
                     <div class="notif-window-title-group">
-                        <span class="notif-icon-box" aria-hidden="true">⚔</span>
                         <span class="notif-window-label">A New Challenger Approaches!</span>
                         <span th:if="${!notification.read}" class="notif-new-badge">New</span>
                     </div>

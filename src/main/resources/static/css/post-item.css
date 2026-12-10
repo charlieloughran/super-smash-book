@@ -5,6 +5,7 @@
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
+
 }
 
 .post-meta {
@@ -16,7 +17,6 @@
     font-weight: 900;
     color: var(--color-text-muted);
     margin-bottom: var(--space-sm);
-    border-bottom: var(--border-comment);
     padding-bottom: 8px;
 }
 
@@ -79,7 +79,6 @@
     border: var(--border-solid);
 }
 
-/* Counters & Like button side-by-side */
 .post-counters,
 .post-footer-bar {
     display: flex;
@@ -215,6 +214,7 @@
     gap: var(--space-lg);
     border-radius: var(--radius-sm);
     margin-top: var(--space-sm);
+    text-decoration:none;
 }
 
 .comments-list {
@@ -265,6 +265,8 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    text-decoration:none;
+
 }
 
 .comment-header {
@@ -291,6 +293,8 @@
     font-weight: 500;
     white-space: pre-wrap;
     word-break: break-word;
+    text-decoration:none;
+
 }
 
 .comment-edited {

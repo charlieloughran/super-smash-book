@@ -70,6 +70,8 @@
 }
 
 .pending-actions .btn {
+    line-height: 1.2;
+    font-family: inherit;
     font-size: var(--font-size-xs);
     font-weight: 800;
     letter-spacing: 0.4px;

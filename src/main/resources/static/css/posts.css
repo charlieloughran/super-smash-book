@@ -21,12 +21,10 @@
     flex-direction: column;
 }
 
-
 .composer {
-
     margin-bottom: var(--space-xl);
-
 }
+
 .composer-actions {
     display: flex;
     flex-direction: row;
@@ -44,26 +42,6 @@
     flex-direction: column;
     gap: 16px;
     width: 100%;
-}
-
-.flash-alert {
-    padding: var(--pad-md) var(--pad-lg);
-    margin-bottom: var(--space-lg);
-    border: var(--border-solid);
-    border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-sm);
-    font-weight: 800;
-    font-size: var(--font-size-md);
-}
-
-.flash-error {
-    background-color: var(--color-primary);
-    color: var(--color-text-inverse);
-}
-
-.flash-success {
-    background-color: var(--color-success);
-    color: var(--color-text-inverse);
 }
 
 .interactions-wrapper a.btn {
@@ -94,7 +72,6 @@
     color: var(--color-text-inverse);
 }
 
-.new-comment {
 .composer-form.retro-box {
     display: flex;
     flex-direction: column;
@@ -129,79 +106,65 @@
     color: var(--color-text-main);
 }
 
-.composer-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
+.comments-toggle {
+    cursor: pointer;
+    list-style: none;
+    text-decoration: underline;
+    font-weight: 700;
 }
 
-.comment-content {
+.likes-dropdown {
+    display: inline-block;
+    position: relative;
+}
+
+.likes-toggle {
+    cursor: pointer;
+    list-style: none;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+.likes-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.likes-list {
+    margin-top: var(--space-xs);
+    padding: var(--pad-sm) var(--pad-md);
+    background-color: var(--color-bg-card);
     color: var(--color-text-main);
-    font-size: var(--font-size-md);
+    border: var(--border-solid);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-sm);
+    font-size: var(--font-size-sm);
+}
+
+.likes-list ul {
+    list-style: none;
     margin: 0;
-    font-family: 'Courier New';
-    font-weight: 500;
+    padding: 0;
+}
 
- }
+.likes-list li + li {
+    margin-top: var(--space-xs);
+}
 
- .comments-toggle {
-     cursor: pointer;
-     list-style: none;
-     text-decoration: underline;
-     font-weight: 700;
-     }
+.likes-list a {
+    color: var(--color-text-main);
+    font-weight: 700;
+    text-decoration: none;
+}
 
-    .likes-dropdown {
-        display: inline-block;
-        position: relative;
-    }
+.likes-list a:hover {
+    text-decoration: underline;
+}
 
-    .likes-toggle {
-        cursor: pointer;
-        list-style: none;
-        text-decoration: underline;
-        font-weight: 700;
-    }
+.no-likes {
+    margin: 0;
+    color: var(--color-text-muted);
+}
 
-    .likes-toggle::-webkit-details-marker {
-        display: none;
-    }
-
-    .likes-list {
-        margin-top: var(--space-xs);
-        padding: var(--pad-sm) var(--pad-md);
-        background-color: var(--color-bg-card);
-        color: var(--color-text-main);
-        border: var(--border-solid);
-        border-radius: var(--radius-xs);
-        box-shadow: var(--shadow-sm);
-        font-size: var(--font-size-sm);
-    }
-
-    .likes-list ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .likes-list li + li {
-        margin-top: var(--space-xs);
-    }
-
-    .likes-list a {
-        color: var(--color-text-main);
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-    .likes-list a:hover {
-        text-decoration: underline;
-    }
-
-    .no-likes {
-        margin: 0;
-        color: var(--color-text-muted);
-    }
 .composer-actions .btn {
     text-transform: uppercase;
     font-weight: 700;

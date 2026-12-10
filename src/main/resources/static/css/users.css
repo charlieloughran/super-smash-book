@@ -37,10 +37,6 @@
     right: 20px;
 }
 
-.comments-list {
-    list-style: none;
-}
-
 .friend-pending-status {
     display: inline-flex;
     align-items: center;

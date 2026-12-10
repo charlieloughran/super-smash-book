@@ -1,85 +1,50 @@
-/* ==========================================================================
-   Notifications HQ Styles (extends main.css)
-   ========================================================================== */
+/* Notifications page (extends main.css) */
 
-.notif-panel {
-    padding: var(--pad-section);
-}
-
-.notif-panel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    margin-bottom: var(--space-xl);
-}
-
-.notif-heading-group {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-}
-
-.notif-panel-title {
-    font-size: 1.5rem;
-    font-weight: 900;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: var(--color-text-main);
-}
-
-.notif-new-badge {
-    background-color: var(--color-primary);
-    color: var(--color-text-inverse);
-    font-family: "Courier New", Courier, monospace;
-    font-size: var(--font-size-sm);
-    font-weight: 900;
-    text-transform: uppercase;
-    padding: 0.2rem 0.55rem;
-    border: var(--border-width-default) solid var(--color-border);
-    box-shadow: var(--shadow-sm);
-}
-
-.notif-mark-all-btn {
-    background-color: var(--color-accent);
-    color: var(--color-text-main);
-    font-family: "Courier New", Courier, monospace;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-
-/* Single-Column Notification Stack */
 .notif-stack {
+    list-style: none;
+    padding: 0;
+    margin: 0;
     display: flex;
     flex-direction: column;
     gap: var(--space-lg);
 }
 
-/* 90s Retro Window Card */
+/* Retro window card */
 .notif-window {
-    background-color: #fbf7e4;
+    background-color: var(--color-bg-card);
     color: var(--color-text-main);
     border: var(--border-solid);
+    border-radius: var(--radius-sm);
     box-shadow: var(--shadow-chunky);
+    overflow: hidden;
+    transition: opacity 0.1s ease;
 }
 
-.notif-window.notif-unread .notif-window-label {
-    text-decoration: underline;
-    text-underline-offset: 2px;
+.notif-window--unread {
+    box-shadow: 0 0 0 3px var(--color-accent), var(--shadow-chunky);
 }
 
-/* Colored Title Bar */
+.notif-window--read {
+    opacity: 0.6;
+    box-shadow: var(--shadow-sm);
+}
+
+.notif-window--read .notif-window-bar {
+    filter: grayscale(0.7);
+}
+
+.notif-window--read:hover {
+    opacity: 1;
+}
+
+/* Coloured title bar */
 .notif-window-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-md);
-    padding: 0.45rem 0.75rem;
+    padding: var(--pad-sm) var(--pad-lg);
     border-bottom: var(--border-solid);
-    font-family: "Courier New", Courier, monospace;
     font-weight: 900;
     text-transform: uppercase;
 }
@@ -87,6 +52,7 @@
 .notif-window-title-group {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: var(--space-sm);
     min-width: 0;
 }
@@ -95,92 +61,77 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.45rem;
-    height: 1.45rem;
+    width: 1.5rem;
+    height: 1.5rem;
     flex-shrink: 0;
     background-color: var(--color-bg-card);
+    color: var(--color-text-main);
     border: var(--border-width-default) solid var(--color-border);
-    font-family: var(--font-main);
+    border-radius: var(--radius-xs);
     font-size: var(--font-size-xs);
-    font-weight: 900;
     line-height: 1;
 }
 
 .notif-window-label {
     font-size: var(--font-size-lg);
-    letter-spacing: 0.3px;
+    letter-spacing: 0.03em;
     overflow-wrap: anywhere;
+}
+
+.notif-new-badge {
+    background-color: var(--color-accent);
+    color: var(--color-text-main);
+    font-size: var(--font-size-xs);
+    font-weight: 900;
+    padding: 0.1rem 0.45rem;
+    border: var(--border-width-default) solid var(--color-border);
+    border-radius: var(--radius-xs);
 }
 
 .notif-time {
     font-size: var(--font-size-sm);
-    font-weight: 900;
     white-space: nowrap;
     flex-shrink: 0;
 }
 
-/* Notification Type Bar Themes */
-.notif-bar--friend-request {
-    background-color: #df2929;
+/* Bar colours match the button palette in main.css */
+.notif-bar--request {
+    background-color: var(--color-primary);
     color: var(--color-text-inverse);
 }
-.notif-bar--friend-request .notif-icon-box {
-    color: #df2929;
-}
 
-.notif-bar--comment {
-    background-color: #1f6ec4;
+.notif-bar--accept {
+    background-color: var(--color-secondary);
     color: var(--color-text-inverse);
 }
-.notif-bar--comment .notif-icon-box {
-    color: #1f6ec4;
-}
 
-.notif-bar--accepted {
-    background-color: var(--color-success);
-    color: var(--color-text-main);
-}
-.notif-bar--accepted .notif-icon-box {
-    color: #1e6f23;
-}
-
-.notif-bar--chat {
-    background-color: #8b46b8;
-    color: var(--color-text-inverse);
-}
-.notif-bar--chat .notif-icon-box {
-    color: #8b46b8;
-}
-
-.notif-bar--mention {
-    background-color: #e67317;
-    color: var(--color-text-main);
-}
-.notif-bar--mention .notif-icon-box {
-    color: #c75a06;
-}
-
+.notif-bar--comment,
 .notif-bar--like {
-    background-color: #8e9299;
+    background-color: var(--color-accent);
     color: var(--color-text-main);
 }
-.notif-bar--like .notif-icon-box {
-    color: #55585e;
+
+.notif-bar--message {
+    background-color: var(--color-bg-dark);
+    color: var(--color-accent);
 }
 
-/* Card Body & Left-Aligned Action Buttons */
+.notif-bar--challenge {
+    background-color: var(--color-success);
+    color: var(--color-text-inverse);
+}
+
+/* Card body */
 .notif-window-body {
-    padding: 0.85rem 0.9rem 1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--space-md);
+    padding: var(--pad-lg);
 }
 
 .notif-message {
-    font-family: "Courier New", Courier, monospace;
-    font-size: 1rem;
-    line-height: 1.45;
-    color: var(--color-text-main);
+    margin: 0;
+    font-size: var(--font-size-lg);
     overflow-wrap: anywhere;
 }
 
@@ -189,52 +140,9 @@
     align-items: center;
     flex-wrap: wrap;
     gap: var(--space-md);
-    justify-content: flex-start;
-}
-
-.notif-action-btn {
-    font-family: "Courier New", Courier, monospace;
-    font-size: var(--font-size-sm);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    padding: 0.35rem 0.85rem;
-}
-
-.notif-btn--accept {
-    background-color: var(--color-success);
-    color: var(--color-text-inverse);
-}
-
-.notif-btn--decline {
-    background-color: #c92a2a;
-    color: var(--color-text-inverse);
-}
-
-.notif-btn--view {
-    background-color: var(--color-accent);
-    color: var(--color-text-main);
-}
-
-.notif-btn--reply {
-    background-color: #1f6ec4;
-    color: var(--color-text-inverse);
-}
-
-.notif-btn--quick-reply {
-    background-color: #9b59c6;
-    color: var(--color-text-inverse);
 }
 
 @media (max-width: 600px) {
-    .notif-panel {
-        padding: var(--pad-md);
-    }
-
-    .notif-panel-title {
-        font-size: 1.2rem;
-    }
-
     .notif-window-label {
         font-size: var(--font-size-base);
     }

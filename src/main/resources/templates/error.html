@@ -1,15 +1,30 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>Error</title>
+    <meta charset="UTF-8">
+    <title>Super Smash Book - Error</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
 </head>
 <body>
-<h1>Something went wrong!</h1>
+<div th:insert="~{fragments/header :: site-header('')}"></div>
 
-<p th:id="error-message" th:text="${errorMessage}">
-    An unexpected error occurred.
-</p>
+<main class="container">
+    <section class="banner">
+        <h1>Game over!</h1>
+    </section>
 
-<a href="/posts">Return to posts</a>
+    <section class="retro-box message-card">
+        <h2>Something went wrong</h2>
+        <p th:id="error-message"
+           th:text="${errorMessage != null ? errorMessage : 'An unexpected error occurred.'}">
+            An unexpected error occurred.
+        </p>
+        <div class="btn-group">
+            <a th:href="@{/posts}" class="btn btn-accent">Back to feed</a>
+        </div>
+    </section>
+</main>
+
+<div th:insert="fragments/footer :: footer"></div>
 </body>
 </html>

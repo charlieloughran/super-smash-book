@@ -13,7 +13,7 @@
     <section class="retro-box post-card">
         <h2>Edit Post</h2>
 
-        <p id="post-error" th:if="${postError}" th:text="${postError}"></p>
+        <p id="post-error" class="flash-alert flash-error" th:if="${postError}" th:text="${postError}"></p>
 
         <form th:action="@{/posts/{id}/edit(id=${post.id})}" method="post" class="new-post">
             <label for="content">Post content</label>
@@ -30,5 +30,7 @@
         </form>
     </section>
 </main>
+
+<div th:insert="fragments/footer :: footer"></div>
 </body>
 </html>

@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Friend Requests</title>
-    <link rel="stylesheet" href="/main.css" />
-    <link rel="stylesheet" href="/css/friends.css" />
+    <link rel="stylesheet" th:href="@{/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/friends.css}" />
 </head>
 <body>
 
@@ -19,7 +19,7 @@
 
     <section class="pending-container retro-box">
 
-        <h4 th:if="${#lists.isEmpty(incomingRequests)}">No incoming friend requests.</h4>
+        <p th:if="${#lists.isEmpty(incomingRequests)}">No incoming friend requests.</p>
 
         <ul th:if="${!#lists.isEmpty(incomingRequests)}" class="pending-list">
             <li th:each="request : ${incomingRequests}"

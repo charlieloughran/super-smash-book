@@ -23,9 +23,16 @@
                   method="post">
                 <button type="submit" class="btn btn-success">Challenge</button>
             </form>
+            <a th:if="${areFriends and profileUser != null}"
+               th:href="@{/messages/{id}(id=${profileUser.id})}"
+               id="message-friend"
+               class="btn btn-secondary">Message</a>
             <a th:if="${!isOwnProfile}" th:href="@{/friends}" class="btn btn-action">Friends</a>
         </div>
     </section>
+
+    <p id="friend-notice" class="flash-alert flash-success" th:if="${friendNotice}" th:text="${friendNotice}"></p>
+    <p id="friend-error" class="flash-alert flash-error" th:if="${friendError}" th:text="${friendError}"></p>
 
     <!-- Profile: photo, name, bio, and friend status -->
     <section id="user-profile" class="composer-card">
@@ -55,9 +62,9 @@
                 </div>
             </div>
         </div>
-    </section>
 
-    <p id="my-page-bio" th:text="${profileUser != null && profileUser.bio != null ? profileUser.bio : 'No bio yet.'}"></p>
+        <p id="my-page-bio" th:text="${profileUser != null && profileUser.bio != null ? profileUser.bio : 'No bio yet.'}"></p>
+    </section>
 
 
     <!-- The user's posts, newest first -->
@@ -81,7 +88,7 @@
                                  alt="Post author's profile photo" />
                             <a th:href="@{/users/{id}(id=${post.user.id})}"
                                th:id="'post-author-' + ${post.id}"
-                               th:class="author"
+                               class="author"
                                th:text="${!#strings.isEmpty(post.user.name) ? post.user.name : post.user.username}"></a>
                         </span>
 
@@ -165,7 +172,7 @@
                                     <div class="comment-header-main">
                                         <a th:if="${comment.user != null}"
                                            th:href="@{/users/{id}(id=${comment.user.id})}"
-                                           th:class="author">
+                                           class="author">
                                             <strong th:text="${!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username}"></strong>
                                         </a>
                                         <strong th:if="${comment.user == null}">Deleted user</strong>

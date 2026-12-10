@@ -2,16 +2,24 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>User Not Found</title>
-    <link rel="stylesheet" href="/main.css" />
+    <title>Super Smash Book - User Not Found</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
 </head>
 <body>
 <div th:insert="~{fragments/header :: site-header('')}"></div>
 
 <main class="container">
-    <h1>User not found</h1>
-    <p>That profile does not exist or may have been removed.</p>
-    <a href="/posts">Back to feed</a>
+    <section class="banner">
+        <h1>User not found</h1>
+    </section>
+
+    <section class="retro-box message-card">
+        <p>That profile does not exist or may have been removed.</p>
+        <div class="btn-group">
+            <a th:href="@{/posts}" class="btn btn-accent">Back to feed</a>
+            <a th:href="@{/users/search}" class="btn btn-secondary">Find players</a>
+        </div>
+    </section>
 </main>
 
 <div th:insert="fragments/footer :: footer"></div>

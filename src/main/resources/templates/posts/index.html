@@ -73,7 +73,7 @@
                                  alt="Post author's profile photo" />
                             <a th:href="@{/users/{id}(id=${post.user.id})}"
                                th:id="'post-author-' + ${post.id}"
-                               th:class="author"
+                               class="author"
                                th:text="${!#strings.isEmpty(post.user.name) ? post.user.name : post.user.username}"></a>
                         </span>
 
@@ -160,7 +160,7 @@
                                 <div class="comment-header-main">
                                     <a th:if="${comment.user != null}"
                                        th:href="@{/users/{id}(id=${comment.user.id})}"
-                                       th:class="author">
+                                       class="author">
                                         <strong th:text="${!#strings.isEmpty(comment.user.name) ? comment.user.name : comment.user.username}"></strong>
                                     </a>
                                     <strong th:if="${comment.user == null}">Deleted user</strong>
@@ -216,13 +216,15 @@
 
 
                     <form  class="new-comment" th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
-                        <textarea type="text" name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required></textarea>
+                        <textarea name="content" placeholder="Write a comment..." th:id="'comment-content-' + ${post.id}" required></textarea>
                         <button type="submit" value="Submit" th:id="'submit-comment-' + ${post.id}" class="btn btn-primary">Submit</button>
                     </form>
             </li>
         </ul>
     </section>
 </main>
+
+<div th:insert="fragments/footer :: footer"></div>
 
 </body>
 </html>

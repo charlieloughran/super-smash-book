@@ -18,7 +18,11 @@
         <h1 th:text="${isOwnProfile} ? 'My Profile' : (${profileUser != null && !#strings.isEmpty(profileUser.name) ? profileUser.name + '''s Profile' : (profileUser != null ? '@' + profileUser.username : 'User Profile')})">User Profile</h1>
         <div class="btn-group">
             <a th:if="${isOwnProfile}" th:href="@{/users/update-profile}" class="btn-action btn">Update Profile</a>
-            <a th:if="${areFriends}" th:href="@{/play/challenge}" class="btn-action btn">Challenge</a>
+            <form th:if="${areFriends and profileUser != null}"
+                  th:action="@{/play/{friendId}/challenge(friendId=${profileUser.id})}"
+                  method="post">
+                <button type="submit" class="btn-action btn">Challenge</button>
+            </form>
             <a th:if="${!isOwnProfile}" th:href="@{/friends}" class="btn-action btn">Friends</a>
         </div>
     </section>

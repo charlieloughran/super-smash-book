@@ -21,7 +21,7 @@
         <div th:if="${#lists.isEmpty(notifications)}" class="empty-feed retro-box">
             You have no new notifications.
         </div>
-        <form th:if="${!f#lists.isEmpty(notifications)}" th:action="@{/notifications/read-all}" method="post">
+        <form th:if="${!#lists.isEmpty(notifications)}" th:action="@{/notifications/read-all}" method="post">
             <button type="submit" class="btn notif-action-btn notif-btn--view">MARK ALL AS READ</button>
         </form>
         <ul id="my-notifications" class="notif-stack" th:if="${!#lists.isEmpty(notifications)}">
@@ -134,6 +134,29 @@
                         </p>
                         <div class="notif-actions" th:if="${notification.post != null}">
                             <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW POST</a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- 6. NEW CHALLENGER  -->
+                <div th:if="${notification.notificationType == 'challenge'}">
+                    <div class="notif-window-bar notif-bar--challenge">
+                        <div class="notif-window-title-group">
+                            <span class="notif-icon-box" aria-hidden="true">BRAWL</span>
+                            <span class="notif-window-label">NEW CHALLENGER ALERT!</span>
+                        </div>
+                        <time class="notif-time"
+                              th:datetime="${notification.createdAt}"
+                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">1D AGO</time>
+                    </div>
+                    <div class="notif-window-body">
+                        <p class="notif-message">
+                            <strong th:text="${notification.interactor.username}">User</strong> wants you to brawl!.
+                        </p>
+                        <div class="notif-actions" th:if="${notification.post != null}">
+                            <a th:href="@{/play" class="btn notif-action-btn notif-btn--view">Play</a>
                         </div>
                     </div>
                 </div>

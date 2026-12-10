@@ -44,7 +44,7 @@
                     </div>
                 </div>
                 <div class="pending-actions">
-                    <a th:href="@{/messages/{id}(id=${otherUser.id})}" class="btn btn-primary">OPEN CHAT</a>
+                    <a th:href="@{/messages/{id}(id=${otherUser.id})}" class="btn btn-accent">OPEN CHAT</a>
                 </div>
             </li>
         </ul>
@@ -72,7 +72,7 @@
                 <div class="pending-actions">
                     <a th:href="@{/messages/{id}(id=${friend.id})}"
                        th:id="'start-chat-' + ${friend.id}"
-                       class="btn btn-accent">CHAT</a>
+                       class="btn btn-secondary">CHAT</a>
                 </div>
             </li>
         </ul>

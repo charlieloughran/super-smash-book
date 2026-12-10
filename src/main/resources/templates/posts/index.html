@@ -15,7 +15,7 @@
 
     <section class="banner">
         <h1>Feed</h1>
-        <a th:href="@{/posts/upload}" class="btn-action btn">Upload Image</a>
+        <a th:href="@{/posts/upload}" class="btn btn-action">Upload Image</a>
     </section>
 
     <section class="post-card composer">
@@ -46,9 +46,9 @@
 
     <nav class="feed-filter">
         <a th:href = "@{/posts}" id = "filter-everyone" class = "btn"
-           th:classappend="${filter == 'everyone'} ? 'btn=primary'">Everyone</a>
+           th:classappend="${filter == 'everyone'} ? 'btn-primary' : 'btn-accent'">Everyone</a>
         <a th:href="@{/posts(filter='friends')}" id="filter-friends" class="btn"
-           th:classappend="${filter == 'friends'} ? 'btn-primary'">Friends</a>
+           th:classappend="${filter == 'friends'} ? 'btn-primary' : 'btn-accent'">Friends</a>
     </nav>
     <section class="feed-stream">
         <div th:if="${#lists.isEmpty(posts) and hasFriends}" class="retro-box empty-feed">
@@ -56,7 +56,7 @@
         </div>
         <div th:if="${!hasFriends}" id="no-friends-message" class="retro-box empty-feed">
             <p>You have no friends...</p>
-            <a th:href="@{/users/search}" id="find-people-link" class="btn btn-primary">Find people</a>
+            <a th:href="@{/users/search}" id="find-people-link" class="btn btn-accent">Find people</a>
         </div>
 
         <ul class="posts-list">

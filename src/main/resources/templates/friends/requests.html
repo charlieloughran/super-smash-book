@@ -41,10 +41,10 @@
 
                 <div class="pending-actions">
                     <form th:action="@{/friends/{friendshipId}/confirm(friendshipId=${request.id})}" method="post">
-                        <button type="submit" class="btn-primary btn">ACCEPT</button>
+                        <button type="submit" class="btn btn-primary">ACCEPT</button>
                     </form>
                     <form th:action="@{/friends/{friendshipId}/deny(friendshipId=${request.id})}" method="post">
-                        <button type="submit" class="btn-secondary btn">DECLINE</button>
+                        <button type="submit" class="btn btn-outline">DECLINE</button>
                     </form>
                 </div>
             </li>

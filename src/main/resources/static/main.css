@@ -448,7 +448,8 @@ footer, .site-footer {
     font-weight: 600;
     text-align: center;
     text-decoration: none;
-    text-transform: capitalize;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
     padding: var(--pad-sm) var(--pad-lg);
     border: var(--border-solid);
     border-radius: var(--radius-sm);
@@ -492,6 +493,16 @@ footer, .site-footer {
     box-shadow: var(--shadow-chunky);
 }
 
+.btn-success {
+    background-color: var(--color-success);
+    color: var(--color-text-inverse);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-chunky);
+}
+
 .btn-action {
     background-color: var(--color-bg-dark);
     color: var(--color-accent);
@@ -504,6 +515,13 @@ footer, .site-footer {
     transform: translateY(-2px);
     border-color: var(--color-text-inverse);
     box-shadow: 4px 4px 0px var(--color-text-inverse);
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
 }
 
 .post-author {
@@ -541,8 +559,8 @@ footer, .site-footer {
 }
 
 .btn-outline {
-    background-color: transparent;
-    border: 2px solid var(--color-primary);
+    background-color: var(--color-bg-card);
+    border-color: var(--color-primary);
     color: var(--color-primary);
 }
 

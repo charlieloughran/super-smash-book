@@ -124,6 +124,8 @@
                          th:src="@{${post.imagePath}}"
                          alt="Post image"
                          class="post-image" />
+                    <video th:if="${post.video != null and !#strings.isEmpty(post.video)}"
+                           th:src="${post.video}" controls preload="metadata" class="post-video"></video>
 
                     <div class="post-counters">
                         <details class="likes-dropdown" th:id="'likes-dropdown-' + ${post.id}">

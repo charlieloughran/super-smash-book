@@ -85,26 +85,32 @@ public class PostsController {
     @PostMapping("/posts/upload")
     public RedirectView create(@ModelAttribute Post post,
                                @RequestParam("imageFile") MultipartFile multipartFile,
-                               RedirectAttributes redirectAttributes)
-            throws IOException {
+                               RedirectAttributes redirectAttributes) {
 
         User loggedInUser = currentUserService.getCurrentUser();
         post.setUser(loggedInUser);
 
-        // Only upload a photo if the user added one.
+        // Only upload media if the user added a file.
         if (!multipartFile.isEmpty()) {
+            String contentType = multipartFile.getContentType();
+            boolean isVideo = contentType != null && contentType.startsWith("video/");
+
             try {
                 Map result = cloudinary.uploader().upload(
                         multipartFile.getBytes(),
                         ObjectUtils.asMap(
-                                "folder", "user-photos/" + loggedInUser.getId(),
-                                "resource_type", "image",
-                                "allowed_formats", "jpg,png,webp"));
+                                "folder", (isVideo ? "user-videos/" : "user-photos/") + loggedInUser.getId(),
+                                "resource_type", isVideo ? "video" : "image",
+                                "allowed_formats", isVideo ? "mp4,webm,mov" : "jpg,png,webp,gif"));
 
-                // Store the full Cloudinary URL instead of a filename.
-                post.setImage((String) result.get("secure_url"));
-            } catch (RuntimeException e) {
-                redirectAttributes.addFlashAttribute("postError", "Photo upload failed. Check the file type and try again.");
+                String url = (String) result.get("secure_url");
+                if (isVideo) {
+                    post.setVideo(url);
+                } else {
+                    post.setImage(url);
+                }
+            } catch (IOException | RuntimeException e) {
+                redirectAttributes.addFlashAttribute("postError", "Upload failed. Check the file type and size, then try again.");
                 return new RedirectView("/posts/upload");
             }
         }

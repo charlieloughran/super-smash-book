@@ -9,7 +9,6 @@
                 Notifications
                 <span th:if="${unreadCount != null and unreadCount > 0}" class="nav-badge" th:text="${unreadCount}"></span>
             </a></li>
-            <li><a href="/users/profile" id="user-details" th:classappend="${currentPage == 'profile'} ? 'active' : ''">My Profile</a></li>
         </ul>
 
         <form th:action="@{/users/search}" method="get" class="nav-search-form" role="search">

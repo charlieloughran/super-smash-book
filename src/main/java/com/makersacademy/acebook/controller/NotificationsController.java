@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.util.List;
+
 
 @Controller
 public class NotificationsController {
@@ -35,7 +37,7 @@ public class NotificationsController {
         User loggedInUser = currentUserService.getCurrentUser();
 
 
-        Iterable<Notification> notifications = notificationRepository.findAllByRecipientIdOrderByCreatedAtDesc(loggedInUser.getId());
+        List<Notification> notifications = notificationRepository.findAllByRecipientIdAndReadFalseOrderByCreatedAtDesc(loggedInUser.getId());
 
         notificationsPage.addObject("notifications", notifications);
 

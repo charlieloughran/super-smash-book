@@ -51,7 +51,7 @@ public class AfterLoginTest {
         browserHelper.visit("/users/after-login");
 
         assertThat(page).hasURL(browserHelper.url("/users/profile"));
-        assertThat(page.locator("#user-details")).hasText(TestSecurityConfiguration.TEST_USER_EMAIL);
+        assertThat(page.locator("#user-details")).hasText(TestSecurityConfiguration.TEST_USER_NAME);
     }
 
     @Test

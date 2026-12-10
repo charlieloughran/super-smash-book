@@ -157,4 +157,15 @@ public class NotificationService {
             notification.setRead(true);
         }
     }
+
+
+    @Transactional
+    public int allUnreadNotifications(User currentUser) {
+        int count = 0;
+        for (Notification notification : notificationRepository.findAllByRecipientIdAndReadFalse(currentUser.getId())) {
+            count +=1;
+        }
+
+        return count;
+    }
 }

@@ -79,11 +79,15 @@ public class UsersController {
 
         boolean areFriends = false;
         boolean hasPendingRequest = false;
+        Long friendshipId = null;
 
         if (!isOwnProfile) {
             //sets areFriends bool to true if you are friends already
             areFriends = friendshipService.getFriends(currentUser.getId()).stream()
                     .anyMatch(friend -> friend.getId().equals(profileUser.getId()));
+            if (areFriends){
+                friendshipId = friendshipService.getFriendshipIdsByFriend(currentUser.getId()).get(profileUser.getId());
+            }
             //if areFriendsBool remains false, check to see if there is an ongoing request
             //and changes hasPendingRequest bool to treu
             if (!areFriends) {
@@ -96,6 +100,7 @@ public class UsersController {
         modelAndView.addObject("isOwnProfile", isOwnProfile);
         modelAndView.addObject("areFriends", areFriends);
         modelAndView.addObject("hasPendingRequest", hasPendingRequest);
+        modelAndView.addObject("friendshipId", friendshipId);
         modelAndView.addObject("posts", posts);
         return modelAndView;
     }

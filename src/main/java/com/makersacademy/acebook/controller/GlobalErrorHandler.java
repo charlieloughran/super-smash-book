@@ -5,7 +5,7 @@ import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
 import com.makersacademy.acebook.service.NotificationService;
-import org.springframework.security.authorization.method.AuthorizeReturnObject;
+
 import org.springframework.security.core.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ControllerAdvice;

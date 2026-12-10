@@ -9,7 +9,7 @@ import com.makersacademy.acebook.repository.LikeRepository;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.service.CurrentUserService;
 import com.makersacademy.acebook.service.FriendshipService;
-import com.makersacademy.acebook.util.FileUploadUtil;
+
 import net.minidev.json.JSONUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;

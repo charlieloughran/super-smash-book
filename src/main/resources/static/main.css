@@ -79,6 +79,18 @@ body {
     min-height: 100vh;
 }
 
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
 main, .container {
     width: 100%;
     max-width: 900px;
@@ -478,8 +490,10 @@ h1 {
 
 .btn {
     display: inline-block;
+    font-family: var(--font-main);
     font-size: var(--font-size-md);
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.2;
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
@@ -626,19 +640,6 @@ h1 {
 
 .post-id {
     color: var(--color-text-muted);
-}
-
-.btn-outline {
-    background-color: var(--color-bg-card);
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-}
-
-.btn-outline:hover {
-    background-color: var(--color-primary);
-    color: var(--color-text-inverse);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-chunky);
 }
 
 textarea {

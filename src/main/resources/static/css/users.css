@@ -76,6 +76,4 @@
 
 .search-result-link:hover {
     color: var(--color-primary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }

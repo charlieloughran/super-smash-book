@@ -14,6 +14,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -121,5 +122,44 @@ public class MessagesTest {
         assertThat(JonsMessages).hasSize(1);
         assertThat(JonsMessages.get(0).getContent()).isEqualTo("message for jon");
 
+    }
+    @Test
+    public void noChatsReturnsEmptyList(){
+        List<Message> chats = messageService.getLatestMessagePerChat(sender.getId());
+        assertThat(chats).isEmpty();
+    }
+    @Test
+    public void oneChatPerPersonWithTheirLatestMessage(){
+        messageService.sendMessage(sender.getId(), recipient.getId(), "first");
+        messageService.sendMessage(recipient.getId(), sender.getId(), "second");
+        messageService.sendMessage(sender.getId(), danish.getId(), "hi danesh");
+
+        List<Message> chats = messageService.getLatestMessagePerChat(sender.getId());
+
+        assertThat(chats).hasSize(2);
+        assertThat(chats).extracting(Message::getContent).containsExactlyInAnyOrder("second", "hi danesh");
+    }
+    @Test
+    public void receivedMessagesShowAsAChat(){
+        messageService.sendMessage(sender.getId(), recipient.getId(), "hello jon");
+
+        List<Message> JonsChats = messageService.getLatestMessagePerChat(recipient.getId());
+
+        assertThat(JonsChats).hasSize(1);
+        assertThat(JonsChats.get(0).getContent()).isEqualTo("hello jon");
+    }
+    @Test
+    public void newestChatComesFirst(){
+        Message older = new Message(sender, recipient, "older");
+        older.setCreatedAt(LocalDateTime.now().minusHours(1));
+        messageRepository.save(older);
+
+        Message newer = new Message(sender, danish, "newer");
+        newer.setCreatedAt(LocalDateTime.now());
+        messageRepository.save(newer);
+
+        List<Message> chats = messageService.getLatestMessagePerChat(sender.getId());
+
+        assertThat(chats).extracting(Message::getContent).containsExactly("newer", "older");
     }
 }

@@ -30,3 +30,21 @@ gap: 0.5rem;
 .chat-form input {
 flex: 1;
 }
+.chat-summary {
+display: flex;
+flex-direction: column;
+gap: 0.2rem;
+min-width: 0;
+}
+.chat-preview {
+margin: 0;
+font-size: var(--font-size-sm);
+color: var(--color-text-muted);
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+.chat-preview-time {
+font-size: var(--font-size-xs);
+color: var(--color-text-muted);
+}

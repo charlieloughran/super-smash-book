@@ -11,4 +11,6 @@ public interface MessageRepository extends CrudRepository <Message, Long>{
     List<Message> findBySenderIdAndRecipientIdOrRecipientIdAndSenderIdOrderByCreatedAtAsc(Long currentUserId, Long otherUserId, Long currentUserId1, Long otherUserId1);
 
     Optional<Message> findByContent(String content);
+
+    List<Message> findBySenderIdOrRecipientIdOrderByCreatedAtDesc(Long senderId, Long recipientId);
 }

@@ -51,4 +51,16 @@ public class GlobalErrorHandler {
         }
         return notificationService.allUnreadNotifications(currentUserService.getCurrentUser());
     }
-}
+
+    @ModelAttribute("navUser")
+    public User navUser(Authentication authentication){
+        if(authentication == null){
+            return null;
+        }
+        Optional<User> userOptional = userRepository.findUserByUsername(currentUserService.getCurrentUsername());
+        if (userOptional.isEmpty()){
+            return null;
+        }
+        return userOptional.get();
+        }
+    }

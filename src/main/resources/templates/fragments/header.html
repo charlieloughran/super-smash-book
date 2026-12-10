@@ -68,8 +68,7 @@
                    aria-label="Profile"
                    title="Profile">
         <span class="nav-avatar-btn">
-            <img th:src="${(user != null && user.image != null && !#strings.isEmpty(#strings.trim(user.image)) && !#strings.equalsIgnoreCase(#strings.trim(user.image), 'null')) ? user.imagePath : '/images/default-pic.jpg'}"
-                 alt="Profile avatar"
+            <img th:src="${(navUser != null && navUser.image != null && !#strings.isEmpty(#strings.trim(navUser.image)) && !#strings.equalsIgnoreCase(#strings.trim(navUser.image), 'null')) ? navUser.imagePath : '/images/default-pic.jpg'}"                 alt="Profile avatar"
                  class="nav-avatar-img" />
         </span>
                     <span id="user-details"

@@ -24,7 +24,7 @@
         <p id="avatar-error" class="flash-alert flash-error" th:if="${param.avatarError}" role="alert">
             Choose a supported PNG, JPEG, or GIF image.
         </p>
-        <p class="flash-alert" th:if="${param.avatarUpdated}">
+        <p class="flash-alert flash-success" th:if="${param.avatarUpdated}">
             Your profile photo has been updated.
         </p>
 

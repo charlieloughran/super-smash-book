@@ -19,7 +19,7 @@
     </section>
 
     <form th:action="@{/posts/upload}" th:object="${post}" method="post"
-          enctype="multipart/form-data" class="composer-form">
+          enctype="multipart/form-data" class="composer-form retro-box">
 
         <textarea th:field="*{content}"
                   th:id="new-post-content"
@@ -27,7 +27,7 @@
                   placeholder="Write something with your image..."
                   required></textarea>
 
-        <div class="composer-file-row retro-box">
+        <div class="composer-file-row">
             <label for="imageFile" class="composer-file-label">Image (PNG or JPG):</label>
             <input type="file" id="imageFile" name="imageFile" accept="image/png, image/jpeg" />
         </div>

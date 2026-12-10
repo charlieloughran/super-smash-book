@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notifications</title>
-    <link rel="stylesheet" href="/main.css" />
-    <link rel="stylesheet" href="/css/notifications.css" />
+    <title>Super Smash Book - Notifications</title>
+    <link rel="stylesheet" th:href="@{/main.css}" />
+    <link rel="stylesheet" th:href="@{/css/notifications.css}" />
 </head>
 <body>
 <div th:insert="fragments/header :: site-header('notifications')"></div>
@@ -15,154 +15,138 @@
 
     <section class="banner">
         <h1>Notifications</h1>
-    </section>
-
-
-        <div th:if="${#lists.isEmpty(notifications)}" class="empty-feed retro-box">
-            You have no new notifications.
-        </div>
-        <form th:if="${!#lists.isEmpty(notifications)}" th:action="@{/notifications/read-all}" method="post">
-            <button type="submit" class="btn notif-action-btn notif-btn--view">MARK ALL AS READ</button>
+        <form th:if="${unreadCount != null and unreadCount > 0}" th:action="@{/notifications/read-all}" method="post">
+            <button type="submit" class="btn btn-action">Mark all as read</button>
         </form>
-        <ul id="my-notifications" class="notif-stack" th:if="${!#lists.isEmpty(notifications)}">
-            <li th:each="notification : ${notifications}"
-                th:id="'notification-' + ${notification.id}"
-                class="notif-window"
-                th:classappend="${notification.read} ? '' : ' notif-unread'"
-                th:attr="data-notif-id=${notification.id},data-notif-type=${notification.notificationType}">
-
-                <!-- 1. FRIEND REQUEST -->
-                <div th:if="${notification.notificationType == 'request'}">
-                    <div class="notif-window-bar notif-bar--friend-request">
-                        <div class="notif-window-title-group">
-                            <span class="notif-icon-box" aria-hidden="true">♥</span>
-                            <span class="notif-window-label">FRIEND REQUEST</span>
-                        </div>
-                        <time class="notif-time"
-                              th:datetime="${notification.createdAt}"
-                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">2M AGO</time>
-                    </div>
-                    <div class="notif-window-body">
-                        <p class="notif-message">
-                            <strong th:text="${notification.interactor.username}">User</strong> wants to connect.
-                        </p>
-                        <div class="notif-actions" th:if="${notification.interactor != null}">
-                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW REQUEST</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. NEW COMMENT -->
-                <div th:if="${notification.notificationType == 'comment'}">
-                    <div class="notif-window-bar notif-bar--comment">
-                        <div class="notif-window-title-group">
-                            <span class="notif-icon-box" aria-hidden="true">💬</span>
-                            <span class="notif-window-label">NEW COMMENT</span>
-                        </div>
-                        <time class="notif-time"
-                              th:datetime="${notification.createdAt}"
-                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">14M AGO</time>
-                    </div>
-                    <div class="notif-window-body">
-                        <p class="notif-message">
-                            <strong th:text="${notification.interactor.username}">User</strong> left a comment on your post.
-                        </p>
-                        <div class="notif-actions" th:if="${notification.post != null}">
-                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW COMMENT</a>
-<!--                            <a th:href="@{/posts/{id}(id=${notification.post.id})} + '#reply-box'" class="btn notif-action-btn notif-btn&#45;&#45;reply">REPLY</a>-->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. FRIEND REQUEST ACCEPTED -->
-                <div th:if="${notification.notificationType == 'accept'}">
-                    <div class="notif-window-bar notif-bar--accepted">
-                        <div class="notif-window-title-group">
-                            <span class="notif-icon-box" aria-hidden="true">👥</span>
-                            <span class="notif-window-label">REQUEST ACCEPTED</span>
-                        </div>
-                        <time class="notif-time"
-                              th:datetime="${notification.createdAt}"
-                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">42M AGO</time>
-                    </div>
-                    <div class="notif-window-body">
-                        <p class="notif-message">
-                            <strong th:text="${notification.interactor.username}">User</strong> accepted your request.
-                        </p>
-                        <div class="notif-actions">
-                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW PROFILE</a>
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- 4. NEW MESSAGE RECIEVED  -->
-                <div th:if="${notification.notificationType == 'message'}">
-                    <div class="notif-window-bar notif-bar--chat">
-                        <div class="notif-window-title-group">
-                            <span class="notif-icon-box" aria-hidden="true">✉</span>
-                            <span class="notif-window-label">NEW MESSAGE</span>
-                        </div>
-                        <time class="notif-time"
-                              th:datetime="${notification.createdAt}"
-                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">5M AGO</time>
-                    </div>
-                    <div class="notif-window-body">
-                        <p class="notif-message">
-                            <strong th:text="${notification.interactor.username}">User</strong> sent you a message.
-                        </p>
-                        <div class="notif-actions">
-                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--reply">OPEN CHAT</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. POST LIKED  -->
-                <div th:if="${notification.notificationType == 'like'}">
-                    <div class="notif-window-bar notif-bar--like">
-                        <div class="notif-window-title-group">
-                            <span class="notif-icon-box" aria-hidden="true">♥</span>
-                            <span class="notif-window-label">POST LIKED</span>
-                        </div>
-                        <time class="notif-time"
-                              th:datetime="${notification.createdAt}"
-                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">1D AGO</time>
-                    </div>
-                    <div class="notif-window-body">
-                        <p class="notif-message">
-                            <strong th:text="${notification.interactor.username}">User</strong> liked your post.
-                        </p>
-                        <div class="notif-actions" th:if="${notification.post != null}">
-                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW POST</a>
-                        </div>
-                    </div>
-                </div>
-
-
-
-                <!-- 6. NEW CHALLENGER  -->
-                <div th:if="${notification.notificationType == 'challenge'}">
-                    <div class="notif-window-bar notif-bar--challenge">
-                        <div class="notif-window-title-group">
-                            <span class="notif-icon-box" aria-hidden="true">BRAWL</span>
-                            <span class="notif-window-label">NEW CHALLENGER ALERT!</span>
-                        </div>
-                        <time class="notif-time"
-                              th:datetime="${notification.createdAt}"
-                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">1D AGO</time>
-                    </div>
-                    <div class="notif-window-body">
-                        <p class="notif-message">
-                            <strong th:text="${notification.interactor.username}">User</strong> wants you to brawl!.
-                        </p>
-                        <div class="notif-actions" th:if="${notification.post != null}">
-                            <a th:href="@{/play" class="btn notif-action-btn notif-btn--view">Play</a>
-                        </div>
-                    </div>
-                </div>
-            </li>
-        </ul>
     </section>
+
+    <div th:if="${#lists.isEmpty(notifications)}" class="empty-feed retro-box">
+        You have no new notifications.
+    </div>
+
+    <ul id="my-notifications" class="notif-stack" th:if="${!#lists.isEmpty(notifications)}">
+        <li th:each="notification : ${notifications}"
+            th:id="'notification-' + ${notification.id}"
+            class="notif-window"
+            th:classappend="${notification.read} ? 'notif-window--read' : 'notif-window--unread'"
+            th:attr="data-notif-id=${notification.id},data-notif-type=${notification.notificationType}"
+            th:with="who=${notification.interactor == null ? 'Someone' : (!#strings.isEmpty(notification.interactor.name) ? notification.interactor.name : notification.interactor.username)}">
+
+            <!-- 1. FRIEND REQUEST -->
+            <div th:if="${notification.notificationType == 'request'}">
+                <div class="notif-window-bar notif-bar--request">
+                    <div class="notif-window-title-group">
+                        <span class="notif-window-label">Friend Request</span>
+                        <span th:if="${!notification.read}" class="notif-new-badge">New</span>
+                    </div>
+                    <time class="notif-time"
+                          th:datetime="${notification.createdAt}"
+                          th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">08 DEC, 14:55</time>
+                </div>
+                <div class="notif-window-body">
+                    <p class="notif-message"><strong th:text="${who}">User</strong> wants to be your friend.</p>
+                    <div class="notif-actions">
+                        <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn btn-accent">View Request</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. NEW COMMENT -->
+            <div th:if="${notification.notificationType == 'comment'}">
+                <div class="notif-window-bar notif-bar--comment">
+                    <div class="notif-window-title-group">
+                        <span class="notif-window-label">New Comment</span>
+                        <span th:if="${!notification.read}" class="notif-new-badge">New</span>
+                    </div>
+                    <time class="notif-time"
+                          th:datetime="${notification.createdAt}"
+                          th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">08 DEC, 14:55</time>
+                </div>
+                <div class="notif-window-body">
+                    <p class="notif-message"><strong th:text="${who}">User</strong> left a comment on your post.</p>
+                    <div class="notif-actions" th:if="${notification.post != null}">
+                        <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn btn-accent">View Comment</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. FRIEND REQUEST ACCEPTED -->
+            <div th:if="${notification.notificationType == 'accept'}">
+                <div class="notif-window-bar notif-bar--accept">
+                    <div class="notif-window-title-group">
+                        <span class="notif-window-label">Request Accepted</span>
+                        <span th:if="${!notification.read}" class="notif-new-badge">New</span>
+                    </div>
+                    <time class="notif-time"
+                          th:datetime="${notification.createdAt}"
+                          th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">08 DEC, 14:55</time>
+                </div>
+                <div class="notif-window-body">
+                    <p class="notif-message"><strong th:text="${who}">User</strong> accepted your friend request.</p>
+                    <div class="notif-actions">
+                        <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn btn-accent">View Profile</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. NEW MESSAGE -->
+            <div th:if="${notification.notificationType == 'message'}">
+                <div class="notif-window-bar notif-bar--message">
+                    <div class="notif-window-title-group">
+                        <span class="notif-window-label">New Message</span>
+                        <span th:if="${!notification.read}" class="notif-new-badge">New</span>
+                    </div>
+                    <time class="notif-time"
+                          th:datetime="${notification.createdAt}"
+                          th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">08 DEC, 14:55</time>
+                </div>
+                <div class="notif-window-body">
+                    <p class="notif-message"><strong th:text="${who}">User</strong> sent you a message.</p>
+                    <div class="notif-actions">
+                        <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn btn-accent">Open Chat</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. POST LIKED -->
+            <div th:if="${notification.notificationType == 'like'}">
+                <div class="notif-window-bar notif-bar--like">
+                    <div class="notif-window-title-group">
+                        <span class="notif-window-label">Post Liked</span>
+                        <span th:if="${!notification.read}" class="notif-new-badge">New</span>
+                    </div>
+                    <time class="notif-time"
+                          th:datetime="${notification.createdAt}"
+                          th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">08 DEC, 14:55</time>
+                </div>
+                <div class="notif-window-body">
+                    <p class="notif-message"><strong th:text="${who}">User</strong> liked your post.</p>
+                    <div class="notif-actions" th:if="${notification.post != null}">
+                        <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn btn-accent">View Post</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. NEW CHALLENGER (links straight to /play until SSB-68 adds a challenge case to /go) -->
+            <div th:if="${notification.notificationType == 'challenge'}">
+                <div class="notif-window-bar notif-bar--challenge">
+                    <div class="notif-window-title-group">
+                        <span class="notif-window-label">A New Challenger Approaches!</span>
+                        <span th:if="${!notification.read}" class="notif-new-badge">New</span>
+                    </div>
+                    <time class="notif-time"
+                          th:datetime="${notification.createdAt}"
+                          th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">08 DEC, 14:55</time>
+                </div>
+                <div class="notif-window-body">
+                    <p class="notif-message"><strong th:text="${who}">User</strong> wants to smash!</p>
+                    <div class="notif-actions">
+                        <a th:href="@{/play}" class="btn btn-success">Play</a>
+                    </div>
+                </div>
+            </div>
+        </li>
+    </ul>
 </main>
 
 <div th:insert="fragments/footer :: footer"></div>

@@ -18,16 +18,13 @@ import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.view.RedirectView;
 
-
 import java.io.IOException;
 
 import java.util.Map;
 
-
 @RestController
 public class UsersController {
     private static final int MAX_AVATAR_DIMENSION = 512;
-
 
     @Autowired
     UserRepository userRepository;
@@ -110,7 +107,6 @@ public class UsersController {
         return new RedirectView("/users/{id}");
     }
 
-
     @GetMapping("/users/profile") // Show the User their profile
     public ModelAndView showUserProfile() {
         User currentUser = currentUserService.getCurrentUser();
@@ -163,21 +159,6 @@ public class UsersController {
         return new RedirectView("/users/profile");
     }
 
-    @GetMapping("/users/show") // Show friends profile
-    public ModelAndView showFriendProfile() {
-        return new ModelAndView("/users/show");
-    }
-
-    @GetMapping("/users/posts") // Show users posts
-    public ModelAndView showUserPosts() {
-        return new ModelAndView("/users/posts");
-    }
-
-    @GetMapping("/users/posts/photos") // Show users posts
-    public ModelAndView showUserPostPhotos() {
-        return new ModelAndView("/users/photos");
-    }
-
     @GetMapping("/users/search")
     public ModelAndView searchUsers(@RequestParam(name = "query", defaultValue = "") String query) {
         List<User> users = userRepository.findByNameContainingIgnoreCaseOrUsernameContainingIgnoreCase(query, query);
@@ -187,7 +168,6 @@ public class UsersController {
         modelAndView.addObject("users", users);
         return modelAndView;
     }
-
 
     @PostMapping("/users/profile/avatar")
     public RedirectView uploadAvatar(@ModelAttribute User user,
@@ -219,7 +199,6 @@ public class UsersController {
         userRepository.save(currentUser);
         return new RedirectView("/users/profile");
     }
-
 
     @GetMapping("/users/update-profile")
     public ModelAndView uploadProfilePicture(){

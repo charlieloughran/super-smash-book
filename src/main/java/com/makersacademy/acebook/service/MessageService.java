@@ -9,7 +9,10 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class MessageService {
@@ -62,6 +65,22 @@ public class MessageService {
         return messageRepository.findBySenderIdAndRecipientIdOrRecipientIdAndSenderIdOrderByCreatedAtAsc(
                 currentUserId,otherUserId,currentUserId,otherUserId
         );
+    }
+
+    // One entry per chat: the newest message between the user and each person they've messaged.
+    // Messages come back newest first, so the first one we see for each person is their latest,
+    // and the LinkedHashMap keeps the chats in that newest-first order.
+    @Transactional
+    public List<Message> getLatestMessagePerChat(Long currentUserId){
+        List<Message> allMessages = messageRepository.findBySenderIdOrRecipientIdOrderByCreatedAtDesc(currentUserId, currentUserId);
+
+        Map<Long, Message> latestByOtherUser = new LinkedHashMap<>();
+        for (Message message : allMessages){
+            boolean iSentIt = message.getSender().getId().equals(currentUserId);
+            Long otherUserId = iSentIt ? message.getRecipient().getId() : message.getSender().getId();
+            latestByOtherUser.putIfAbsent(otherUserId, message);
+        }
+        return new ArrayList<>(latestByOtherUser.values());
     }
 
 }

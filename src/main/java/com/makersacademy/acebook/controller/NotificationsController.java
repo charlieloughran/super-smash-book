@@ -9,11 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.view.RedirectView;
 
-import java.util.Iterator;
-import java.util.List;
 
 @Controller
 public class NotificationsController {
@@ -29,14 +28,14 @@ public class NotificationsController {
     CurrentUserService currentUserService;
 
 
-    @GetMapping("/notifications") // Show friends profile
+    @GetMapping("/notifications")
     public ModelAndView showNotifications() {
         ModelAndView notificationsPage = new ModelAndView("/notifications/index");
 
         User loggedInUser = currentUserService.getCurrentUser();
 
 
-        Iterable<Notification> notifications = notificationRepository.findAllByRecipientId(loggedInUser.getId());
+        Iterable<Notification> notifications = notificationRepository.findAllByRecipientIdOrderByCreatedAtDesc(loggedInUser.getId());
 
         notificationsPage.addObject("notifications", notifications);
 
@@ -45,8 +44,10 @@ public class NotificationsController {
 
     @GetMapping("/notifications/{id}/go")
     public RedirectView openNotification(@PathVariable Long id) {
-        Notification notification = notificationRepository.findById(id)
-                .orElseThrow(() -> new IllegalStateException("Notification not found"));
+        Notification notification = notificationService.markAsRead(id,currentUserService.getCurrentUser());
+        if (notification == null){
+            return new RedirectView("/notifications");
+        }
 
         if ("like".equals(notification.getNotificationType()) && notification.getPost() != null) {
             return new RedirectView("/posts#post-" + notification.getPost().getId());
@@ -55,7 +56,23 @@ public class NotificationsController {
         if ("comment".equals(notification.getNotificationType()) && notification.getPost() != null) {
             return new RedirectView("/posts#post-" + notification.getPost().getId());
         }
+        if ("message".equals(notification.getNotificationType())) {
+            return new RedirectView("/messages/" + notification.getInteractor().getId());
+        }
+        if ("request".equals(notification.getNotificationType())){
+            return new RedirectView("/friends/requests");
+        }
 
+        if ("accept".equals(notification.getNotificationType())) {
+            return new RedirectView("/users/" + notification.getInteractor().getId());
+        }
+
+        return new RedirectView("/notifications");
+    }
+
+    @PostMapping("/notifications/read-all")
+    public RedirectView markAllAsRead() {
+        notificationService.markAllAsRead(currentUserService.getCurrentUser());
         return new RedirectView("/notifications");
     }
 

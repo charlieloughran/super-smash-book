@@ -21,7 +21,9 @@
         <div th:if="${#lists.isEmpty(notifications)}" class="empty-feed retro-box">
             You have no new notifications.
         </div>
-
+        <form th:if="${#lists.isEmpty(notifications)}" th:action="@{/notifications/read-all}" method="post">
+            <button type="submit" class="btn notif-action-btn notif-btn--view">MARK ALL AS READ</button>
+        </form>
         <ul id="my-notifications" class="notif-stack" th:if="${!#lists.isEmpty(notifications)}">
             <li th:each="notification : ${notifications}"
                 th:id="'notification-' + ${notification.id}"
@@ -45,7 +47,7 @@
                             <strong th:text="${notification.interactor.username}">User</strong> wants to connect.
                         </p>
                         <div class="notif-actions" th:if="${notification.interactor != null}">
-                            <a th:href="@{/users/{id}(id=${notification.interactor.id})}" class="btn notif-action-btn notif-btn--view">VIEW PROFILE</a>
+                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW REQUEST</a>
                         </div>
                     </div>
                 </div>
@@ -73,7 +75,7 @@
                 </div>
 
                 <!-- 3. FRIEND REQUEST ACCEPTED -->
-                <div th:if="${notification.notificationType == 'accepted'}">
+                <div th:if="${notification.notificationType == 'accept'}">
                     <div class="notif-window-bar notif-bar--accepted">
                         <div class="notif-window-title-group">
                             <span class="notif-icon-box" aria-hidden="true">👥</span>
@@ -88,14 +90,35 @@
                             <strong th:text="${notification.interactor.username}">User</strong> accepted your request.
                         </p>
                         <div class="notif-actions">
-                            <a th:href="@{/users/{id}(id=${notification.interactor.id})}" class="btn notif-action-btn notif-btn--view">VIEW PROFILE</a>
+                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--view">VIEW PROFILE</a>
                         </div>
                     </div>
                 </div>
 
 
-                <!-- 6. POST LIKED  -->
-                <div th:if="${notification.notificationType == 'like' or (notification.notificationType != 'request' and notification.notificationType != 'comment' and notification.notificationType != 'accepted')}">
+                <!-- 4. NEW MESSAGE RECIEVED  -->
+                <div th:if="${notification.notificationType == 'message'}">
+                    <div class="notif-window-bar notif-bar--chat">
+                        <div class="notif-window-title-group">
+                            <span class="notif-icon-box" aria-hidden="true">✉</span>
+                            <span class="notif-window-label">NEW MESSAGE</span>
+                        </div>
+                        <time class="notif-time"
+                              th:datetime="${notification.createdAt}"
+                              th:text="${#temporals.format(notification.createdAt, 'dd MMM, HH:mm')}">5M AGO</time>
+                    </div>
+                    <div class="notif-window-body">
+                        <p class="notif-message">
+                            <strong th:text="${notification.interactor.username}">User</strong> sent you a message.
+                        </p>
+                        <div class="notif-actions">
+                            <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn notif-action-btn notif-btn--reply">OPEN CHAT</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. POST LIKED  -->
+                <div th:if="${notification.notificationType == 'like'}">
                     <div class="notif-window-bar notif-bar--like">
                         <div class="notif-window-title-group">
                             <span class="notif-icon-box" aria-hidden="true">♥</span>

@@ -70,7 +70,7 @@
                     <form th:action="@{/play/{friend.id}/challenge(friend.id=${friend.id})}"
                           method="post">
                         <button type="submit" class="btn btn-success"
-                                th:id="'remove-friend-' + ${friend.id}">CHALLENGE</button>
+                                th:id="'challenge' + ${friend.id}">CHALLENGE</button>
                     </form>
 
                     <form th:action="@{/friends/{friendshipId}/remove(friendshipId=${friendshipIds.get(friend.id)})}"

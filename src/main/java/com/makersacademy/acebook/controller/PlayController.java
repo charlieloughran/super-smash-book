@@ -33,11 +33,8 @@ public class PlayController {
     // Challenge a player to a brawl
     @PostMapping("/play/{friendId}/challenge")
     public RedirectView challengeFriend(@PathVariable Long friendId){
-
         User currentUser = currentUserService.getCurrentUser();
-
         notificationService.createPlayNotification(friendId, currentUser.getId());
-
         return new RedirectView("/play");
 
     }

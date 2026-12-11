@@ -68,6 +68,9 @@ public class NotificationsController {
         if ("accept".equals(notification.getNotificationType())) {
             return new RedirectView("/users/" + notification.getInteractor().getId());
         }
+        if ("challenge".equals(notification.getNotificationType())) {
+            return new RedirectView("/play");
+        }
 
         return new RedirectView("/notifications");
     }

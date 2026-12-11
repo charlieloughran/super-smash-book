@@ -141,7 +141,7 @@
                 <div class="notif-window-body">
                     <p class="notif-message"><strong th:text="${who}">User</strong> wants to smash!</p>
                     <div class="notif-actions">
-                        <a th:href="@{/play}" class="btn btn-success">Play</a>
+                        <a th:href="@{/notifications/{id}/go(id=${notification.id})}" class="btn btn-success">Play</a>
                     </div>
                 </div>
             </div>

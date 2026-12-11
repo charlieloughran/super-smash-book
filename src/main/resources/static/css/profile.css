@@ -41,3 +41,19 @@
 .feed-stream.retro-box .empty-feed {
     margin-top: var(--space-md);
 }
+
+.media-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+.media-thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}

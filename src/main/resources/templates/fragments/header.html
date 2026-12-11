@@ -6,32 +6,36 @@
     <nav class="navbar" aria-label="Primary navigation">
         <div class="nav-left">
             <a href="/posts" class="nav-brand" th:classappend="${currentPage == 'feed'} ? 'active' : ''" aria-label="Super Smash Book Home">
-                    <span class="nav-brand-title">SUPER SMASH BOOK</span>
+                <span class="nav-brand-title">SUPER SMASH BOOK</span>
             </a>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="/posts"
+                       class="btn nav-btn"
+                       th:classappend="${currentPage == 'feed'} ? 'btn-accent active' : 'nav-btn-card'">Feed</a>
+                </li>
+                <li>
+                    <a href="/friends"
+                       class="btn nav-btn"
+                       th:classappend="${currentPage == 'friends'} ? 'btn-accent active' : 'nav-btn-card'">Friends</a>
+                </li>
+                <li>
+                    <a href="/notifications"
+                       class="btn nav-btn"
+                       th:classappend="${currentPage == 'notifications'} ? 'btn-accent active' : 'nav-btn-card'">
+                        Notifications
+                        <span th:if="${unreadCount != null and unreadCount > 0}"
+                              class="nav-badge"
+                              th:text="${unreadCount}"></span>
+                    </a>
+                </li>
+            </ul>
         </div>
 
-        <ul class="nav-links">
-            <li>
-                <a href="/posts"
-                   class="btn nav-btn"
-                   th:classappend="${currentPage == 'feed'} ? 'btn-accent active' : 'nav-btn-card'">Feed</a>
-            </li>
-            <li>
-                <a href="/friends"
-                   class="btn nav-btn"
-                   th:classappend="${currentPage == 'friends'} ? 'btn-accent active' : 'nav-btn-card'">Friends</a>
-            </li>
-            <li>
-                <a href="/notifications"
-                   class="btn nav-btn"
-                   th:classappend="${currentPage == 'notifications'} ? 'btn-accent active' : 'nav-btn-card'">
-                    Notifications
-                    <span th:if="${unreadCount != null and unreadCount > 0}"
-                          class="nav-badge"
-                          th:text="${unreadCount}"></span>
-                </a>
-            </li>
-        </ul>
+        <div class="nav-logo">
+            <img th:src="@{/images/mushroom.svg}" alt="Super Mushroom">
+        </div>
 
         <div class="nav-actions">
             <form th:action="@{/users/search}" method="get" class="nav-search-form" role="search">
@@ -64,8 +68,7 @@
                    aria-label="Profile"
                    title="Profile">
         <span class="nav-avatar-btn">
-            <img th:src="${(user != null && user.image != null && !#strings.isEmpty(#strings.trim(user.image)) && !#strings.equalsIgnoreCase(#strings.trim(user.image), 'null')) ? user.imagePath : '/images/default-pic.jpg'}"
-                 alt="Profile avatar"
+            <img th:src="${(navUser != null && navUser.image != null && !#strings.isEmpty(#strings.trim(navUser.image)) && !#strings.equalsIgnoreCase(#strings.trim(navUser.image), 'null')) ? navUser.imagePath : '/images/default-pic.jpg'}"                 alt="Profile avatar"
                  class="nav-avatar-img" />
         </span>
                     <span id="user-details"

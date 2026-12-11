@@ -708,3 +708,43 @@ input[type="email"]::placeholder,
 input[type="password"]::placeholder {
     color: var(--color-text-muted);
 }
+
+.nav-logo-btn{
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.navbar {
+    position: relative;
+}
+
+.mario-runner {
+    position: absolute;
+    left: calc(-48px - var(--pad-xl));
+    top: 50%;
+    margin-top: -24px;
+    width: 48px;
+    height: 48px;
+    background: url("/images/mario-run.svg") 0 0 / 144px 48px no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+    z-index: 5;
+}
+.mario-runner.running {
+    animation: mario-across 1.8s linear, mario-legs 0.45s steps(3) infinite;
+}
+
+
+@keyframes mario-across {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(100vw + 48px + var(--pad-xl))); }
+}
+
+
+@keyframes mario-legs {
+    from { background-position: 0 0; }
+    to   { background-position: -144px 0; }
+}

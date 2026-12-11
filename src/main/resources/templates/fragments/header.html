@@ -34,7 +34,9 @@
         </div>
 
         <div class="nav-logo">
-            <img th:src="@{/images/mushroom.svg}" alt="Super Mushroom">
+            <button type="button" class="nav-logo-btn" aria-label="Mario run">
+                <img th:src="@{/images/mushroom.svg}" alt="Super Mushroom">
+            </button>
         </div>
 
         <div class="nav-actions">
@@ -81,5 +83,7 @@
                 <a href="/login" class="btn btn-accent nav-auth-btn">Start</a>
             </div>
         </div>
+        <div class="mario-runner" aria-hidden="true"></div>
     </nav>
+    <script defer th:src="@{/js/mario.js}"></script>
 </header>

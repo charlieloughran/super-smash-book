@@ -15,7 +15,7 @@
 
     <section class="banner">
         <h1>Feed</h1>
-        <a th:href="@{/posts/upload}" class="btn btn-action">Upload Image</a>
+        <a th:href="@{/posts/upload}" class="btn btn-action">Upload Media</a>
     </section>
 
     <section class="post-card composer">
@@ -117,6 +117,8 @@
                          th:src="@{${post.imagePath}}"
                          alt="Post image"
                          class="post-image" />
+                    <video th:if="${post.video != null and !#strings.isEmpty(post.video)}"
+                           th:src="${post.video}" controls preload="metadata" class="post-video"></video>
 
                     <div class="post-counters">
                         <details class="likes-dropdown" th:id="'likes-dropdown-' + ${post.id}">

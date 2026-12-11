@@ -31,6 +31,9 @@ public class Post {
     @Column(name = "image", nullable = true, length = 500)
     private String image;
 
+    @Column(name = "video", nullable = true, length = 500)
+    private String video;
+
     @Column(name = "edited", nullable = false)
     private boolean edited = false;
 

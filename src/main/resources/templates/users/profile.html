@@ -8,6 +8,7 @@
     <link rel="stylesheet" th:href="@{/css/profile.css}" />
     <link rel="stylesheet" th:href="@{/css/users.css}" />
     <link rel="stylesheet" th:href="@{/css/post-item.css}" />
+    <link rel="stylesheet" th:href="@{/css/posts.css}" />
 </head>
 <body>
 <div th:insert="fragments/header :: site-header('profile')"></div>
@@ -39,15 +40,23 @@
         <p id="name-error" class="flash-alert flash-error" th:if="${nameError}" th:text="${nameError}"></p>
     </section>
 
+    <nav class="feed-filter" aria-label="Profile filter">
+        <a th:href="@{/users/profile}" id="filter-posts" class="feed-filter-tab"
+           th:classappend="${filter != 'media'} ? 'feed-filter-tab--active'">My Posts</a>
+        <a th:href="@{/users/profile(filter='media')}" id="filter-media" class="feed-filter-tab"
+           th:classappend="${filter == 'media'} ? 'feed-filter-tab--active'">Media</a>
+    </nav>
+
     <!-- The user's own posts, newest first -->
     <section class="feed-stream">
-        <h2>My Posts</h2>
-
-        <div th:if="${#lists.isEmpty(posts)}" class="empty-feed retro-box">
-            You haven't posted anything yet.
+        <div th:if="${#lists.isEmpty(posts) and filter != 'media'}" class="retro-box empty-feed">
+            <p>You haven't posted anything yet.</p>
+        </div>
+        <div th:if="${#lists.isEmpty(posts) and filter == 'media'}" id="no-media-message" class="retro-box empty-feed">
+            <p>NO PHOTOS OR VIDEOS YET.</p>
         </div>
 
-        <ul id="my-posts" class="posts-list">
+        <ul id="my-posts" class="posts-list" th:if="${filter != 'media'}">
 
             <li th:each="post : ${posts}"
                 th:id="'post-' + ${post.id}"
@@ -103,6 +112,8 @@
                          th:src="@{${post.imagePath}}"
                          alt="Post image"
                          class="post-image" />
+                    <video th:if="${post.video != null and !#strings.isEmpty(post.video)}"
+                           th:src="${post.video}" controls preload="metadata" class="post-video"></video>
 
                     <div class="post-counters">
                         <details class="likes-dropdown" th:id="'likes-dropdown-' + ${post.id}">
@@ -153,6 +164,18 @@
                         </ul>
                     </details>
                 </div>
+            </li>
+        </ul>
+
+        <!-- Media tab: just the photos and videos, nothing else -->
+        <ul id="my-media" class="media-grid" th:if="${filter == 'media'}">
+            <li th:each="post : ${posts}" th:id="'media-' + ${post.id}" class="media-item">
+                <img th:if="${post.imagePath != null}"
+                     th:src="@{${post.imagePath}}"
+                     alt="Post image"
+                     class="media-thumb" />
+                <video th:if="${post.video != null and !#strings.isEmpty(post.video)}"
+                       th:src="${post.video}" controls preload="metadata" class="media-thumb"></video>
             </li>
         </ul>
     </section>

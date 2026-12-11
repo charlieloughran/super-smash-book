@@ -10,6 +10,8 @@ import com.makersacademy.acebook.service.CurrentUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.multipart.MultipartFile;
 import com.makersacademy.acebook.service.FriendshipService;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.http.HttpStatus;
@@ -108,13 +110,27 @@ public class UsersController {
     }
 
     @GetMapping("/users/profile") // Show the User their profile
-    public ModelAndView showUserProfile() {
+    public ModelAndView showUserProfile(@RequestParam(defaultValue = "posts") String filter) {
         User currentUser = currentUserService.getCurrentUser();
         List<Post> posts = postRepository.findByUserOrderByCreatedAtDesc(currentUser);
+
+        // Media tab: keep only the posts that have a photo or a video
+        if (filter.equals("media")) {
+            List<Post> mediaPosts = new ArrayList<>();
+
+            for (Post post : posts) {
+                if (post.getImage() != null || post.getVideo() != null) {
+                    mediaPosts.add(post);
+                }
+            }
+
+            posts = mediaPosts;
+        }
 
         ModelAndView myPage = new ModelAndView("/users/profile");
         myPage.addObject("user", currentUser);
         myPage.addObject("posts", posts);
+        myPage.addObject("filter", filter);
         return myPage;
     }
 

@@ -9,6 +9,7 @@ import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.PostRepository;
 import com.makersacademy.acebook.repository.UserRepository;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.FilePayload;
 import net.datafaker.Faker;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -143,5 +144,47 @@ public class ImageTest {
 
         assertThat(page.locator(".posts-list")).containsText(newPostContent);
         assertThat(page.locator(".posts-list .post-image")).hasCount(0);
+    }
+    @Test
+    public void testUploadedPhotoShowsOnMediaTab() throws Exception {
+        String fakeUrl = "https://res.cloudinary.com/demo/image/upload/media-photo.jpg";
+        when(cloudinary.uploader()).thenReturn(uploader);
+        when(uploader.upload(any(byte[].class), anyMap()))
+                .thenReturn(Map.of("secure_url", fakeUrl));
+
+        browserHelper.visit("/posts/upload");
+
+        page.locator("#new-post-content").fill("Post with a photo");
+        page.locator("#imageFile").setInputFiles(
+                Path.of("src/test/resources/fixtures/test-photo.jpeg"));
+        page.locator("#submit-new-post").click();
+
+        browserHelper.visit("/users/profile");
+        page.locator("#filter-media").click();
+
+        // The text-only post from setup() is left out, so only the photo shows
+        assertThat(page.locator("#my-media .media-item")).hasCount(1);
+        assertThat(page.locator("#my-media img.media-thumb")).hasAttribute("src", fakeUrl);
+    }
+
+    @Test
+    public void testUploadedVideoShowsOnMediaTab() throws Exception {
+        String fakeUrl = "https://res.cloudinary.com/demo/video/upload/media-clip.mp4";
+        when(cloudinary.uploader()).thenReturn(uploader);
+        when(uploader.upload(any(byte[].class), anyMap()))
+                .thenReturn(Map.of("secure_url", fakeUrl));
+
+        browserHelper.visit("/posts/upload");
+
+        page.locator("#new-post-content").fill("Post with a video");
+        page.locator("#imageFile").setInputFiles(
+                Path.of("src/test/resources/fixtures/toad.mp4"));
+        page.locator("#submit-new-post").click();
+
+        browserHelper.visit("/users/profile");
+        page.locator("#filter-media").click();
+
+        assertThat(page.locator("#my-media .media-item")).hasCount(1);
+        assertThat(page.locator("#my-media video.media-thumb")).hasAttribute("src", fakeUrl);
     }
 }

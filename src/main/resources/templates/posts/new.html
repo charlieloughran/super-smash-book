@@ -15,7 +15,7 @@
 
 
     <section class="banner">
-        <h1>Image Post</h1>
+        <h1>Image/Video Post</h1>
     </section>
 
     <form th:action="@{/posts/upload}" th:object="${post}" method="post"
@@ -28,8 +28,9 @@
                   required></textarea>
 
         <div class="composer-file-row">
-            <label for="imageFile" class="composer-file-label">Image (PNG or JPG):</label>
-            <input type="file" id="imageFile" name="imageFile" accept="image/png, image/jpeg" />
+            <label for="imageFile" class="composer-file-label">Photo, GIF or Video:</label>
+            <input type="file" id="imageFile" name="imageFile"
+                   accept="image/png, image/jpeg, image/webp, image/gif, video/mp4, video/webm, video/quicktime"/>
         </div>
 
         <div class="composer-actions">
